@@ -21,14 +21,10 @@ const ATALHOS = [
   { href: "/painel/atividades/nova", rotulo: "Gerar com IA", icone: "✨", cor: "#27ae60" },
   { href: "/painel/redacoes/nova", rotulo: "Corrigir redação", icone: "✍️", cor: "#f39c12" },
   { href: "/painel/geradores", rotulo: "Geradores", icone: "🧮", cor: "#8e44ad" },
-  { href: "/painel/jogos", rotulo: "Jogos", icone: "🎮", cor: "#d35400" },
-  { href: "/painel/gincana", rotulo: "Gincana", icone: "🏆", cor: "#2c3e8f" },
-  { href: "/painel/cabo-de-guerra", rotulo: "Cabo de Guerra", icone: "🪢", cor: "#9b59b6" },
-  { href: "/painel/trilhas", rotulo: "Trilhas", icone: "🧭", cor: "#16a085" },
   { href: "/painel/spaece", rotulo: "SPAECE", icone: "🟩", cor: "#c0392b" },
   { href: "/painel/bncc-computacao", rotulo: "BNCC Computação", icone: "🎯", cor: "#6d28d9" },
-  { href: "/painel/loja", rotulo: "Loja", icone: "💰", cor: "#b7791f" },
   { href: "/formacao-ia", rotulo: "Formação em IA", icone: "🎓", cor: "#0f766e" },
+  { href: ABRIR_SALA, rotulo: "Jogos na Sala", icone: "🎮", cor: "#d35400" },
 ];
 
 export default async function PaginaPainel() {
@@ -122,7 +118,7 @@ export default async function PaginaPainel() {
         {/* Atalhos coloridos */}
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
           {ATALHOS.map((a) => (
-            <Link
+            <a
               key={a.href}
               href={a.href}
               className="flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:brightness-110"
@@ -130,7 +126,7 @@ export default async function PaginaPainel() {
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-base">{a.icone}</span>
               {a.rotulo}
-            </Link>
+            </a>
           ))}
         </div>
 

@@ -31,16 +31,14 @@ function montarSecoes(papel: string): Secao[] {
         { href: "/painel/atividades/nova", rotulo: "Gerar atividade", icone: "✨" },
         { href: "/painel/redacoes", rotulo: "Corrigir redação", icone: "✍️" },
         { href: "/painel/geradores", rotulo: "Geradores", icone: "🧮" },
-        { href: "/painel/trilhas", rotulo: "Trilhas educativas", icone: "🧭" },
       ],
     },
     {
       titulo: "Atividades ao vivo",
       itens: [
-        { href: "/painel/jogos", rotulo: "Jogos", icone: "🎮" },
-        { href: "/painel/gincana", rotulo: "Gincana", icone: "🏆" },
-        { href: "/painel/cabo-de-guerra", rotulo: "Cabo de Guerra", icone: "🪢" },
-        { href: "/painel/loja", rotulo: "Loja de recompensas", icone: "💰" },
+        // Etapa 6 (10/12/2026): jogos, gincana, cabo de guerra, loja e trilhas do aluno
+        // ficam só na Sala. As telas antigas do ItaGame continuam no ar pelo endereço, sem menu.
+        { href: ABRIR_SALA, rotulo: "Jogos, gincana e quiz na Sala", icone: "🎮", externo: true },
       ],
     },
     {
