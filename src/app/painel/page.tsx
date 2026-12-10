@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { exigirAssinaturaAtiva, getUsuarioAtual } from "@/lib/acessoDados";
-import { sair } from "@/app/actions/autenticacao";
 import { prisma } from "@/lib/prisma";
+import { MenuLateral, URL_SALA_ALUNOS } from "@/components/painel/MenuLateral";
+
+// Dashboard no padrão visual da plataforma ITA (10/12/2026):
+// menu lateral azul-marinho, cartões de número com borda colorida e atalhos coloridos.
 
 const RESUMO_TIPO: Record<string, { rotulo: string; icone: string }> = {
   quiz: { rotulo: "Quiz", icone: "❓" },
@@ -11,6 +14,21 @@ const RESUMO_TIPO: Record<string, { rotulo: string; icone: string }> = {
   associar_colunas: { rotulo: "Associar colunas", icone: "🔗" },
   apresentacao: { rotulo: "Apresentação", icone: "📽️" },
 };
+
+const ATALHOS = [
+  { href: "/painel/turmas", rotulo: "Turmas", icone: "👥", cor: "#1e3a5f" },
+  { href: "/painel/atividades/nova", rotulo: "Gerar com IA", icone: "✨", cor: "#27ae60" },
+  { href: "/painel/redacoes/nova", rotulo: "Corrigir redação", icone: "✍️", cor: "#f39c12" },
+  { href: "/painel/geradores", rotulo: "Geradores", icone: "🧮", cor: "#8e44ad" },
+  { href: "/painel/jogos", rotulo: "Jogos", icone: "🎮", cor: "#d35400" },
+  { href: "/painel/gincana", rotulo: "Gincana", icone: "🏆", cor: "#2c3e8f" },
+  { href: "/painel/cabo-de-guerra", rotulo: "Cabo de Guerra", icone: "🪢", cor: "#9b59b6" },
+  { href: "/painel/trilhas", rotulo: "Trilhas", icone: "🧭", cor: "#16a085" },
+  { href: "/painel/spaece", rotulo: "SPAECE", icone: "🟩", cor: "#c0392b" },
+  { href: "/painel/bncc-computacao", rotulo: "BNCC Computação", icone: "🎯", cor: "#6d28d9" },
+  { href: "/painel/loja", rotulo: "Loja", icone: "💰", cor: "#b7791f" },
+  { href: "/formacao-ia", rotulo: "Formação em IA", icone: "🎓", cor: "#0f766e" },
+];
 
 export default async function PaginaPainel() {
   await exigirAssinaturaAtiva();
@@ -35,257 +53,166 @@ export default async function PaginaPainel() {
   const proAtivo =
     assinatura?.plano === "pro" && assinatura.status === "ativa" && assinatura.validade! > new Date();
 
-  const iniciais = (usuario?.nome ?? "P")
-    .replace(/\(.*?\)/g, "")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((parte) => parte[0]?.toUpperCase())
-    .join("");
+  const nome = usuario?.nome ?? "Professor";
+  const primeiroNome = nome.replace(/\(.*?\)/g, "").trim().split(/\s+/)[0];
+  const hoje = new Date().toLocaleDateString("pt-BR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "America/Fortaleza",
+  });
+
+  const numeros = [
+    { rotulo: "Atividades criadas", valor: totalAtividades, icone: "📚", cor: "#1e3a5f", href: "/painel/atividades" },
+    { rotulo: "Salas ao vivo", valor: totalSalas, icone: "📡", cor: "#27ae60", href: "/painel/atividades" },
+    { rotulo: "Redações corrigidas", valor: totalRedacoes, icone: "✍️", cor: "#e74c3c", href: "/painel/redacoes" },
+    { rotulo: "Turmas", valor: totalTurmas, icone: "👥", cor: "#f5a623", href: "/painel/turmas" },
+  ];
 
   return (
-    <main className="min-h-screen bg-neutral-50">
-      <header className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <Link href="/" className="text-xl font-extrabold tracking-tight text-[#1a3fd4]">
-            ItaGameficaEdu
-          </Link>
+    <div className="min-h-screen bg-[#f0f4f8] text-[#2c3e50]">
+      <MenuLateral nome={nome} papel={usuario?.papel ?? "professor"} proAtivo={proAtivo} />
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/painel/assinatura"
-              className={`hidden rounded-full px-3 py-1 text-xs font-bold sm:inline-flex ${
-                proAtivo
-                  ? "bg-[#1a3fd4]/10 text-[#1a3fd4]"
-                  : "bg-neutral-100 text-neutral-500 hover:bg-neutral-200"
-              }`}
-            >
-              {proAtivo ? "👑 Pro" : "Plano gratuito"}
-            </Link>
-            {usuario?.papel === "escola_admin" && (
-              <Link
-                href="/painel/escola"
-                className="hidden rounded-full bg-[#00c264]/10 px-3 py-1 text-xs font-bold text-[#00854a] sm:inline-flex"
-              >
-                🏫 Painel da escola
-              </Link>
-            )}
-            {usuario?.papel === "ita_owner" && (
-              <Link
-                href="/painel/admin/usuarios"
-                className="hidden rounded-full bg-neutral-900/5 px-3 py-1 text-xs font-bold text-neutral-700 sm:inline-flex"
-              >
-                👑 Usuários
-              </Link>
-            )}
-            {usuario?.papel === "ita_owner" && (
-              <Link
-                href="/painel/admin/leads"
-                className="hidden rounded-full bg-neutral-900/5 px-3 py-1 text-xs font-bold text-neutral-700 sm:inline-flex"
-              >
-                💼 Leads
-              </Link>
-            )}
-            {usuario?.papel === "ita_owner" && (
-              <Link
-                href="/painel/admin/formacao-ia"
-                className="hidden rounded-full bg-neutral-900/5 px-3 py-1 text-xs font-bold text-neutral-700 sm:inline-flex"
-              >
-                🎓 Formação IA
-              </Link>
-            )}
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1a3fd4] text-sm font-bold text-white">
-              {iniciais}
-            </div>
-            <div className="hidden sm:block">
-              <p className="text-sm font-semibold text-neutral-900">{usuario?.nome ?? "Professor"}</p>
-              <p className="text-xs text-neutral-500">{usuario?.email}</p>
-            </div>
-            <form action={sair}>
-              <button
-                type="submit"
-                className="rounded-lg border border-neutral-300 px-3 py-1.5 text-sm font-semibold text-neutral-600 hover:bg-neutral-100"
-              >
-                Sair
-              </button>
-            </form>
+      <main className="px-4 pb-12 pt-20 sm:px-8 lg:ml-64 lg:pt-8">
+        {/* Topo */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-extrabold text-[#1e3a5f]">Dashboard</h1>
+            <p className="text-sm text-neutral-500">
+              Bem-vindo, {primeiroNome} · <span className="capitalize">{hoje}</span>
+            </p>
           </div>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-5xl px-6 py-10">
-        <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#1a3fd4] to-[#0e2694] p-8 text-white shadow-sm">
-          <p className="text-sm font-medium text-white/70">Bem-vindo de volta</p>
-          <h1 className="mt-1 text-2xl font-extrabold">Olá, {usuario?.nome ?? "professor"} 👋</h1>
-          <p className="mt-2 max-w-md text-sm text-white/80">
-            Gere uma atividade nova com IA ou inicie uma sala ao vivo com uma atividade que
-            você já criou.
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2">
             <Link
-              href="/painel/bncc-computacao"
-              className="relative rounded-lg bg-white px-5 py-2.5 pr-14 text-sm font-bold text-[#1a3fd4] shadow-sm transition hover:brightness-95"
+              href="/painel/turmas/nova"
+              className="rounded-lg bg-[#1e3a5f] px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#162d4a]"
             >
-              🎯 BNCC Computação
-              <span className="absolute -right-1 -top-2 rounded-full bg-[#ffb020] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
-                PRO+
-              </span>
-            </Link>
-            <Link
-              href="/formacao-ia"
-              className="rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-[#7c3aed] shadow-sm transition hover:brightness-95"
-            >
-              🎓 Formação em IA
-            </Link>
-            <Link
-              href="/painel/spaece"
-              className="rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-[#1e8f4e] shadow-sm transition hover:brightness-95"
-            >
-              🟩 SPAECE 9º ano
+              👥 Nova turma
             </Link>
             <Link
               href="/painel/atividades/nova"
-              className="rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-[#1a3fd4] transition hover:brightness-95"
+              className="rounded-lg bg-[#f5a623] px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:brightness-105"
             >
               ✨ Gerar atividade com IA
             </Link>
-            <Link
-              href="/painel/atividades"
-              className="rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              Ver minhas atividades
-            </Link>
-            <Link
-              href="/painel/redacoes/nova"
-              className="rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              ✍️ Corrigir redação
-            </Link>
-            <Link
-              href="/painel/turmas/nova"
-              className="rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              🏫 Nova turma
-            </Link>
-            <Link
-              href="/painel/trilhas"
-              className="rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              🧭 Trilhas educativas
-            </Link>
-            <Link
-              href="/painel/loja"
-              className="rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              💰 Loja de recompensas
-            </Link>
-            <Link
-              href="/painel/cabo-de-guerra"
-              className="rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              🪢 Cabo de Guerra
-            </Link>
-            <Link
-              href="/painel/gincana"
-              className="rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              🏆 Gincana Interativa
-            </Link>
-            <Link
-              href="/painel/jogos"
-              className="rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              🎮 Jogos
-            </Link>
-            <Link
-              href="/painel/geradores"
-              className="rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              🧮 Geradores de atividades
-            </Link>
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div className="rounded-2xl border border-neutral-200 bg-white p-5">
-            <p className="text-2xl">📚</p>
-            <p className="mt-2 text-2xl font-extrabold text-neutral-900">{totalAtividades}</p>
-            <p className="text-sm text-neutral-500">
-              {totalAtividades === 1 ? "atividade criada" : "atividades criadas"}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-neutral-200 bg-white p-5">
-            <p className="text-2xl">🎮</p>
-            <p className="mt-2 text-2xl font-extrabold text-neutral-900">{totalSalas}</p>
-            <p className="text-sm text-neutral-500">
-              {totalSalas === 1 ? "sala ao vivo realizada" : "salas ao vivo realizadas"}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-neutral-200 bg-white p-5">
-            <p className="text-2xl">✍️</p>
-            <p className="mt-2 text-2xl font-extrabold text-neutral-900">{totalRedacoes}</p>
-            <p className="text-sm text-neutral-500">
-              {totalRedacoes === 1 ? "redação corrigida" : "redações corrigidas"}
-            </p>
-          </div>
-          <Link
-            href="/painel/turmas"
-            className="rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-[#1a3fd4] hover:bg-[#1a3fd4]/5"
-          >
-            <p className="text-2xl">🏫</p>
-            <p className="mt-2 text-2xl font-extrabold text-neutral-900">{totalTurmas}</p>
-            <p className="text-sm text-neutral-500">{totalTurmas === 1 ? "turma" : "turmas"}</p>
-          </Link>
+        {/* Números */}
+        <div className="mt-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
+          {numeros.map((n) => (
+            <Link
+              key={n.rotulo}
+              href={n.href}
+              className="flex items-center justify-between rounded-xl border-l-4 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              style={{ borderColor: n.cor }}
+            >
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">{n.rotulo}</p>
+                <p className="mt-1 text-3xl font-extrabold text-[#1e3a5f]">{n.valor}</p>
+              </div>
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl text-2xl" style={{ background: `${n.cor}1a` }}>
+                {n.icone}
+              </span>
+            </Link>
+          ))}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
-          <div className="flex items-center justify-between">
-            <p className="font-bold text-neutral-900">Atividades recentes</p>
-            <Link href="/painel/atividades" className="text-sm font-semibold text-[#1a3fd4]">
-              Ver todas →
+        {/* Atalhos coloridos */}
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+          {ATALHOS.map((a) => (
+            <Link
+              key={a.href}
+              href={a.href}
+              className="flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:brightness-110"
+              style={{ background: a.cor }}
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-base">{a.icone}</span>
+              {a.rotulo}
             </Link>
-          </div>
+          ))}
+        </div>
 
-          {atividadesRecentes.length === 0 ? (
-            <div className="mt-6 rounded-xl border border-dashed border-neutral-300 p-8 text-center">
-              <p className="text-3xl">✨</p>
-              <p className="mt-2 text-sm font-semibold text-neutral-700">
-                Você ainda não gerou nenhuma atividade
-              </p>
-              <p className="mt-1 text-sm text-neutral-500">
-                Crie a primeira em menos de um minuto.
-              </p>
+        <div className="mt-6 grid gap-6 xl:grid-cols-3">
+          {/* Atividades recentes */}
+          <section className="rounded-xl bg-white p-6 shadow-sm xl:col-span-2">
+            <div className="flex items-center justify-between">
+              <h2 className="font-bold text-[#1e3a5f]">Atividades recentes</h2>
+              <Link href="/painel/atividades" className="text-sm font-semibold text-[#f39c12] hover:underline">
+                Ver todas →
+              </Link>
             </div>
-          ) : (
-            <ul className="mt-4 space-y-2">
-              {atividadesRecentes.map((atividade) => {
-                const info = RESUMO_TIPO[atividade.tipo] ?? { rotulo: atividade.tipo, icone: "📄" };
-                return (
-                  <li key={atividade.id}>
-                    <Link
-                      href={`/painel/atividades/${atividade.id}`}
-                      className="flex items-center gap-4 rounded-xl border border-neutral-200 px-4 py-3 transition hover:border-[#1a3fd4] hover:bg-[#1a3fd4]/5"
-                    >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1a3fd4]/10 text-lg">
-                        {info.icone}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate font-semibold text-neutral-800">
-                          {atividade.tema}
+
+            {atividadesRecentes.length === 0 ? (
+              <div className="mt-6 rounded-xl border border-dashed border-neutral-300 p-8 text-center">
+                <p className="text-3xl">✨</p>
+                <p className="mt-2 text-sm font-semibold text-neutral-700">Você ainda não gerou nenhuma atividade</p>
+                <p className="mt-1 text-sm text-neutral-500">Crie a primeira em menos de um minuto.</p>
+              </div>
+            ) : (
+              <ul className="mt-4 divide-y divide-neutral-100">
+                {atividadesRecentes.map((atividade) => {
+                  const info = RESUMO_TIPO[atividade.tipo] ?? { rotulo: atividade.tipo, icone: "📄" };
+                  return (
+                    <li key={atividade.id}>
+                      <Link
+                        href={`/painel/atividades/${atividade.id}`}
+                        className="-mx-2 flex items-center gap-4 rounded-lg px-2 py-3 transition hover:bg-[#f0f4f8]"
+                      >
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1e3a5f]/10 text-lg">
+                          {info.icone}
                         </span>
-                        <span className="block text-sm text-neutral-500">
-                          {atividade.disciplina} · {atividade.serie} · {info.rotulo}
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-semibold text-[#1e3a5f]">{atividade.tema}</span>
+                          <span className="block text-sm text-neutral-500">
+                            {atividade.disciplina} · {atividade.serie}
+                          </span>
                         </span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+                        <span className="hidden rounded-full bg-[#f0f4f8] px-2.5 py-1 text-xs font-semibold text-neutral-600 sm:inline">
+                          {info.rotulo}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+
+          <div className="space-y-6">
+            {/* Área do aluno */}
+            <section className="overflow-hidden rounded-xl bg-gradient-to-br from-[#1e3a5f] to-[#24507f] p-6 text-white shadow-sm">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#f5a623]">Área do aluno</p>
+              <h2 className="mt-1 text-lg font-extrabold">Sala Alunos Conectados</h2>
+              <p className="mt-2 text-justify text-sm text-white/75">
+                Onde os alunos jogam, ganham XP e acompanham o ranking da turma.
+              </p>
+              <a
+                href={URL_SALA_ALUNOS}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-block rounded-lg bg-[#f5a623] px-4 py-2 text-sm font-bold text-white hover:brightness-105"
+              >
+                Abrir a Sala ↗
+              </a>
+            </section>
+
+            {/* Plano */}
+            <section className="rounded-xl border-l-4 bg-white p-6 shadow-sm" style={{ borderColor: proAtivo ? "#27ae60" : "#f5a623" }}>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Seu plano</p>
+              <p className="mt-1 text-lg font-extrabold text-[#1e3a5f]">{proAtivo ? "👑 Pro ativo" : "Plano gratuito"}</p>
+              {proAtivo && assinatura?.validade && (
+                <p className="text-sm text-neutral-500">
+                  Válido até {assinatura.validade.toLocaleDateString("pt-BR", { timeZone: "America/Fortaleza" })}
+                </p>
+              )}
+              <Link href="/painel/assinatura" className="mt-3 inline-block text-sm font-semibold text-[#f39c12] hover:underline">
+                {proAtivo ? "Ver assinatura →" : "Conhecer o Pro →"}
+              </Link>
+            </section>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
