@@ -291,7 +291,7 @@ export function PaginaInicial() {
       </section>
 
       {/* Chamada final */}
-      <section className="px-6 pb-20">
+      <section id="contato" className="px-6 pb-20">
         <div className="mx-auto max-w-4xl rounded-2xl bg-gradient-to-br from-[#1e3a5f] to-[#12263f] p-10 text-center text-white shadow-lg">
           <h2 className="text-3xl font-extrabold">Sua próxima aula pode ficar pronta hoje</h2>
           <p className="mt-3 text-white/80">Crie a conta e gere a primeira atividade em menos de um minuto.</p>
