@@ -23,7 +23,7 @@ export default function CopiarLinkTrilhaCliente() {
     <button
       type="button"
       onClick={copiar}
-      className="mt-3 rounded-lg bg-[#1a3fd4] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
+      className="mt-3 rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
     >
       {copiado ? "✅ Link copiado!" : "📋 Acesse a trilha (copiar link)"}
     </button>

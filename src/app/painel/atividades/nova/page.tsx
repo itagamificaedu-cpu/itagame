@@ -22,9 +22,9 @@ export default function PaginaNovaAtividade() {
   const [modo, setModo] = useState<"ia" | "manual">("ia");
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-2xl">
-        <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar ao painel
         </Link>
 
@@ -40,7 +40,7 @@ export default function PaginaNovaAtividade() {
             type="button"
             onClick={() => setModo("ia")}
             className={`flex-1 rounded-lg py-2 text-sm font-bold transition ${
-              modo === "ia" ? "bg-[#1a3fd4] text-white" : "text-neutral-500 hover:bg-neutral-50"
+              modo === "ia" ? "bg-[#1e3a5f] text-white" : "text-neutral-500 hover:bg-neutral-50"
             }`}
           >
             ✨ Gerar com IA
@@ -49,7 +49,7 @@ export default function PaginaNovaAtividade() {
             type="button"
             onClick={() => setModo("manual")}
             className={`flex-1 rounded-lg py-2 text-sm font-bold transition ${
-              modo === "manual" ? "bg-[#1a3fd4] text-white" : "text-neutral-500 hover:bg-neutral-50"
+              modo === "manual" ? "bg-[#1e3a5f] text-white" : "text-neutral-500 hover:bg-neutral-50"
             }`}
           >
             ✍️ Criar manualmente
@@ -69,7 +69,7 @@ export default function PaginaNovaAtividade() {
               name="tipo"
               value={tipo}
               onChange={(evento) => setTipo(evento.target.value)}
-              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             >
               <option value="quiz">Quiz (múltipla escolha)</option>
               <option value="verdadeiro_falso">Verdadeiro ou falso</option>
@@ -94,7 +94,7 @@ export default function PaginaNovaAtividade() {
                 type="text"
                 placeholder="Ex: Matemática"
                 required
-                className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+                className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
               />
               {estado?.erros?.disciplina && (
                 <p className="mt-1 text-xs text-red-600">{estado.erros.disciplina[0]}</p>
@@ -111,7 +111,7 @@ export default function PaginaNovaAtividade() {
                 type="text"
                 placeholder="Ex: 6º ano"
                 required
-                className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+                className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
               />
               {estado?.erros?.serie && <p className="mt-1 text-xs text-red-600">{estado.erros.serie[0]}</p>}
             </div>
@@ -127,7 +127,7 @@ export default function PaginaNovaAtividade() {
               type="text"
               placeholder="Ex: Frações equivalentes"
               required
-              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
             {estado?.erros?.tema && <p className="mt-1 text-xs text-red-600">{estado.erros.tema[0]}</p>}
           </div>
@@ -144,7 +144,7 @@ export default function PaginaNovaAtividade() {
               max={15}
               defaultValue={5}
               required
-              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
             {estado?.erros?.quantidadeQuestoes && (
               <p className="mt-1 text-xs text-red-600">{estado.erros.quantidadeQuestoes[0]}</p>
@@ -156,7 +156,7 @@ export default function PaginaNovaAtividade() {
           <button
             type="submit"
             disabled={pendente}
-            className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+            className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
           >
             {pendente ? "Gerando atividade..." : "Gerar atividade"}
           </button>

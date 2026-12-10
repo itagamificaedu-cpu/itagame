@@ -33,7 +33,7 @@ export default async function PaginaUsarModelo({
   });
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-2xl">
         <Link href="/painel/bncc-computacao" className="text-sm font-semibold" style={{ color: eixo.cor }}>
           ← BNCC Computação
@@ -83,7 +83,7 @@ export default async function PaginaUsarModelo({
             <p className="mt-2 font-semibold text-neutral-700">Crie uma turma primeiro</p>
             <Link
               href="/painel/turmas/nova"
-              className="mt-4 inline-block rounded-lg bg-[#1a3fd4] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
+              className="mt-4 inline-block rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
             >
               + Nova turma
             </Link>

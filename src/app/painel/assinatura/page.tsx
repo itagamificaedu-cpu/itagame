@@ -35,9 +35,9 @@ export default async function PaginaAssinatura({
     assinatura.validade > new Date();
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-2xl">
-        <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar ao painel
         </Link>
 
@@ -50,8 +50,8 @@ export default async function PaginaAssinatura({
         )}
 
         {proAtivo ? (
-          <div className="mt-6 rounded-2xl border border-[#1a3fd4]/20 bg-white p-8">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#1a3fd4]/10 px-3 py-1 text-xs font-bold text-[#1a3fd4]">
+          <div className="mt-6 rounded-2xl border border-[#1e3a5f]/20 bg-white p-8">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#1e3a5f]/10 px-3 py-1 text-xs font-bold text-[#1e3a5f]">
               👑 Plano Pro ativo
             </span>
             <p className="mt-4 text-sm text-neutral-600">
@@ -94,8 +94,8 @@ export default async function PaginaAssinatura({
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border-2 border-[#1a3fd4] bg-white">
-              <div className="bg-gradient-to-br from-[#1a3fd4] to-[#0e2694] p-6 text-white">
+            <div className="overflow-hidden rounded-2xl border-2 border-[#1e3a5f] bg-white">
+              <div className="bg-gradient-to-br from-[#1e3a5f] to-[#12263f] p-6 text-white">
                 <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
                   👑 Pro anual — melhor custo
                 </span>
@@ -118,7 +118,7 @@ export default async function PaginaAssinatura({
                 <form action={assinarAnual}>
                   <button
                     type="submit"
-                    className="mt-6 w-full rounded-lg bg-[#1a3fd4] py-3 text-sm font-bold text-white transition hover:brightness-110"
+                    className="mt-6 w-full rounded-lg bg-[#1e3a5f] py-3 text-sm font-bold text-white transition hover:brightness-110"
                   >
                     Assinar anual
                   </button>

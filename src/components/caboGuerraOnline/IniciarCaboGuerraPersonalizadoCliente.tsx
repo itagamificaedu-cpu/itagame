@@ -25,7 +25,7 @@ export function IniciarCaboGuerraPersonalizadoCliente({
       <button
         type="button"
         onClick={() => setAberto(true)}
-        className="whitespace-nowrap rounded-lg border-2 border-[#1a3fd4] px-4 py-2 text-sm font-bold text-[#1a3fd4] hover:bg-[#1a3fd4]/5"
+        className="whitespace-nowrap rounded-lg border-2 border-[#1e3a5f] px-4 py-2 text-sm font-bold text-[#1e3a5f] hover:bg-[#1e3a5f]/5"
       >
         📱 Jogar online
       </button>
@@ -46,7 +46,7 @@ export function IniciarCaboGuerraPersonalizadoCliente({
           onClick={() => setModo("equipes")}
           className={`rounded-lg border-2 py-2 text-xs font-extrabold transition ${
             modo === "equipes"
-              ? "border-[#1a3fd4] bg-[#1a3fd4]/10 text-[#1a3fd4]"
+              ? "border-[#1e3a5f] bg-[#1e3a5f]/10 text-[#1e3a5f]"
               : "border-neutral-200 text-neutral-400 hover:border-neutral-300"
           }`}
         >
@@ -57,7 +57,7 @@ export function IniciarCaboGuerraPersonalizadoCliente({
           onClick={() => setModo("individual")}
           className={`rounded-lg border-2 py-2 text-xs font-extrabold transition ${
             modo === "individual"
-              ? "border-[#1a3fd4] bg-[#1a3fd4]/10 text-[#1a3fd4]"
+              ? "border-[#1e3a5f] bg-[#1e3a5f]/10 text-[#1e3a5f]"
               : "border-neutral-200 text-neutral-400 hover:border-neutral-300"
           }`}
         >
@@ -71,13 +71,13 @@ export function IniciarCaboGuerraPersonalizadoCliente({
             name="nomeEquipe1"
             defaultValue="Equipe Azul"
             maxLength={20}
-            className="rounded-lg border border-neutral-300 px-2 py-1.5 text-xs focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+            className="rounded-lg border border-neutral-300 px-2 py-1.5 text-xs focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
           />
           <input
             name="nomeEquipe2"
             defaultValue="Equipe Vermelha"
             maxLength={20}
-            className="rounded-lg border border-neutral-300 px-2 py-1.5 text-xs focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+            className="rounded-lg border border-neutral-300 px-2 py-1.5 text-xs focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
           />
         </div>
       )}
@@ -96,7 +96,7 @@ export function IniciarCaboGuerraPersonalizadoCliente({
         </button>
         <button
           type="submit"
-          className="flex-1 rounded-lg bg-[#1a3fd4] py-1.5 text-xs font-bold text-white hover:brightness-110"
+          className="flex-1 rounded-lg bg-[#1e3a5f] py-1.5 text-xs font-bold text-white hover:brightness-110"
         >
           Criar sala
         </button>

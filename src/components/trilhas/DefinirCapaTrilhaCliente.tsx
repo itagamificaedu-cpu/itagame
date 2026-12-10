@@ -90,7 +90,7 @@ export function DefinirCapaTrilhaCliente({ trilhaId, capaAtual }: { trilhaId: st
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={pendente}
-          className="rounded-lg border border-[#1a3fd4] px-3 py-1.5 text-xs font-bold text-[#1a3fd4] hover:bg-[#1a3fd4]/5 disabled:opacity-60"
+          className="rounded-lg border border-[#1e3a5f] px-3 py-1.5 text-xs font-bold text-[#1e3a5f] hover:bg-[#1e3a5f]/5 disabled:opacity-60"
         >
           {pendente ? "Enviando..." : capaAtual ? "Trocar imagem" : "Adicionar capa"}
         </button>

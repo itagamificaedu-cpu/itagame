@@ -12,9 +12,9 @@ export default async function PaginaCertificadoCurso() {
 
   if (!progresso?.codigoCertificado || !progresso.concluidoEm) {
     return (
-      <main className="min-h-screen bg-neutral-50 px-6 py-10">
+      <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
         <div className="mx-auto max-w-xl text-center">
-          <Link href="/painel/bncc-computacao/curso" className="text-sm font-semibold text-[#1a3fd4]">
+          <Link href="/painel/bncc-computacao/curso" className="text-sm font-semibold text-[#1e3a5f]">
             ← Curso de Formação
           </Link>
           <div className="mt-8 rounded-2xl border border-neutral-200 bg-white p-8 shadow-sm">
@@ -36,9 +36,9 @@ export default async function PaginaCertificadoCurso() {
   });
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10 print:bg-white print:px-0 print:py-0">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10 print:bg-white print:px-0 print:py-0">
       <div className="mx-auto max-w-2xl">
-        <Link href="/painel/bncc-computacao/curso" className="text-sm font-semibold text-[#1a3fd4] print:hidden">
+        <Link href="/painel/bncc-computacao/curso" className="text-sm font-semibold text-[#1e3a5f] print:hidden">
           ← Curso de Formação
         </Link>
         <div className="mt-4">

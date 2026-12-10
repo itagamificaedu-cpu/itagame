@@ -128,7 +128,7 @@ export function MissaoAlunoCliente({
                   }
                   className={`w-full rounded-lg border-2 px-4 py-2 text-left text-sm font-medium ${
                     respostas[indice] === alt
-                      ? "border-[#1a3fd4] bg-[#1a3fd4]/10 text-[#1a3fd4]"
+                      ? "border-[#1e3a5f] bg-[#1e3a5f]/10 text-[#1e3a5f]"
                       : "border-neutral-200 text-neutral-700 hover:border-neutral-300"
                   }`}
                 >
@@ -155,7 +155,7 @@ export function MissaoAlunoCliente({
           type="button"
           onClick={enviarQuiz}
           disabled={pendente || respostas.some((r) => !r)}
-          className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+          className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
         >
           {pendente ? "Enviando..." : "Responder"}
         </button>
@@ -188,14 +188,14 @@ export function MissaoAlunoCliente({
         onChange={(e) => setTexto(e.target.value)}
         rows={5}
         placeholder="Escreva sua entrega ou cole o link aqui..."
-        className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+        className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
       />
       {erro && <p className="text-sm text-red-600">{erro}</p>}
       <button
         type="button"
         onClick={enviarEntrega}
         disabled={pendente || !texto.trim()}
-        className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+        className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
       >
         {pendente ? "Enviando..." : `Enviar entrega (+${xpRecompensa} XP se aprovada)`}
       </button>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { exigirAssinaturaAtiva, getUsuarioAtual } from "@/lib/acessoDados";
 import { prisma } from "@/lib/prisma";
-import { MenuLateral, URL_SALA_ALUNOS } from "@/components/painel/MenuLateral";
+import { URL_SALA_ALUNOS } from "@/components/painel/MenuLateral";
 
 // Dashboard no padrão visual da plataforma ITA (10/12/2026):
 // menu lateral azul-marinho, cartões de número com borda colorida e atalhos coloridos.
@@ -71,10 +71,9 @@ export default async function PaginaPainel() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f0f4f8] text-[#2c3e50]">
-      <MenuLateral nome={nome} papel={usuario?.papel ?? "professor"} proAtivo={proAtivo} />
+    <div className="text-[#2c3e50]">
 
-      <main className="px-4 pb-12 pt-20 sm:px-8 lg:ml-64 lg:pt-8">
+      <main className="px-4 pb-12 pt-6 sm:px-8 lg:pt-8">
         {/* Topo */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

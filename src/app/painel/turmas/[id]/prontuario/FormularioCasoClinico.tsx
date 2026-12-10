@@ -34,7 +34,7 @@ export default function FormularioCasoClinico({ turmaId }: { turmaId: string }) 
           value={titulo}
           onChange={(e) => setTitulo(e.target.value)}
           placeholder="Ex: Admissão e Sinais Vitais (Registro de Rotina)"
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
       </div>
       <div>
@@ -44,7 +44,7 @@ export default function FormularioCasoClinico({ turmaId }: { turmaId: string }) 
           onChange={(e) => setEnunciado(e.target.value)}
           rows={5}
           placeholder="Descreva o paciente, os sinais vitais, a situação e o desafio de registro..."
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
       </div>
       {erro && <p className="text-sm text-red-600">{erro}</p>}
@@ -52,7 +52,7 @@ export default function FormularioCasoClinico({ turmaId }: { turmaId: string }) 
         type="button"
         onClick={salvar}
         disabled={salvando}
-        className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+        className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
       >
         {salvando ? "Salvando..." : "+ Adicionar caso clínico"}
       </button>

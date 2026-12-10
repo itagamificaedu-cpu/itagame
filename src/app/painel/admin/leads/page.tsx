@@ -8,7 +8,7 @@ import LeadCardCliente from "./LeadCardCliente";
 
 const COLUNAS: { status: StatusLead; titulo: string; cor: string }[] = [
   { status: "novo", titulo: "Novo", cor: "#6b7280" },
-  { status: "contatado", titulo: "Contatado", cor: "#1a3fd4" },
+  { status: "contatado", titulo: "Contatado", cor: "#1e3a5f" },
   { status: "demonstracao", titulo: "Demonstração", cor: "#7c3aed" },
   { status: "negociacao", titulo: "Negociação", cor: "#f59e0b" },
   { status: "fechado", titulo: "Fechado 🎉", cor: "#00c264" },
@@ -37,9 +37,9 @@ export default async function PaginaLeads() {
   const taxaConversao = leads.length === 0 ? 0 : Math.round((fechados / leads.length) * 100);
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-7xl">
-        <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar ao painel
         </Link>
 

@@ -29,7 +29,7 @@ export function AvaliarEntregaCliente({ progressoId }: { progressoId: string }) 
         onChange={(e) => setFeedback(e.target.value)}
         placeholder="Feedback pro aluno (opcional)"
         rows={2}
-        className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+        className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
       />
       <div className="flex gap-2">
         <button

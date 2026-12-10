@@ -23,13 +23,13 @@ export default async function PaginaBnccComputacao() {
   const trilhasPorEixo = new Map(EIXOS_BNCC_COMPUTACAO.map((eixo) => [eixo.chave, trilhas.filter((t) => t.eixoBnccComputacao === eixo.chave)]));
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-5xl">
-        <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar ao painel
         </Link>
 
-        <div className="mt-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#1a3fd4] to-[#0e2694] p-8 text-white shadow-sm">
+        <div className="mt-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#1e3a5f] to-[#12263f] p-8 text-white shadow-sm">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur">
             🎯 Novidade — obrigatória desde 2026
           </p>

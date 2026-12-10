@@ -63,7 +63,7 @@ export function JogoCaboGuerraOnlineCliente({ codigo }: { codigo: string }) {
 
   const individual = dados.modo === "individual";
   const cor = !individual && dados.minhaEquipe === 2 ? "vermelho" : "azul";
-  const corPrincipal = individual ? "#1a3fd4" : cor === "azul" ? "#1565C0" : "#C62828";
+  const corPrincipal = individual ? "#1e3a5f" : cor === "azul" ? "#1565C0" : "#C62828";
   const nomeMinhaEquipe = dados.minhaEquipe === 2 ? dados.nomeEquipe2 : dados.nomeEquipe1;
 
   if (dados.status === "aberta") {

@@ -24,14 +24,14 @@ export default function GerarPinsTurmaCliente({ turmaId, semPin }: { turmaId: st
           type="button"
           onClick={gerar}
           disabled={pendente}
-          className="rounded-lg bg-[#1a3fd4] px-4 py-2 text-xs font-bold text-white hover:brightness-110 disabled:opacity-50"
+          className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-xs font-bold text-white hover:brightness-110 disabled:opacity-50"
         >
           {pendente ? "Gerando..." : `🔑 Gerar PIN de todos (${semPin} sem PIN)`}
         </button>
       )}
       <Link
         href={`/painel/turmas/${turmaId}/pins`}
-        className="rounded-lg border border-[#1a3fd4] px-4 py-2 text-xs font-bold text-[#1a3fd4] hover:bg-[#1a3fd4]/5"
+        className="rounded-lg border border-[#1e3a5f] px-4 py-2 text-xs font-bold text-[#1e3a5f] hover:bg-[#1e3a5f]/5"
       >
         🖨️ Lista de PINs para imprimir
       </Link>

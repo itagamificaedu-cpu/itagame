@@ -28,9 +28,9 @@ export default async function PaginaDetalheCorrecao({
   const corGeral = corPorNota(correcao.notaGeral);
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-2xl">
-        <Link href="/painel/redacoes" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel/redacoes" className="text-sm font-semibold text-[#1e3a5f]">
           ← Correções de redação
         </Link>
 

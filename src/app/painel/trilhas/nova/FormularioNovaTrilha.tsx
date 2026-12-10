@@ -21,7 +21,7 @@ export default function FormularioNovaTrilha({ turmas }: { turmas: { id: string;
           type="text"
           placeholder="Ex: Introdução à Robótica"
           required
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
         {estado?.erros?.nome && <p className="mt-1 text-xs text-red-600">{estado.erros.nome[0]}</p>}
       </div>
@@ -36,7 +36,7 @@ export default function FormularioNovaTrilha({ turmas }: { turmas: { id: string;
           rows={3}
           placeholder="O que o aluno vai aprender nessa trilha"
           required
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
         {estado?.erros?.descricao && (
           <p className="mt-1 text-xs text-red-600">{estado.erros.descricao[0]}</p>
@@ -51,7 +51,7 @@ export default function FormularioNovaTrilha({ turmas }: { turmas: { id: string;
           id="turmaId"
           name="turmaId"
           required
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         >
           <option value="">Escolha a turma</option>
           {turmas.map((turma) => (
@@ -74,7 +74,7 @@ export default function FormularioNovaTrilha({ turmas }: { turmas: { id: string;
           name="tipoEstrutura"
           required
           defaultValue="linear"
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         >
           <option value="linear">Linear (uma missão libera a próxima)</option>
           <option value="livre">Livre (todas as missões abertas de uma vez)</option>
@@ -93,7 +93,7 @@ export default function FormularioNovaTrilha({ turmas }: { turmas: { id: string;
           name="nivel"
           required
           defaultValue="iniciante"
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         >
           <option value="iniciante">Iniciante</option>
           <option value="intermediario">Intermediário</option>
@@ -107,7 +107,7 @@ export default function FormularioNovaTrilha({ turmas }: { turmas: { id: string;
       <button
         type="submit"
         disabled={pendente}
-        className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+        className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
       >
         {pendente ? "Criando..." : "Criar trilha"}
       </button>

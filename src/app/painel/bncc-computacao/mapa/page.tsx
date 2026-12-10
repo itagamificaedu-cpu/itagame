@@ -14,18 +14,18 @@ export default async function PaginaMapaBncc() {
   await exigirAcessoBnccComputacao();
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10 print:bg-white print:px-0 print:py-0">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10 print:bg-white print:px-0 print:py-0">
       <div className="mx-auto max-w-5xl">
         <div className="flex items-center justify-between gap-4 print:hidden">
-          <Link href="/painel/bncc-computacao" className="text-sm font-semibold text-[#1a3fd4]">
+          <Link href="/painel/bncc-computacao" className="text-sm font-semibold text-[#1e3a5f]">
             ← BNCC Computação
           </Link>
           <BotaoImprimirMapa />
         </div>
 
         <div className="mt-4 rounded-2xl border border-neutral-200 bg-white p-8 shadow-sm print:rounded-none print:border-0 print:shadow-none">
-          <div className="border-b-4 border-[#1a3fd4] pb-4">
-            <p className="text-xs font-bold uppercase tracking-wide text-[#1a3fd4]">
+          <div className="border-b-4 border-[#1e3a5f] pb-4">
+            <p className="text-xs font-bold uppercase tracking-wide text-[#1e3a5f]">
               Planejamento anual · Parecer CNE/CEB nº 2/2022
             </p>
             <h1 className="mt-1 text-2xl font-extrabold text-neutral-900">Mapa BNCC Computação</h1>

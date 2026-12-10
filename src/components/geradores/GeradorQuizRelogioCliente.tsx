@@ -50,7 +50,7 @@ function Relogio({ hora, minuto }: { hora: number; minuto: number }) {
         );
       })}
       <line x1={CENTRO} y1={CENTRO} x2={ponteiroHora.x} y2={ponteiroHora.y} stroke="#1f2937" strokeWidth={4} strokeLinecap="round" />
-      <line x1={CENTRO} y1={CENTRO} x2={ponteiroMinuto.x} y2={ponteiroMinuto.y} stroke="#1a3fd4" strokeWidth={3} strokeLinecap="round" />
+      <line x1={CENTRO} y1={CENTRO} x2={ponteiroMinuto.x} y2={ponteiroMinuto.y} stroke="#1e3a5f" strokeWidth={3} strokeLinecap="round" />
       <circle cx={CENTRO} cy={CENTRO} r={4} fill="#1f2937" />
     </svg>
   );
@@ -138,7 +138,7 @@ export function GeradorQuizRelogioCliente() {
 
           <button
             onClick={() => setSemente((s) => s + 1)}
-            className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
+            className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
           >
             🔄 Gerar nova folha
           </button>

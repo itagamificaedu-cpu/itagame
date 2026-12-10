@@ -20,9 +20,9 @@ export default async function PaginaLoja({
 
   if (turmas.length === 0) {
     return (
-      <main className="min-h-screen bg-neutral-50 px-6 py-10">
+      <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
         <div className="mx-auto max-w-2xl">
-          <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+          <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
             ← Voltar ao painel
           </Link>
           <div className="mt-8 rounded-2xl border border-dashed border-neutral-300 bg-white p-8 text-center">
@@ -33,7 +33,7 @@ export default async function PaginaLoja({
             </p>
             <Link
               href="/painel/turmas/nova"
-              className="mt-4 inline-block rounded-lg bg-[#1a3fd4] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
+              className="mt-4 inline-block rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
             >
               + Nova turma
             </Link>
@@ -55,9 +55,9 @@ export default async function PaginaLoja({
   ]);
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-3xl">
-        <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar ao painel
         </Link>
         <h1 className="mt-2 text-2xl font-bold text-neutral-900">💰 Loja de recompensas</h1>
@@ -73,8 +73,8 @@ export default async function PaginaLoja({
                 href={`/painel/loja?turma=${turma.id}`}
                 className={`rounded-full px-3 py-1.5 text-sm font-semibold ${
                   turma.id === turmaId
-                    ? "bg-[#1a3fd4] text-white"
-                    : "border border-neutral-200 bg-white text-neutral-600 hover:border-[#1a3fd4]"
+                    ? "bg-[#1e3a5f] text-white"
+                    : "border border-neutral-200 bg-white text-neutral-600 hover:border-[#1e3a5f]"
                 }`}
               >
                 {turma.nome}

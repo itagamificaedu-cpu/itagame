@@ -49,9 +49,9 @@ export default async function PaginaPainelEscola() {
     (!escola.assinatura.validade || escola.assinatura.validade > new Date());
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-3xl">
-        <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar ao painel
         </Link>
 
@@ -62,7 +62,7 @@ export default async function PaginaPainelEscola() {
           </div>
           <span
             className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${
-              proAtivo ? "bg-[#1a3fd4]/10 text-[#1a3fd4]" : "bg-neutral-100 text-neutral-500"
+              proAtivo ? "bg-[#1e3a5f]/10 text-[#1e3a5f]" : "bg-neutral-100 text-neutral-500"
             }`}
           >
             {proAtivo ? "👑 Pro" : "Plano gratuito"}
@@ -91,7 +91,7 @@ export default async function PaginaPainelEscola() {
           <p className="font-bold text-neutral-900">Adicionar professor à escola</p>
           <p className="mt-1 text-sm text-neutral-500">
             O professor precisa já ter uma conta criada em{" "}
-            <Link href="/cadastro" className="font-semibold text-[#1a3fd4]">
+            <Link href="/cadastro" className="font-semibold text-[#1e3a5f]">
               itagame.itatecnologiaeducacional.tech/cadastro
             </Link>
             .

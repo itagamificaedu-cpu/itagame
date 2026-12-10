@@ -30,10 +30,10 @@ export default async function PaginaApostilaCurso() {
   await exigirAcessoBnccComputacao();
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10 print:bg-white print:px-0 print:py-0">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10 print:bg-white print:px-0 print:py-0">
       <div className="mx-auto max-w-4xl">
         <div className="flex items-center justify-between gap-4 print:hidden">
-          <Link href="/painel/bncc-computacao/curso" className="text-sm font-semibold text-[#1a3fd4]">
+          <Link href="/painel/bncc-computacao/curso" className="text-sm font-semibold text-[#1e3a5f]">
             ← Curso de Formação
           </Link>
           <div className="flex items-center gap-3">
@@ -41,7 +41,7 @@ export default async function PaginaApostilaCurso() {
               href="/materiais/bncc-computacao/apostila-ilustrada-complementar.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold text-[#1a3fd4]"
+              className="text-xs font-bold text-[#1e3a5f]"
             >
               🎨 Apostila ilustrada complementar (PDF)
             </a>
@@ -51,8 +51,8 @@ export default async function PaginaApostilaCurso() {
 
         <div className="mt-4 rounded-2xl border border-neutral-200 bg-white p-8 shadow-sm print:rounded-none print:border-0 print:shadow-none">
           {/* Capa */}
-          <div className="border-b-4 border-[#1a3fd4] pb-6">
-            <p className="text-xs font-bold uppercase tracking-wide text-[#1a3fd4]">
+          <div className="border-b-4 border-[#1e3a5f] pb-6">
+            <p className="text-xs font-bold uppercase tracking-wide text-[#1e3a5f]">
               Formação Continuada de Educadores · Parecer CNE/CEB nº 2/2022
             </p>
             <h1 className="mt-2 text-3xl font-extrabold text-neutral-900">
@@ -209,7 +209,7 @@ export default async function PaginaApostilaCurso() {
                         )}
                         <Link
                           href={`/painel/bncc-computacao/curso/ficha/${encodeURIComponent(atividade.nome)}`}
-                          className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#1a3fd4] print:hidden"
+                          className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#1e3a5f] print:hidden"
                         >
                           🖨️ Ficha do aluno (imprimir)
                         </Link>

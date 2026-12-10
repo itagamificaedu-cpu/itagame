@@ -13,9 +13,9 @@ export default async function PaginaNovaGincana() {
   });
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-xl">
-        <Link href="/painel/gincana" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel/gincana" className="text-sm font-semibold text-[#1e3a5f]">
           ← Gincanas
         </Link>
 
@@ -37,7 +37,7 @@ export default async function PaginaNovaGincana() {
               required
               minLength={2}
               placeholder="Ex: Gincana Interativa de Olho no SPAECE 2026"
-              className="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
           </div>
 
@@ -48,7 +48,7 @@ export default async function PaginaNovaGincana() {
             {turmas.length === 0 ? (
               <p className="mt-3 rounded-lg border border-dashed border-neutral-300 p-4 text-center text-sm text-neutral-500">
                 Você ainda não tem turmas cadastradas.{" "}
-                <Link href="/painel/turmas/nova" className="font-semibold text-[#1a3fd4]">
+                <Link href="/painel/turmas/nova" className="font-semibold text-[#1e3a5f]">
                   Criar turma
                 </Link>
               </p>
@@ -76,7 +76,7 @@ export default async function PaginaNovaGincana() {
           <button
             type="submit"
             disabled={turmas.length < 2}
-            className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+            className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Criar gincana
           </button>

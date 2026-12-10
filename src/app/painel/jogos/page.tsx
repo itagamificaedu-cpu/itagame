@@ -6,7 +6,7 @@ export default async function PaginaJogosExternos() {
   await exigirAssinaturaAtiva();
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-2xl">
         <h1 className="text-2xl font-bold text-neutral-900">Jogos</h1>
         <p className="mt-1 text-sm text-neutral-500">
@@ -20,7 +20,7 @@ export default async function PaginaJogosExternos() {
                 <span className="font-semibold text-neutral-800">{jogo.nome}</span>
                 <button
                   type="submit"
-                  className="rounded-full bg-[#1a3fd4] px-4 py-2 text-sm font-semibold text-white"
+                  className="rounded-full bg-[#1e3a5f] px-4 py-2 text-sm font-semibold text-white"
                 >
                   Gerar código
                 </button>

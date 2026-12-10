@@ -44,7 +44,7 @@ export function LinhaMatriculaFormacaoIA({ matricula }: { matricula: MatriculaFo
         <span
           className={`rounded-full px-2 py-0.5 text-xs font-bold ${
             matricula.status === "pago"
-              ? "bg-[#1a3fd4]/10 text-[#1a3fd4]"
+              ? "bg-[#1e3a5f]/10 text-[#1e3a5f]"
               : matricula.status === "certificado_emitido"
                 ? "bg-[#00c264]/10 text-[#00854a]"
                 : matricula.status === "cancelado"
@@ -98,7 +98,7 @@ export function LinhaMatriculaFormacaoIA({ matricula }: { matricula: MatriculaFo
         <button
           onClick={salvar}
           disabled={salvando}
-          className="rounded-lg bg-[#1a3fd4] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50"
+          className="rounded-lg bg-[#1e3a5f] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50"
         >
           {salvando ? "..." : "Salvar"}
         </button>

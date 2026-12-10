@@ -60,9 +60,9 @@ export default async function PaginaDetalheTrilha({
     .sort((a, b) => b.xpTotal - a.xpTotal);
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-3xl">
-        <Link href="/painel/trilhas" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel/trilhas" className="text-sm font-semibold text-[#1e3a5f]">
           ← Trilhas educativas
         </Link>
 
@@ -79,7 +79,7 @@ export default async function PaginaDetalheTrilha({
                 {trilha.competenciasBncc.map((competencia) => (
                   <span
                     key={competencia}
-                    className="rounded-full bg-[#1a3fd4]/10 px-2.5 py-1 text-xs font-semibold text-[#1a3fd4]"
+                    className="rounded-full bg-[#1e3a5f]/10 px-2.5 py-1 text-xs font-semibold text-[#1e3a5f]"
                   >
                     🎓 {competencia}
                   </span>
@@ -185,7 +185,7 @@ export default async function PaginaDetalheTrilha({
                       </span>
                     ))}
                   </span>
-                  <span className="text-sm font-bold text-[#1a3fd4]">{aluno.xpTotal} XP</span>
+                  <span className="text-sm font-bold text-[#1e3a5f]">{aluno.xpTotal} XP</span>
                 </li>
               ))}
             </ul>

@@ -106,7 +106,7 @@ export function MapaInterativoMissaoCliente({ progressoId, imagemUrl, pontos, xp
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-4 w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
+          className="mt-4 w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
         >
           Jogar de novo
         </button>
@@ -118,7 +118,7 @@ export function MapaInterativoMissaoCliente({ progressoId, imagemUrl, pontos, xp
     <div>
       {badgeNovo && <PopupBadge badge={badgeNovo} onFechar={() => setBadgeNovo(null)} />}
       <div className="mb-2 flex items-center justify-between font-mono text-xs font-bold">
-        <span className="text-[#1a3fd4]">⏱ {formatarTempo(segundos)}</span>
+        <span className="text-[#1e3a5f]">⏱ {formatarTempo(segundos)}</span>
         <span className="text-[#00854a]">
           ✔ {acertos}/{ordem.length}
         </span>
@@ -126,7 +126,7 @@ export function MapaInterativoMissaoCliente({ progressoId, imagemUrl, pontos, xp
 
       {!acabou ? (
         <>
-          <div className="mb-3 rounded-lg bg-[#1a3fd4] py-2.5 text-center font-bold text-white">
+          <div className="mb-3 rounded-lg bg-[#1e3a5f] py-2.5 text-center font-bold text-white">
             Clique no ponto: <span className="text-[#ffb020]">{termoAtual.label}</span>
           </div>
           <div className="relative inline-block w-full overflow-hidden rounded-lg border border-neutral-200 select-none">
@@ -135,7 +135,7 @@ export function MapaInterativoMissaoCliente({ progressoId, imagemUrl, pontos, xp
             {pontos.map((ponto) => {
               const resp = respondidos[ponto.id];
               const emFeedback = feedback?.id === ponto.id;
-              let cor = "border-[#1a3fd4] bg-white";
+              let cor = "border-[#1e3a5f] bg-white";
               if (emFeedback) cor = feedback.certo ? "scale-125 border-[#00c264] bg-[#00c264]" : "scale-125 border-[#ff5470] bg-[#ff5470]";
               else if (resp === "certo") cor = "border-[#00c264] bg-[#00c264]/70";
               else if (resp === "errado") cor = "border-[#ff5470] bg-[#ff5470]/40";
@@ -166,7 +166,7 @@ export function MapaInterativoMissaoCliente({ progressoId, imagemUrl, pontos, xp
             type="button"
             onClick={enviarResultado}
             disabled={enviando}
-            className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+            className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
           >
             {enviando ? "Enviando..." : `Concluir e receber +${xpRecompensa} XP →`}
           </button>

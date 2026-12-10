@@ -15,7 +15,7 @@ export default async function PaginaEnfermagem() {
   });
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-4 py-10 sm:px-6">
+    <main className="min-h-screen bg-[#f0f4f8] px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-2xl">
         <h1 className="text-2xl font-extrabold text-neutral-900">Acesso temporário</h1>
         <p className="mt-2 text-sm text-neutral-600">
@@ -25,7 +25,7 @@ export default async function PaginaEnfermagem() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <Link
             href="/painel/atividades/nova"
-            className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm transition hover:border-[#1a3fd4] hover:bg-[#1a3fd4]/5"
+            className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm transition hover:border-[#1e3a5f] hover:bg-[#1e3a5f]/5"
           >
             <p className="text-3xl">✨</p>
             <p className="mt-2 text-lg font-bold text-neutral-900">Criar atividade com IA</p>
@@ -35,7 +35,7 @@ export default async function PaginaEnfermagem() {
           {turma ? (
             <Link
               href={`/painel/turmas/${turma.id}/prontuario`}
-              className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm transition hover:border-[#1a3fd4] hover:bg-[#1a3fd4]/5"
+              className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm transition hover:border-[#1e3a5f] hover:bg-[#1e3a5f]/5"
             >
               <p className="text-3xl">🩺</p>
               <p className="mt-2 text-lg font-bold text-neutral-900">Prontuário Eletrônico</p>
@@ -49,7 +49,7 @@ export default async function PaginaEnfermagem() {
             <p className="font-bold text-neutral-900">{turma.nome}</p>
             <p className="mt-1">
               {turma._count.alunos} {turma._count.alunos === 1 ? "aluno" : "alunos"} ·{" "}
-              <Link href={`/painel/turmas/${turma.id}`} className="font-semibold text-[#1a3fd4] underline">
+              <Link href={`/painel/turmas/${turma.id}`} className="font-semibold text-[#1e3a5f] underline">
                 lista de alunos e PINs
               </Link>
             </p>

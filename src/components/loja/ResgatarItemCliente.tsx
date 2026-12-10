@@ -39,7 +39,7 @@ export function ResgatarItemCliente({
         type="button"
         onClick={resgatar}
         disabled={pendente || !podeResgatar}
-        className="w-full rounded-lg bg-[#1a3fd4] py-2 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-40"
+        className="w-full rounded-lg bg-[#1e3a5f] py-2 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-40"
       >
         {pendente
           ? "Resgatando..."

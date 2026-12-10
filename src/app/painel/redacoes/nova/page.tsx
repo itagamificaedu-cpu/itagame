@@ -8,9 +8,9 @@ export default function PaginaNovaCorrecao() {
   const [estado, action, pendente] = useActionState(corrigirRedacao, undefined);
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-2xl">
-        <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar ao painel
         </Link>
 
@@ -31,7 +31,7 @@ export default function PaginaNovaCorrecao() {
               type="text"
               placeholder="Ex: Os desafios da mobilidade urbana no Brasil"
               required
-              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
             {estado?.erros?.tema && <p className="mt-1 text-xs text-red-600">{estado.erros.tema[0]}</p>}
           </div>
@@ -46,7 +46,7 @@ export default function PaginaNovaCorrecao() {
               rows={14}
               placeholder="Cole aqui o texto completo que o aluno escreveu..."
               required
-              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
             {estado?.erros?.texto && <p className="mt-1 text-xs text-red-600">{estado.erros.texto[0]}</p>}
           </div>
@@ -56,7 +56,7 @@ export default function PaginaNovaCorrecao() {
           <button
             type="submit"
             disabled={pendente}
-            className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+            className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
           >
             {pendente ? "Corrigindo..." : "Corrigir com IA"}
           </button>

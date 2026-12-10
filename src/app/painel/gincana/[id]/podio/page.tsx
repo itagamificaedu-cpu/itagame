@@ -26,7 +26,7 @@ export default async function PaginaPodioGincana({ params }: { params: Promise<{
   const ordemVisual = [top3[1], top3[0], top3[2]];
 
   return (
-    <main className="flex min-h-screen flex-col items-center bg-gradient-to-b from-[#1a3fd4] to-[#0e2694] px-6 py-12 text-white">
+    <main className="flex min-h-screen flex-col items-center bg-gradient-to-b from-[#1e3a5f] to-[#12263f] px-6 py-12 text-white">
       <CelebracaoAoMontar intensidade="grande" />
       <div className="w-full max-w-3xl">
         <Link href={`/painel/gincana/${id}`} className="text-sm font-semibold text-white/70">

@@ -5,7 +5,7 @@ export default function BotaoImprimir() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="rounded-lg bg-[#1a3fd4] px-4 py-2 text-sm font-bold text-white print:hidden"
+      className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-bold text-white print:hidden"
     >
       🖨️ Imprimir
     </button>

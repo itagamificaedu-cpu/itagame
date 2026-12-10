@@ -57,9 +57,9 @@ export default async function PaginaDetalheTurma({
   }
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-2xl">
-        <Link href="/painel/turmas" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel/turmas" className="text-sm font-semibold text-[#1e3a5f]">
           ← Minhas turmas
         </Link>
 
@@ -83,13 +83,13 @@ export default async function PaginaDetalheTurma({
           )}
         </div>
 
-        <div className="mt-8 rounded-2xl border border-[#1a3fd4]/20 bg-[#1a3fd4]/5 p-6">
+        <div className="mt-8 rounded-2xl border border-[#1e3a5f]/20 bg-[#1e3a5f]/5 p-6">
           <p className="font-bold text-neutral-900">🧭 Acesso às Trilhas</p>
           <p className="mt-1 text-sm text-neutral-600">
             Pra entrar nas trilhas dessa turma, o aluno usa este código junto com o nome dele e o
             PIN de 4 dígitos (gere um pra cada aluno na lista abaixo).
           </p>
-          <p className="mt-3 text-2xl font-extrabold tracking-widest text-[#1a3fd4]">
+          <p className="mt-3 text-2xl font-extrabold tracking-widest text-[#1e3a5f]">
             {turma.codigoAcesso ?? "—"}
           </p>
           <CopiarLinkTrilhaCliente />

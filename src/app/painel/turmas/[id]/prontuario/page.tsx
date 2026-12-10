@@ -34,9 +34,9 @@ export default async function PaginaProntuarioProfessor({
   }
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-3xl">
-        <Link href={`/painel/turmas/${turma.id}`} className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href={`/painel/turmas/${turma.id}`} className="text-sm font-semibold text-[#1e3a5f]">
           ← {turma.nome}
         </Link>
         <h1 className="mt-2 text-2xl font-bold text-neutral-900">🩺 Simulador de Prontuário Eletrônico</h1>

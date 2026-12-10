@@ -33,7 +33,7 @@ export default function FormularioColarAlunos({ turmaId }: { turmaId: string }) 
         onChange={(e) => setTexto(e.target.value)}
         rows={6}
         placeholder="Cole aqui a lista de nomes, um por linha (pode vir com o número na frente)"
-        className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none"
+        className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none"
       />
 
       {nomes.length > 0 && (
@@ -54,7 +54,7 @@ export default function FormularioColarAlunos({ turmaId }: { turmaId: string }) 
           type="button"
           onClick={adicionar}
           disabled={pendente || nomes.length === 0}
-          className="rounded-lg bg-[#1a3fd4] px-4 py-2 text-xs font-bold text-white hover:brightness-110 disabled:opacity-40"
+          className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-xs font-bold text-white hover:brightness-110 disabled:opacity-40"
         >
           {pendente ? "Adicionando..." : `📋 Adicionar ${nomes.length || ""} aluno(s)`}
         </button>

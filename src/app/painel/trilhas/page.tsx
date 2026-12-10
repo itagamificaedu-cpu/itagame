@@ -14,11 +14,11 @@ export default async function PaginaTrilhas() {
   });
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-3xl">
         <div className="flex items-center justify-between">
           <div>
-            <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+            <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
               ← Voltar ao painel
             </Link>
             <h1 className="mt-2 text-2xl font-bold text-neutral-900">Trilhas educativas</h1>
@@ -26,13 +26,13 @@ export default async function PaginaTrilhas() {
           <div className="flex gap-2">
             <Link
               href="/painel/trilhas/gerar-ia"
-              className="rounded-lg border border-[#1a3fd4] px-4 py-2 text-sm font-bold text-[#1a3fd4] hover:bg-[#1a3fd4]/5"
+              className="rounded-lg border border-[#1e3a5f] px-4 py-2 text-sm font-bold text-[#1e3a5f] hover:bg-[#1e3a5f]/5"
             >
               ✨ Gerar com IA
             </Link>
             <Link
               href="/painel/trilhas/nova"
-              className="rounded-lg bg-[#1a3fd4] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
+              className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
             >
               + Nova trilha
             </Link>
@@ -41,13 +41,13 @@ export default async function PaginaTrilhas() {
 
         <Link
           href="/painel/bncc-computacao"
-          className="mt-4 flex items-center gap-3 rounded-xl border border-[#1a3fd4]/30 bg-gradient-to-r from-[#1a3fd4]/5 to-[#1a3fd4]/10 p-4 transition hover:from-[#1a3fd4]/10 hover:to-[#1a3fd4]/15"
+          className="mt-4 flex items-center gap-3 rounded-xl border border-[#1e3a5f]/30 bg-gradient-to-r from-[#1e3a5f]/5 to-[#1e3a5f]/10 p-4 transition hover:from-[#1e3a5f]/10 hover:to-[#1e3a5f]/15"
         >
           <span className="text-xl">🎯</span>
-          <span className="min-w-0 flex-1 text-sm font-bold text-[#1a3fd4]">
+          <span className="min-w-0 flex-1 text-sm font-bold text-[#1e3a5f]">
             BNCC Computação — trilhas prontas pros 3 eixos oficiais →
           </span>
-          <span className="shrink-0 rounded-full bg-[#1a3fd4] px-2.5 py-1 text-xs font-extrabold text-white">
+          <span className="shrink-0 rounded-full bg-[#1e3a5f] px-2.5 py-1 text-xs font-extrabold text-white">
             PRO+
           </span>
         </Link>
@@ -69,7 +69,7 @@ export default async function PaginaTrilhas() {
                 <li key={trilha.id}>
                   <Link
                     href={`/painel/trilhas/${trilha.id}`}
-                    className="flex items-center gap-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm transition hover:border-[#1a3fd4] hover:bg-[#1a3fd4]/5"
+                    className="flex items-center gap-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm transition hover:border-[#1e3a5f] hover:bg-[#1e3a5f]/5"
                   >
                     {trilha.capaUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -79,7 +79,7 @@ export default async function PaginaTrilhas() {
                         className="h-11 w-11 shrink-0 rounded-xl object-cover"
                       />
                     ) : (
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1a3fd4]/10 text-xl">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1e3a5f]/10 text-xl">
                         {eixo?.icone ?? (eixoSpaece ? "🟩" : "🧭")}
                       </span>
                     )}

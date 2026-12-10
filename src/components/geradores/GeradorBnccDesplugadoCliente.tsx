@@ -20,7 +20,7 @@ import {
   type DificuldadePadrao,
 } from "@/lib/geradores/bnccDesplugado";
 
-const COR_TEMA = "#1a3fd4";
+const COR_TEMA = "#1e3a5f";
 const CELULA = 34;
 
 type Atividade = "robo" | "padrao" | "passos" | "binario" | "semaforo";
@@ -247,7 +247,7 @@ export function GeradorBnccDesplugadoCliente() {
 
           <button
             onClick={() => setSemente((s) => s + 1)}
-            className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
+            className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
           >
             🔄 Gerar nova folha
           </button>
@@ -283,7 +283,7 @@ export function GeradorBnccDesplugadoCliente() {
                   return linhas;
                 })
               )}
-              <circle cx={CELULA / 2} cy={CELULA / 2} r={CELULA * 0.25} fill="#1a3fd4" />
+              <circle cx={CELULA / 2} cy={CELULA / 2} r={CELULA * 0.25} fill="#1e3a5f" />
               <circle cx={larguraLabirinto - CELULA / 2} cy={larguraLabirinto - CELULA / 2} r={CELULA * 0.25} fill="#FF8F00" />
             </svg>
           </div>

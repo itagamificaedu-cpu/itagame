@@ -10,7 +10,7 @@ export default function FormularioGerarTrilhaIa({
   turmas,
   eixo,
   eixoSpaece,
-  corDestaque = "#1a3fd4",
+  corDestaque = "#1e3a5f",
 }: {
   turmas: { id: string; nome: string }[];
   // Preenchido quando a página é aberta a partir da aba "BNCC Computação" —
@@ -65,7 +65,7 @@ export default function FormularioGerarTrilhaIa({
         <select
           value={turmaId}
           onChange={(e) => setTurmaId(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         >
           <option value="">Escolha a turma</option>
           {turmas.map((turma) => (
@@ -82,7 +82,7 @@ export default function FormularioGerarTrilhaIa({
           value={nivel}
           onChange={(e) => setNivel(e.target.value)}
           placeholder="Ex: 7º ano, Ensino Médio..."
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
       </div>
 
@@ -96,7 +96,7 @@ export default function FormularioGerarTrilhaIa({
           value={tema}
           onChange={(e) => setTema(e.target.value)}
           placeholder="Ex: pensamento computacional com jogos, segurança na internet..."
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
       </div>
 
@@ -108,7 +108,7 @@ export default function FormularioGerarTrilhaIa({
           max={8}
           value={quantidadeMissoes}
           onChange={(e) => setQuantidadeMissoes(Number(e.target.value))}
-          className="mt-1 w-32 rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-32 rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
       </div>
 

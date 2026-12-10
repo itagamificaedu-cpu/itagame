@@ -96,7 +96,7 @@ export function CriadorManualCliente() {
           id="tipo-manual"
           value={tipo}
           onChange={(e) => setTipo(e.target.value as TipoAtividadeManual)}
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         >
           <option value="quiz">Quiz (múltipla escolha)</option>
           <option value="verdadeiro_falso">Verdadeiro ou falso</option>
@@ -115,7 +115,7 @@ export function CriadorManualCliente() {
             value={disciplina}
             onChange={(e) => setDisciplina(e.target.value)}
             placeholder="Ex: Matemática"
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
           />
         </div>
         <div>
@@ -127,7 +127,7 @@ export function CriadorManualCliente() {
             value={serie}
             onChange={(e) => setSerie(e.target.value)}
             placeholder="Ex: 6º ano"
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
           />
         </div>
       </div>
@@ -141,7 +141,7 @@ export function CriadorManualCliente() {
           value={tema}
           onChange={(e) => setTema(e.target.value)}
           placeholder="Ex: Matemática — Frações"
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
       </div>
 
@@ -168,7 +168,7 @@ export function CriadorManualCliente() {
               onChange={(e) => atualizarQuestao(indiceQuestao, { enunciado: e.target.value })}
               placeholder="Digite a pergunta aqui..."
               rows={2}
-              className="mt-2 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="mt-2 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
 
             {(tipo === "quiz" || tipo === "quem_erra_cai") && (
@@ -196,7 +196,7 @@ export function CriadorManualCliente() {
                       placeholder={
                         indiceAlt < 2 ? `Alternativa ${letra}` : `Alternativa ${letra} (opcional)`
                       }
-                      className="flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+                      className="flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
                     />
                   </div>
                 ))}
@@ -227,7 +227,7 @@ export function CriadorManualCliente() {
                 value={questao.respostaTexto}
                 onChange={(e) => atualizarQuestao(indiceQuestao, { respostaTexto: e.target.value })}
                 placeholder="Resposta certa"
-                className="mt-3 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+                className="mt-3 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
               />
             )}
           </div>
@@ -236,7 +236,7 @@ export function CriadorManualCliente() {
         <button
           type="button"
           onClick={adicionarPergunta}
-          className="w-full rounded-lg border-2 border-dashed border-neutral-300 py-2.5 text-sm font-semibold text-neutral-500 hover:border-[#1a3fd4] hover:text-[#1a3fd4]"
+          className="w-full rounded-lg border-2 border-dashed border-neutral-300 py-2.5 text-sm font-semibold text-neutral-500 hover:border-[#1e3a5f] hover:text-[#1e3a5f]"
         >
           + Adicionar pergunta
         </button>
@@ -248,7 +248,7 @@ export function CriadorManualCliente() {
         type="button"
         onClick={salvar}
         disabled={enviando}
-        className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+        className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
       >
         {enviando ? "Salvando..." : "💾 Salvar atividade"}
       </button>

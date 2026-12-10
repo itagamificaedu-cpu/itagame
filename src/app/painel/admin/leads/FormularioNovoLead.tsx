@@ -41,19 +41,19 @@ export default function FormularioNovoLead() {
         value={nome}
         onChange={(e) => setNome(e.target.value)}
         placeholder="Nome / escola"
-        className="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+        className="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
       />
       <input
         value={contato}
         onChange={(e) => setContato(e.target.value)}
         placeholder="WhatsApp, e-mail..."
-        className="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+        className="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
       />
       <input
         value={origem}
         onChange={(e) => setOrigem(e.target.value)}
         placeholder="Origem (Instagram, indicação...)"
-        className="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+        className="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
       />
       <div className="flex gap-2">
         <input
@@ -61,13 +61,13 @@ export default function FormularioNovoLead() {
           onChange={(e) => setValor(e.target.value)}
           type="number"
           placeholder="R$/mês"
-          className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
         <button
           type="button"
           onClick={salvar}
           disabled={salvando || !nome || !contato}
-          className="shrink-0 rounded-lg bg-[#1a3fd4] px-4 py-2 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-50"
+          className="shrink-0 rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-50"
         >
           {salvando ? "..." : "+ Add"}
         </button>

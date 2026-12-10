@@ -11,9 +11,9 @@ export function NovaSalaCaboGuerraCliente({ turmas }: { turmas: Turma[] }) {
   const [modo, setModo] = useState<"equipes" | "individual">("equipes");
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-lg">
-        <Link href="/painel/cabo-de-guerra" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel/cabo-de-guerra" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar
         </Link>
 
@@ -32,7 +32,7 @@ export function NovaSalaCaboGuerraCliente({ turmas }: { turmas: Turma[] }) {
                 onClick={() => setModo("equipes")}
                 className={`rounded-xl border-2 py-3 text-sm font-extrabold transition ${
                   modo === "equipes"
-                    ? "border-[#1a3fd4] bg-[#1a3fd4]/10 text-[#1a3fd4]"
+                    ? "border-[#1e3a5f] bg-[#1e3a5f]/10 text-[#1e3a5f]"
                     : "border-neutral-200 text-neutral-400 hover:border-neutral-300"
                 }`}
               >
@@ -43,7 +43,7 @@ export function NovaSalaCaboGuerraCliente({ turmas }: { turmas: Turma[] }) {
                 onClick={() => setModo("individual")}
                 className={`rounded-xl border-2 py-3 text-sm font-extrabold transition ${
                   modo === "individual"
-                    ? "border-[#1a3fd4] bg-[#1a3fd4]/10 text-[#1a3fd4]"
+                    ? "border-[#1e3a5f] bg-[#1e3a5f]/10 text-[#1e3a5f]"
                     : "border-neutral-200 text-neutral-400 hover:border-neutral-300"
                 }`}
               >
@@ -69,7 +69,7 @@ export function NovaSalaCaboGuerraCliente({ turmas }: { turmas: Turma[] }) {
                   type="text"
                   defaultValue="Equipe Azul"
                   maxLength={20}
-                  className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+                  className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
                 />
                 {estado?.erros?.nomeEquipe1 && (
                   <p className="mt-1 text-xs text-red-600">{estado.erros.nomeEquipe1[0]}</p>
@@ -86,7 +86,7 @@ export function NovaSalaCaboGuerraCliente({ turmas }: { turmas: Turma[] }) {
                   type="text"
                   defaultValue="Equipe Vermelha"
                   maxLength={20}
-                  className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+                  className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
                 />
                 {estado?.erros?.nomeEquipe2 && (
                   <p className="mt-1 text-xs text-red-600">{estado.erros.nomeEquipe2[0]}</p>
@@ -103,7 +103,7 @@ export function NovaSalaCaboGuerraCliente({ turmas }: { turmas: Turma[] }) {
               id="turmaId"
               name="turmaId"
               defaultValue=""
-              className="mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             >
               <option value="">Sem turma — aluno digita um apelido</option>
               {turmas.map((turma) => (
@@ -123,7 +123,7 @@ export function NovaSalaCaboGuerraCliente({ turmas }: { turmas: Turma[] }) {
           <button
             type="submit"
             disabled={pendente}
-            className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+            className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
           >
             {pendente ? "Criando sala..." : "Criar sala"}
           </button>

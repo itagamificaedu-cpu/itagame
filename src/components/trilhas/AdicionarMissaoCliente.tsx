@@ -137,7 +137,7 @@ export function AdicionarMissaoCliente({
           value={titulo}
           onChange={(e) => setTitulo(e.target.value)}
           placeholder="Ex: Monte seu primeiro circuito"
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
       </div>
 
@@ -148,7 +148,7 @@ export function AdicionarMissaoCliente({
           onChange={(e) => setDescricao(e.target.value)}
           rows={2}
           placeholder="O que o aluno precisa fazer nessa missão"
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
       </div>
 
@@ -158,7 +158,7 @@ export function AdicionarMissaoCliente({
           <select
             value={tipoAtividade}
             onChange={(e) => setTipoAtividade(e.target.value as typeof tipoAtividade)}
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
           >
             {TIPOS_ATIVIDADE.map((t) => (
               <option key={t.valor} value={t.valor}>
@@ -174,7 +174,7 @@ export function AdicionarMissaoCliente({
             min={1}
             value={xp}
             onChange={(e) => setXp(Number(e.target.value))}
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
           />
         </div>
       </div>
@@ -186,7 +186,7 @@ export function AdicionarMissaoCliente({
         <select
           value={preRequisitoId}
           onChange={(e) => setPreRequisitoId(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         >
           <option value="">Nenhum — libera direto na publicação</option>
           {missoesExistentes.map((m) => (
@@ -205,7 +205,7 @@ export function AdicionarMissaoCliente({
             onClick={() => setCheckpointTipo("correcao_professor")}
             className={`flex-1 rounded-lg border-2 py-2 text-sm font-bold ${
               checkpointTipo === "correcao_professor"
-                ? "border-[#1a3fd4] bg-[#1a3fd4]/10 text-[#1a3fd4]"
+                ? "border-[#1e3a5f] bg-[#1e3a5f]/10 text-[#1e3a5f]"
                 : "border-neutral-200 text-neutral-500 hover:border-neutral-300"
             }`}
           >
@@ -216,7 +216,7 @@ export function AdicionarMissaoCliente({
             onClick={() => setCheckpointTipo("quiz_automatico")}
             className={`flex-1 rounded-lg border-2 py-2 text-sm font-bold ${
               checkpointTipo === "quiz_automatico"
-                ? "border-[#1a3fd4] bg-[#1a3fd4]/10 text-[#1a3fd4]"
+                ? "border-[#1e3a5f] bg-[#1e3a5f]/10 text-[#1e3a5f]"
                 : "border-neutral-200 text-neutral-500 hover:border-neutral-300"
             }`}
           >
@@ -227,7 +227,7 @@ export function AdicionarMissaoCliente({
             onClick={() => setCheckpointTipo("mapa_interativo")}
             className={`flex-1 rounded-lg border-2 py-2 text-sm font-bold ${
               checkpointTipo === "mapa_interativo"
-                ? "border-[#1a3fd4] bg-[#1a3fd4]/10 text-[#1a3fd4]"
+                ? "border-[#1e3a5f] bg-[#1e3a5f]/10 text-[#1e3a5f]"
                 : "border-neutral-200 text-neutral-500 hover:border-neutral-300"
             }`}
           >
@@ -248,7 +248,7 @@ export function AdicionarMissaoCliente({
               max={100}
               value={notaMinima}
               onChange={(e) => setNotaMinima(Number(e.target.value))}
-              className="mt-1 w-32 rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="mt-1 w-32 rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
           </div>
 
@@ -277,7 +277,7 @@ export function AdicionarMissaoCliente({
                 onChange={(e) => atualizarQuestao(indiceQuestao, { enunciado: e.target.value })}
                 placeholder="Digite a pergunta aqui..."
                 rows={2}
-                className="mt-2 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+                className="mt-2 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
               />
 
               <div className="mt-3 space-y-2">
@@ -304,7 +304,7 @@ export function AdicionarMissaoCliente({
                       placeholder={
                         indiceAlt < 2 ? `Alternativa ${letra}` : `Alternativa ${letra} (opcional)`
                       }
-                      className="flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+                      className="flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
                     />
                   </div>
                 ))}
@@ -315,7 +315,7 @@ export function AdicionarMissaoCliente({
           <button
             type="button"
             onClick={() => setQuestoes((atual) => [...atual, questaoVazia()])}
-            className="w-full rounded-lg border-2 border-dashed border-neutral-300 py-2.5 text-sm font-semibold text-neutral-500 hover:border-[#1a3fd4] hover:text-[#1a3fd4]"
+            className="w-full rounded-lg border-2 border-dashed border-neutral-300 py-2.5 text-sm font-semibold text-neutral-500 hover:border-[#1e3a5f] hover:text-[#1e3a5f]"
           >
             + Adicionar pergunta
           </button>
@@ -332,7 +332,7 @@ export function AdicionarMissaoCliente({
               max={100}
               value={notaMinima}
               onChange={(e) => setNotaMinima(Number(e.target.value))}
-              className="mt-1 w-32 rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="mt-1 w-32 rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
           </div>
           <EditorMapaPontosMissao
@@ -364,19 +364,19 @@ export function AdicionarMissaoCliente({
               value={badgeIcone}
               onChange={(e) => setBadgeIcone(e.target.value)}
               maxLength={2}
-              className="w-14 rounded-lg border border-neutral-300 px-2 py-2 text-center text-lg focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="w-14 rounded-lg border border-neutral-300 px-2 py-2 text-center text-lg focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
             <input
               value={badgeNome}
               onChange={(e) => setBadgeNome(e.target.value)}
               placeholder="Nome do badge"
-              className="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
             <input
               value={badgeDescricao}
               onChange={(e) => setBadgeDescricao(e.target.value)}
               placeholder="Descrição curta"
-              className="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
           </div>
         )}
@@ -389,7 +389,7 @@ export function AdicionarMissaoCliente({
         type="button"
         onClick={salvar}
         disabled={enviando}
-        className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+        className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
       >
         {enviando ? "Salvando..." : "+ Adicionar missão"}
       </button>

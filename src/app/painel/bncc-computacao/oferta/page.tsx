@@ -53,7 +53,7 @@ export default async function PaginaOfertaBnccComputacao({
   return (
     <main className="min-h-screen bg-white">
       <div className="border-b border-neutral-100 px-6 py-4">
-        <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar ao painel
         </Link>
       </div>
@@ -88,10 +88,10 @@ export default async function PaginaOfertaBnccComputacao({
         <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#eef1ff] px-6 py-16 sm:min-h-[420px]">
           <div className="relative w-full max-w-md">
             {/* tablet mockup */}
-            <div className="absolute left-[6%] top-0 w-[210px] rounded-2xl bg-neutral-900 p-2.5 shadow-2xl shadow-[#1a3fd4]/20 sm:w-[240px]">
+            <div className="absolute left-[6%] top-0 w-[210px] rounded-2xl bg-neutral-900 p-2.5 shadow-2xl shadow-[#1e3a5f]/20 sm:w-[240px]">
               <div className="rounded-xl bg-white p-4">
                 <div className="mb-3 flex items-center gap-1.5">
-                  <span className="h-3.5 w-3.5 rounded-[5px] bg-[#1a3fd4]" />
+                  <span className="h-3.5 w-3.5 rounded-[5px] bg-[#1e3a5f]" />
                   <span className="text-[10px] font-bold text-neutral-900">Geradores de atividades</span>
                 </div>
                 <p className="mb-2.5 text-[11px] font-bold text-neutral-900">
@@ -109,21 +109,21 @@ export default async function PaginaOfertaBnccComputacao({
             </div>
 
             {/* fanned activity cards */}
-            <div className="absolute right-[2%] top-[10%] w-[104px] -rotate-[9deg] rounded-xl border border-[#e7e9f7] bg-white p-3 shadow-lg shadow-[#1a3fd4]/10">
+            <div className="absolute right-[2%] top-[10%] w-[104px] -rotate-[9deg] rounded-xl border border-[#e7e9f7] bg-white p-3 shadow-lg shadow-[#1e3a5f]/10">
               <div className="mb-2 h-12 rounded-lg bg-[#eef1ff]" />
               <p className="text-[9px] font-bold text-neutral-900">Qual é o comando?</p>
             </div>
-            <div className="absolute right-0 top-[34%] w-[104px] rotate-[4deg] rounded-xl border border-[#e7e9f7] bg-white p-3 shadow-lg shadow-[#1a3fd4]/10">
+            <div className="absolute right-0 top-[34%] w-[104px] rotate-[4deg] rounded-xl border border-[#e7e9f7] bg-white p-3 shadow-lg shadow-[#1e3a5f]/10">
               <div className="mb-2 h-12 rounded-lg bg-[#f0fbf4]" />
               <p className="text-[9px] font-bold text-neutral-900">Sequência de setas</p>
             </div>
-            <div className="absolute right-[14%] top-[52%] w-[104px] -rotate-[2deg] rounded-xl border border-[#e7e9f7] bg-white p-3 shadow-lg shadow-[#1a3fd4]/10">
+            <div className="absolute right-[14%] top-[52%] w-[104px] -rotate-[2deg] rounded-xl border border-[#e7e9f7] bg-white p-3 shadow-lg shadow-[#1e3a5f]/10">
               <div className="mb-2 h-12 rounded-lg bg-[#eef1ff]" />
               <p className="text-[9px] font-bold text-neutral-900">Labirinto lógico</p>
             </div>
 
             {/* booklet cover */}
-            <div className="absolute bottom-0 left-[14%] flex h-[190px] w-[148px] rotate-[3deg] flex-col justify-between rounded-[10px] bg-gradient-to-br from-[#1a3fd4] to-[#12309e] p-5 shadow-xl shadow-[#12309e]/25">
+            <div className="absolute bottom-0 left-[14%] flex h-[190px] w-[148px] rotate-[3deg] flex-col justify-between rounded-[10px] bg-gradient-to-br from-[#1e3a5f] to-[#12309e] p-5 shadow-xl shadow-[#12309e]/25">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00c264" strokeWidth={2}>
                 <rect x="4" y="4" width="16" height="16" rx="3" />
                 <path d="M8 9h8M8 13h5" />
@@ -155,8 +155,8 @@ export default async function PaginaOfertaBnccComputacao({
               <>
                 <rect key="r" x={3} y={4} width={18} height={14} rx={2} />
                 <path d="M3 9h18" />
-                <circle cx={7.5} cy={6.5} r={0.6} fill="#1a3fd4" />
-                <circle cx={9.5} cy={6.5} r={0.6} fill="#1a3fd4" />
+                <circle cx={7.5} cy={6.5} r={0.6} fill="#1e3a5f" />
+                <circle cx={9.5} cy={6.5} r={0.6} fill="#1e3a5f" />
               </>,
               <path key="p" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />,
               <>
@@ -177,7 +177,7 @@ export default async function PaginaOfertaBnccComputacao({
             return (
               <div key={etapa.chave}>
                 <div className="mb-5 flex h-40 items-center justify-center rounded-2xl bg-[#f6f7fd]">
-                  <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1a3fd4" strokeWidth={1.6}>
+                  <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" strokeWidth={1.6}>
                     {icones}
                   </svg>
                 </div>
@@ -198,7 +198,7 @@ export default async function PaginaOfertaBnccComputacao({
       {/* BLOCO 3: PLANOS (checkout real) */}
       <div id="planos" className="bg-neutral-50 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-xl">
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#1a3fd4]/10 px-3 py-1 text-xs font-bold text-[#1a3fd4]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#1e3a5f]/10 px-3 py-1 text-xs font-bold text-[#1e3a5f]">
             🎯 BNCC Computação
           </span>
           <h2 className="mt-3 text-2xl font-bold text-neutral-900">
@@ -213,7 +213,7 @@ export default async function PaginaOfertaBnccComputacao({
 
           {proAtivo ? (
             <div className="mt-6 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-              <div className="bg-gradient-to-br from-[#1a3fd4] to-[#0f2a99] p-6 text-white">
+              <div className="bg-gradient-to-br from-[#1e3a5f] to-[#0f2a99] p-6 text-white">
                 <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
                   Você já é Pro — só falta o add-on
                 </span>
@@ -227,7 +227,7 @@ export default async function PaginaOfertaBnccComputacao({
                 <form action={iniciarCheckoutAddonBncc}>
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-[#1a3fd4] py-3 text-sm font-bold text-white hover:brightness-110"
+                    className="w-full rounded-lg bg-[#1e3a5f] py-3 text-sm font-bold text-white hover:brightness-110"
                   >
                     Adicionar BNCC Computação
                   </button>
@@ -236,7 +236,7 @@ export default async function PaginaOfertaBnccComputacao({
             </div>
           ) : (
             <div className="mt-6 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-              <div className="bg-gradient-to-br from-[#1a3fd4] to-[#0f2a99] p-6 text-white">
+              <div className="bg-gradient-to-br from-[#1e3a5f] to-[#0f2a99] p-6 text-white">
                 <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
                   👑 Pro anual + BNCC Computação
                 </span>
@@ -253,14 +253,14 @@ export default async function PaginaOfertaBnccComputacao({
                 <form action={iniciarCheckoutAssinaturaProComBncc}>
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-[#1a3fd4] py-3 text-sm font-bold text-white hover:brightness-110"
+                    className="w-full rounded-lg bg-[#1e3a5f] py-3 text-sm font-bold text-white hover:brightness-110"
                   >
                     Assinar Pro + BNCC Computação
                   </button>
                 </form>
                 <p className="mt-4 text-center text-xs text-neutral-400">
                   Quer só o Pro, sem BNCC Computação?{" "}
-                  <Link href="/painel/assinatura" className="font-semibold text-[#1a3fd4]">
+                  <Link href="/painel/assinatura" className="font-semibold text-[#1e3a5f]">
                     Ver planos normais
                   </Link>
                 </p>
@@ -276,9 +276,9 @@ export default async function PaginaOfertaBnccComputacao({
             </span>
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-2xl border border-[#1a3fd4]/30 bg-white">
+          <div className="mt-6 overflow-hidden rounded-2xl border border-[#1e3a5f]/30 bg-white">
             <div className="p-6">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#1a3fd4]/10 px-3 py-1 text-xs font-bold text-[#1a3fd4]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#1e3a5f]/10 px-3 py-1 text-xs font-bold text-[#1e3a5f]">
                 🎯 Kit Vitalício BNCC Computação
               </span>
               <p className="mt-3 text-2xl font-extrabold text-neutral-900">
@@ -292,7 +292,7 @@ export default async function PaginaOfertaBnccComputacao({
               <form action={iniciarCheckoutKitVitalicioBncc} className="mt-4">
                 <button
                   type="submit"
-                  className="w-full rounded-lg border-2 border-[#1a3fd4] py-3 text-sm font-bold text-[#1a3fd4] hover:bg-[#1a3fd4]/5"
+                  className="w-full rounded-lg border-2 border-[#1e3a5f] py-3 text-sm font-bold text-[#1e3a5f] hover:bg-[#1e3a5f]/5"
                 >
                   Quero o acesso vitalício
                 </button>

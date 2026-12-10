@@ -47,7 +47,7 @@ export default function GerarPinCliente({
         type="button"
         onClick={gerar}
         disabled={pendente}
-        className="text-xs font-semibold text-[#1a3fd4] hover:underline disabled:opacity-60"
+        className="text-xs font-semibold text-[#1e3a5f] hover:underline disabled:opacity-60"
       >
         {pendente ? "Gerando..." : pinMostrado || temPin ? "Trocar PIN" : "Gerar PIN"}
       </button>

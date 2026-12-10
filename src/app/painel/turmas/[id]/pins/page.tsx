@@ -21,7 +21,7 @@ export default async function PaginaPinsTurma({ params }: { params: Promise<{ id
     <main className="min-h-screen bg-white px-6 py-8">
       <div className="mx-auto max-w-2xl">
         <div className="flex items-center justify-between gap-4 print:hidden">
-          <Link href={`/painel/turmas/${turma.id}`} className="text-sm font-semibold text-[#1a3fd4]">
+          <Link href={`/painel/turmas/${turma.id}`} className="text-sm font-semibold text-[#1e3a5f]">
             ← Voltar à turma
           </Link>
           <BotaoImprimir />

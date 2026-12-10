@@ -48,7 +48,7 @@ export default async function PaginaSpaece() {
   );
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       {sessao.colaborador && turmas.length === 0 && <AvisoCriarTurma />}
       <div className="mx-auto max-w-5xl">
         {sessao.colaborador ? (

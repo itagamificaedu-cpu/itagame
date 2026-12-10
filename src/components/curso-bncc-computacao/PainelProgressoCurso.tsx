@@ -75,11 +75,11 @@ export function PainelProgressoCurso({
               {totalConcluidas} de {totalSemanas} aulas concluídas
             </p>
           </div>
-          <span className="text-2xl font-extrabold text-[#1a3fd4]">{percentual}%</span>
+          <span className="text-2xl font-extrabold text-[#1e3a5f]">{percentual}%</span>
         </div>
         <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-neutral-100">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#1a3fd4] to-[#00c264] transition-all"
+            className="h-full rounded-full bg-gradient-to-r from-[#1e3a5f] to-[#00c264] transition-all"
             style={{ width: `${percentual}%` }}
           />
         </div>
@@ -176,7 +176,7 @@ export function PainelProgressoCurso({
                             <span className="mt-0.5 flex flex-wrap items-center gap-2">
                               <span className="text-[11px] font-medium text-neutral-400">{s.modalidade}</span>
                               {s.atividadeGuiada && (
-                                <span className="text-[11px] font-bold text-[#1a3fd4]">
+                                <span className="text-[11px] font-bold text-[#1e3a5f]">
                                   {expandida ? "▲ fechar conteúdo da aula" : "📖 ver conteúdo completo da aula"}
                                 </span>
                               )}
@@ -185,7 +185,7 @@ export function PainelProgressoCurso({
                         </div>
 
                         {expandida && s.atividadeGuiada && (
-                          <div className="mx-3 mb-3 rounded-xl border border-[#1a3fd4]/20 bg-[#1a3fd4]/5 p-4">
+                          <div className="mx-3 mb-3 rounded-xl border border-[#1e3a5f]/20 bg-[#1e3a5f]/5 p-4">
                             <p className="text-sm font-bold text-neutral-900">{s.atividadeGuiada.nome}</p>
                             <p className="mt-1 text-xs text-neutral-500">
                               Faixa etária: {s.atividadeGuiada.faixaEtaria} · Recursos: {s.atividadeGuiada.recursos}
@@ -205,7 +205,7 @@ export function PainelProgressoCurso({
                             )}
                             <Link
                               href={`/painel/bncc-computacao/curso/ficha/${encodeURIComponent(s.atividadeGuiada.nome)}`}
-                              className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#1a3fd4]"
+                              className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#1e3a5f]"
                             >
                               🖨️ Imprimir ficha do aluno
                             </Link>

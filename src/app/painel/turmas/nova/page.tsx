@@ -8,9 +8,9 @@ export default function PaginaNovaTurma() {
   const [estado, action, pendente] = useActionState(criarTurma, undefined);
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-2xl">
-        <Link href="/painel/turmas" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel/turmas" className="text-sm font-semibold text-[#1e3a5f]">
           ← Minhas turmas
         </Link>
 
@@ -30,7 +30,7 @@ export default function PaginaNovaTurma() {
               type="text"
               placeholder="Ex: 6º Ano A"
               required
-              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
             {estado?.erros?.nome && <p className="mt-1 text-xs text-red-600">{estado.erros.nome[0]}</p>}
           </div>
@@ -45,7 +45,7 @@ export default function PaginaNovaTurma() {
               type="text"
               placeholder="Ex: 6º ano"
               required
-              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
             />
             {estado?.erros?.serie && <p className="mt-1 text-xs text-red-600">{estado.erros.serie[0]}</p>}
           </div>
@@ -55,7 +55,7 @@ export default function PaginaNovaTurma() {
           <button
             type="submit"
             disabled={pendente}
-            className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+            className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
           >
             {pendente ? "Criando..." : "Criar turma"}
           </button>

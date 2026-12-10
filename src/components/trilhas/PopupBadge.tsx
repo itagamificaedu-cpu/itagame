@@ -26,7 +26,7 @@ export function PopupBadge({ badge, onFechar }: Props) {
         <button
           type="button"
           onClick={onFechar}
-          className="mt-5 w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
+          className="mt-5 w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
         >
           Continuar 🚀
         </button>

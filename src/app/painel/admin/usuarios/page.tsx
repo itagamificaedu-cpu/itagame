@@ -42,9 +42,9 @@ export default async function PaginaUsuariosAdmin() {
   ).length;
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-4xl">
-        <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar ao painel
         </Link>
 
@@ -100,7 +100,7 @@ export default async function PaginaUsuariosAdmin() {
                       ) : proAtivo ? (
                         <span
                           className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                            a.cortesia ? "bg-amber-100 text-amber-700" : "bg-[#1a3fd4]/10 text-[#1a3fd4]"
+                            a.cortesia ? "bg-amber-100 text-amber-700" : "bg-[#1e3a5f]/10 text-[#1e3a5f]"
                           }`}
                         >
                           {a.cortesia ? "🎁 cortesia" : "👑 Pro"}

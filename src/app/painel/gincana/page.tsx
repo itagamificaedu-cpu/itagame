@@ -18,9 +18,9 @@ export default async function PaginaGincanas() {
   });
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-2xl">
-        <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar ao painel
         </Link>
 
@@ -28,7 +28,7 @@ export default async function PaginaGincanas() {
           <h1 className="text-2xl font-bold text-neutral-900">🏆 Gincana Interativa</h1>
           <Link
             href="/painel/gincana/nova"
-            className="whitespace-nowrap rounded-lg bg-[#1a3fd4] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
+            className="whitespace-nowrap rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
           >
             + Nova gincana
           </Link>
@@ -49,7 +49,7 @@ export default async function PaginaGincanas() {
             <Link
               key={gincana.id}
               href={`/painel/gincana/${gincana.id}`}
-              className="flex items-center justify-between gap-4 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm transition hover:border-[#1a3fd4] hover:bg-[#1a3fd4]/5"
+              className="flex items-center justify-between gap-4 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm transition hover:border-[#1e3a5f] hover:bg-[#1e3a5f]/5"
             >
               <div className="min-w-0">
                 <p className="font-bold text-neutral-900">{gincana.nome}</p>

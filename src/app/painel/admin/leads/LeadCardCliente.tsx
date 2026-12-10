@@ -92,7 +92,7 @@ export default function LeadCardCliente({ lead }: { lead: Lead }) {
             onChange={(e) => setNotas(e.target.value)}
             rows={2}
             placeholder="Anotações da conversa..."
-            className="w-full rounded-lg border border-neutral-300 px-2 py-1.5 text-sm focus:border-[#1a3fd4] focus:outline-none"
+            className="w-full rounded-lg border border-neutral-300 px-2 py-1.5 text-sm focus:border-[#1e3a5f] focus:outline-none"
           />
           <div className="flex items-center gap-2">
             <label className="text-xs text-neutral-500">Próximo contato:</label>
@@ -105,14 +105,14 @@ export default function LeadCardCliente({ lead }: { lead: Lead }) {
             <button
               onClick={salvarNotas}
               disabled={salvando}
-              className="ml-auto rounded-lg bg-[#1a3fd4] px-3 py-1 text-xs font-bold text-white hover:brightness-110"
+              className="ml-auto rounded-lg bg-[#1e3a5f] px-3 py-1 text-xs font-bold text-white hover:brightness-110"
             >
               Salvar
             </button>
           </div>
         </div>
       ) : (
-        <button onClick={() => setEditando(true)} className="mt-2 text-xs font-semibold text-[#1a3fd4]">
+        <button onClick={() => setEditando(true)} className="mt-2 text-xs font-semibold text-[#1e3a5f]">
           ✏️ Anotar / agendar contato
         </button>
       )}

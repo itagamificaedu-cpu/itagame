@@ -101,7 +101,7 @@ export function EditorMapaPontosMissao({ imagemUrl, pontos, onChangeImagem, onCh
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={enviando}
-          className="mt-2 rounded-lg border border-[#1a3fd4] px-3 py-1.5 text-xs font-bold text-[#1a3fd4] hover:bg-[#1a3fd4]/5 disabled:opacity-60"
+          className="mt-2 rounded-lg border border-[#1e3a5f] px-3 py-1.5 text-xs font-bold text-[#1e3a5f] hover:bg-[#1e3a5f]/5 disabled:opacity-60"
         >
           {enviando ? "Processando..." : imagemUrl ? "Trocar imagem" : "Escolher imagem"}
         </button>
@@ -142,7 +142,7 @@ export function EditorMapaPontosMissao({ imagemUrl, pontos, onChangeImagem, onCh
                     value={ponto.label}
                     onChange={(e) => atualizarLabel(ponto.id, e.target.value)}
                     placeholder="Nome do ponto (ex: Praça Central)"
-                    className="flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+                    className="flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
                   />
                   <button
                     type="button"

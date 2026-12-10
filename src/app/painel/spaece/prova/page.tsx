@@ -48,7 +48,7 @@ export default async function PaginaNovaProva() {
     .filter((s) => s.total >= 10);
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-4 py-10 sm:px-6">
+    <main className="min-h-screen bg-[#f0f4f8] px-4 py-10 sm:px-6">
       {sessao.colaborador && turmas.length === 0 && <AvisoCriarTurma />}
       <div className="mx-auto max-w-2xl">
         <Link href="/painel/spaece" className="text-sm font-semibold" style={{ color: VERDE_SPAECE }}>

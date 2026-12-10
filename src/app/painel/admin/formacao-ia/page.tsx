@@ -20,9 +20,9 @@ export default async function PainelAdminFormacaoIA() {
   ).length;
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-5xl">
-        <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar ao painel
         </Link>
 
@@ -31,7 +31,7 @@ export default async function PainelAdminFormacaoIA() {
             <h1 className="text-2xl font-bold text-neutral-900">Formação em IA — Matrículas</h1>
             <p className="mt-1 text-sm text-neutral-500">{CURSO_FORMACAO_IA.edicao}</p>
           </div>
-          <span className="whitespace-nowrap rounded-full bg-[#1a3fd4]/10 px-3 py-1 text-xs font-bold text-[#1a3fd4]">
+          <span className="whitespace-nowrap rounded-full bg-[#1e3a5f]/10 px-3 py-1 text-xs font-bold text-[#1e3a5f]">
             {usadas} / {CURSO_FORMACAO_IA.vagasTotal} vagas
           </span>
         </div>

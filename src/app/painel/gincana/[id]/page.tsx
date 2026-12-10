@@ -55,9 +55,9 @@ export default async function PaginaGincana({ params }: { params: Promise<{ id: 
   });
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-3xl">
-        <Link href="/painel/gincana" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel/gincana" className="text-sm font-semibold text-[#1e3a5f]">
           ← Gincanas
         </Link>
 

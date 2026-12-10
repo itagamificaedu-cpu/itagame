@@ -21,7 +21,7 @@ export default function FormularioAdicionarProfessor() {
           type="email"
           placeholder="E-mail do professor já cadastrado"
           required
-          className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
         {estado?.erros?.email && <p className="mt-1 text-xs text-red-600">{estado.erros.email[0]}</p>}
         {estado?.mensagem && <p className="mt-1 text-xs text-red-600">{estado.mensagem}</p>}
@@ -29,7 +29,7 @@ export default function FormularioAdicionarProfessor() {
       <button
         type="submit"
         disabled={pendente}
-        className="whitespace-nowrap rounded-lg bg-[#1a3fd4] px-4 py-2 text-sm font-bold text-white hover:brightness-110 disabled:opacity-60"
+        className="whitespace-nowrap rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-bold text-white hover:brightness-110 disabled:opacity-60"
       >
         {pendente ? "Adicionando..." : "+ Adicionar"}
       </button>

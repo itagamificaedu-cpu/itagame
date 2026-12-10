@@ -35,8 +35,8 @@ export function CertificadoImprimivel({ codigo, dataEmissao }: { codigo: string;
         <BotaoImprimirCurso texto="🖨️ Imprimir certificado / salvar em PDF" />
       </div>
 
-      <div className="mt-6 rounded-2xl border-4 border-[#1a3fd4] bg-white p-8 print:mt-0 print:rounded-none print:border-2">
-        <p className="text-center text-xs font-bold uppercase tracking-widest text-[#1a3fd4]">
+      <div className="mt-6 rounded-2xl border-4 border-[#1e3a5f] bg-white p-8 print:mt-0 print:rounded-none print:border-2">
+        <p className="text-center text-xs font-bold uppercase tracking-widest text-[#1e3a5f]">
           Programa de Capacitação em Educação Digital e Tecnologia
         </p>
         <h1 className="mt-2 text-center text-2xl font-extrabold text-neutral-900">Certificado de Conclusão</h1>

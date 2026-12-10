@@ -46,13 +46,13 @@ export default async function PaginaCursoBnccComputacao() {
   ];
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-3xl">
-        <Link href="/painel/bncc-computacao" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel/bncc-computacao" className="text-sm font-semibold text-[#1e3a5f]">
           ← BNCC Computação
         </Link>
 
-        <div className="mt-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#1a3fd4] to-[#0e2694] p-8 text-white shadow-sm">
+        <div className="mt-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#1e3a5f] to-[#12263f] p-8 text-white shadow-sm">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur">
             🎓 Formação continuada · incluso no seu acesso
           </p>

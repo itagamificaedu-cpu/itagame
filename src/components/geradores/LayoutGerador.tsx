@@ -3,11 +3,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export const PALETA_CORES = ["#e11d48", "#1a3fd4", "#00c264", "#f59e0b", "#7c3aed", "#0ea5e9"];
+export const PALETA_CORES = ["#e11d48", "#1e3a5f", "#00c264", "#f59e0b", "#7c3aed", "#0ea5e9"];
 
 export function LayoutGerador({
   titulo,
-  cor = "#1a3fd4",
+  cor = "#1e3a5f",
   config,
   children,
 }: {
@@ -17,7 +17,7 @@ export function LayoutGerador({
   children: ReactNode;
 }) {
   return (
-    <main className="min-h-screen bg-neutral-50">
+    <main className="min-h-screen bg-[#f0f4f8]">
       <div
         className="border-b-4 bg-white px-6 py-4 print:hidden"
         style={{ borderColor: cor }}
@@ -85,7 +85,7 @@ export function CampoConfig({ rotulo, children }: { rotulo: string; children: Re
 export function CabecalhoFolha({
   titulo,
   subtitulo,
-  cor = "#1a3fd4",
+  cor = "#1e3a5f",
 }: {
   titulo: string;
   subtitulo?: string;
@@ -115,7 +115,7 @@ export function CabecalhoFolha({
   );
 }
 
-export function EstrelaDivisoria({ cor = "#1a3fd4" }: { cor?: string }) {
+export function EstrelaDivisoria({ cor = "#1e3a5f" }: { cor?: string }) {
   return (
     <div className="my-6 flex items-center gap-3">
       <div className="h-0.5 flex-1" style={{ backgroundColor: cor }} />

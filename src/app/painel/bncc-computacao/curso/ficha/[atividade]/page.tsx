@@ -21,11 +21,11 @@ export default async function PaginaFichaAlunoAtividade({
   if (!atividade) notFound();
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10 print:bg-white print:px-0 print:py-0">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10 print:bg-white print:px-0 print:py-0">
       <div className="mx-auto max-w-2xl">
         <Link
           href="/painel/bncc-computacao/curso"
-          className="text-sm font-semibold text-[#1a3fd4] print:hidden"
+          className="text-sm font-semibold text-[#1e3a5f] print:hidden"
         >
           ← Curso de Formação
         </Link>

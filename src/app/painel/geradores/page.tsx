@@ -63,9 +63,9 @@ export default async function PaginaGeradores() {
   await exigirAssinaturaAtiva();
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-4xl">
-        <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
           ← Voltar ao painel
         </Link>
         <h1 className="mt-4 text-2xl font-bold text-neutral-900">Geradores de atividades</h1>
@@ -81,9 +81,9 @@ export default async function PaginaGeradores() {
                 <Link
                   key={item.slug}
                   href={`/painel/geradores/${item.slug}`}
-                  className="flex items-start gap-4 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm transition hover:border-[#1a3fd4] hover:bg-[#1a3fd4]/5"
+                  className="flex items-start gap-4 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm transition hover:border-[#1e3a5f] hover:bg-[#1e3a5f]/5"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1a3fd4]/10 text-xl">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1e3a5f]/10 text-xl">
                     {item.icone}
                   </span>
                   <div>

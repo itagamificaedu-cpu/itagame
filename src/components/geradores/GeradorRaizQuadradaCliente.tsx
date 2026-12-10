@@ -88,7 +88,7 @@ export function GeradorRaizQuadradaCliente() {
 
           <button
             onClick={() => setSemente((s) => s + 1)}
-            className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
+            className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
           >
             🔄 Gerar nova folha
           </button>

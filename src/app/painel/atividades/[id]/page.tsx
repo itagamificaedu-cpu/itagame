@@ -48,9 +48,9 @@ export default async function PaginaDetalheAtividade({
   const podeIniciarSala = !TIPOS_SEM_SALA_AO_VIVO.has(atividade.tipo);
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-2xl">
-        <Link href="/painel/atividades" className="text-sm font-semibold text-[#1a3fd4]">
+        <Link href="/painel/atividades" className="text-sm font-semibold text-[#1e3a5f]">
           ← Minhas atividades
         </Link>
 
@@ -90,7 +90,7 @@ export default async function PaginaDetalheAtividade({
             {atividade.competenciasBncc.map((competencia) => (
               <span
                 key={competencia}
-                className="rounded-full bg-[#1a3fd4]/10 px-3 py-1 text-xs font-semibold text-[#1a3fd4]"
+                className="rounded-full bg-[#1e3a5f]/10 px-3 py-1 text-xs font-semibold text-[#1e3a5f]"
               >
                 {competencia}
               </span>
@@ -230,7 +230,7 @@ function BlocoAssociarColunas({
           <ol className="space-y-2">
             {conteudo.questoes.map((questao, indice) => (
               <li key={indice} className="rounded-lg border border-neutral-200 px-3 py-2 text-sm">
-                <span className="font-semibold text-[#1a3fd4]">{indice + 1}.</span> {questao.enunciado}
+                <span className="font-semibold text-[#1e3a5f]">{indice + 1}.</span> {questao.enunciado}
               </li>
             ))}
           </ol>
@@ -240,7 +240,7 @@ function BlocoAssociarColunas({
           <ol className="space-y-2">
             {conteudo.colunaB.map((definicao, indice) => (
               <li key={indice} className="rounded-lg border border-neutral-200 px-3 py-2 text-sm">
-                <span className="font-semibold text-[#1a3fd4]">{letras[indice]}.</span> {definicao}
+                <span className="font-semibold text-[#1e3a5f]">{letras[indice]}.</span> {definicao}
               </li>
             ))}
           </ol>
@@ -303,7 +303,7 @@ function BlocoApresentacao({ conteudo, gabarito }: { conteudo: ConteudoBase; gab
             key={indice}
             className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
           >
-            <div className="bg-gradient-to-br from-[#1a3fd4] to-[#0e2694] px-6 py-4">
+            <div className="bg-gradient-to-br from-[#1e3a5f] to-[#12263f] px-6 py-4">
               <p className="text-xs font-semibold text-white/70">Slide {indice + 1}</p>
               <p className="text-lg font-bold text-white">{slide.enunciado}</p>
             </div>

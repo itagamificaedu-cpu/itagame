@@ -18,7 +18,7 @@ import {
 import type { EixoBnccComputacao } from "@/lib/bnccComputacao";
 import { LancarSimuladoComoSala } from "./LancarSimuladoComoSala";
 
-const COR_TEMA = "#1a3fd4";
+const COR_TEMA = "#1e3a5f";
 const LETRAS = ["A", "B", "C", "D"];
 
 export function GeradorBnccComputacaoCliente({ turmas }: { turmas: { id: string; nome: string }[] }) {
@@ -96,7 +96,7 @@ export function GeradorBnccComputacaoCliente({ turmas }: { turmas: { id: string;
 
           <button
             onClick={() => setSemente((s) => s + 1)}
-            className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
+            className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
           >
             🔄 Sortear novo simulado
           </button>
@@ -170,7 +170,7 @@ export function GeradorBnccComputacaoCliente({ turmas }: { turmas: { id: string;
                     if (ehCorreta) estilo = "border-[#00c264] bg-[#00c264]/10";
                     else if (selecionada) estilo = "border-[#e11d48] bg-[#e11d48]/10";
                   } else if (online && selecionada) {
-                    estilo = "border-[#1a3fd4] bg-[#1a3fd4]/5";
+                    estilo = "border-[#1e3a5f] bg-[#1e3a5f]/5";
                   } else if (!online && mostrarRespostas && ehCorreta) {
                     estilo = "border-[#00c264] bg-[#00c264]/10";
                   }
@@ -195,8 +195,8 @@ export function GeradorBnccComputacaoCliente({ turmas }: { turmas: { id: string;
                       <span
                         className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-extrabold"
                         style={{
-                          borderColor: online && selecionada ? "#1a3fd4" : "#d4d4d4",
-                          color: online && selecionada ? "#1a3fd4" : "#737373",
+                          borderColor: online && selecionada ? "#1e3a5f" : "#d4d4d4",
+                          color: online && selecionada ? "#1e3a5f" : "#737373",
                         }}
                       >
                         {LETRAS[indiceAlt]}

@@ -13,18 +13,18 @@ export default async function PaginaTurmas() {
   });
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-3xl">
         <div className="flex items-center justify-between">
           <div>
-            <Link href="/painel" className="text-sm font-semibold text-[#1a3fd4]">
+            <Link href="/painel" className="text-sm font-semibold text-[#1e3a5f]">
               ← Voltar ao painel
             </Link>
             <h1 className="mt-2 text-2xl font-bold text-neutral-900">Minhas turmas</h1>
           </div>
           <Link
             href="/painel/turmas/nova"
-            className="rounded-lg bg-[#1a3fd4] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
+            className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
           >
             + Nova turma
           </Link>
@@ -44,9 +44,9 @@ export default async function PaginaTurmas() {
               <li key={turma.id}>
                 <Link
                   href={`/painel/turmas/${turma.id}`}
-                  className="flex items-center gap-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm transition hover:border-[#1a3fd4] hover:bg-[#1a3fd4]/5"
+                  className="flex items-center gap-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm transition hover:border-[#1e3a5f] hover:bg-[#1e3a5f]/5"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1a3fd4]/10 text-xl">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1e3a5f]/10 text-xl">
                     🏫
                   </span>
                   <div className="min-w-0 flex-1">

@@ -91,7 +91,7 @@ export function MenuLateral({
   return (
     <>
       {/* Barra de cima no celular */}
-      <div className="fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between bg-[#1e3a5f] px-4 text-white shadow-md lg:hidden">
+      <div className="fixed inset-x-0 top-0 z-50 flex h-14 print:hidden items-center justify-between bg-[#1e3a5f] px-4 text-white shadow-md lg:hidden">
         <span className="flex items-center gap-2 font-extrabold">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f5a623]">🎓</span>
           ItaGameficaEdu
@@ -103,7 +103,7 @@ export function MenuLateral({
       {aberto && <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setAberto(false)} />}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-[#1e3a5f] text-white transition-transform lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 print:hidden flex-col bg-[#1e3a5f] text-white transition-transform lg:translate-x-0 ${
           aberto ? "translate-x-0" : "-translate-x-full"
         }`}
       >

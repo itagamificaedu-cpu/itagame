@@ -17,7 +17,7 @@ export function FichaAlunoImprimivel({ atividade }: { atividade: AtividadeGuiada
       </div>
 
       <div className="rounded-2xl border-2 border-neutral-200 bg-white p-8 print:rounded-none print:border-0">
-        <p className="text-xs font-bold uppercase tracking-wide text-[#1a3fd4]">
+        <p className="text-xs font-bold uppercase tracking-wide text-[#1e3a5f]">
           Ficha do Aluno · Curso de Formação BNCC Computação
         </p>
         <h1 className="mt-1 text-2xl font-extrabold text-neutral-900">{atividade.nome}</h1>
@@ -48,7 +48,7 @@ export function FichaAlunoImprimivel({ atividade }: { atividade: AtividadeGuiada
           {atividade.passoAPasso.map((passo, indice) => (
             <div key={indice} className="break-inside-avoid">
               <p className="text-sm text-neutral-700">
-                <span className="font-bold text-[#1a3fd4]">Etapa {indice + 1}.</span> {passo}
+                <span className="font-bold text-[#1e3a5f]">Etapa {indice + 1}.</span> {passo}
               </p>
               <div className="mt-2 h-20 rounded-lg border border-dashed border-neutral-300 print:h-24" />
             </div>

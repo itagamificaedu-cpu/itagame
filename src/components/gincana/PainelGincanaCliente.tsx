@@ -112,7 +112,7 @@ export function PainelGincanaCliente({
                 }
               }}
               disabled={pendente}
-              className="whitespace-nowrap rounded-lg border-2 border-[#1a3fd4] px-4 py-2 text-sm font-bold text-[#1a3fd4] hover:bg-[#1a3fd4]/5"
+              className="whitespace-nowrap rounded-lg border-2 border-[#1e3a5f] px-4 py-2 text-sm font-bold text-[#1e3a5f] hover:bg-[#1e3a5f]/5"
             >
               🏁 Encerrar gincana
             </button>
@@ -165,7 +165,7 @@ export function PainelGincanaCliente({
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  <span className="text-xl font-extrabold text-[#1a3fd4]">{time.total}</span>
+                  <span className="text-xl font-extrabold text-[#1e3a5f]">{time.total}</span>
                   <div className="flex gap-1">
                     <button
                       type="button"
@@ -217,7 +217,7 @@ export function PainelGincanaCliente({
                 executar(() => adicionarTurmaNaGincana(gincanaId, fd));
                 setTurmaParaAdicionar("");
               }}
-              className="rounded-lg bg-[#1a3fd4] px-4 py-2 text-sm font-bold text-white hover:brightness-110 disabled:opacity-40"
+              className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-bold text-white hover:brightness-110 disabled:opacity-40"
             >
               Adicionar
             </button>
@@ -344,7 +344,7 @@ export function PainelGincanaCliente({
                         <Link
                           href={`/painel/salas/${s.salaCodigo}`}
                           target="_blank"
-                          className="rounded-full bg-[#1a3fd4]/10 px-3 py-1 text-xs font-bold text-[#1a3fd4] hover:bg-[#1a3fd4]/20"
+                          className="rounded-full bg-[#1e3a5f]/10 px-3 py-1 text-xs font-bold text-[#1e3a5f] hover:bg-[#1e3a5f]/20"
                         >
                           {s.turmaNome}: abrir sala {s.salaCodigo}
                         </Link>

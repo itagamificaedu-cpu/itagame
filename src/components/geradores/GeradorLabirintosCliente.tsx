@@ -107,7 +107,7 @@ export function GeradorLabirintosCliente() {
 
           <button
             onClick={() => setSemente((s) => s + 1)}
-            className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
+            className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110"
           >
             🔄 Gerar novo labirinto
           </button>
@@ -189,13 +189,13 @@ export function GeradorLabirintosCliente() {
             <polyline
               points={tracoPontos.map(([x, y]) => `${x},${y}`).join(" ")}
               fill="none"
-              stroke="#1a3fd4"
+              stroke="#1e3a5f"
               strokeWidth={4}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           )}
-          <circle cx={CELULA / 2} cy={CELULA / 2} r={CELULA * 0.25} fill="#1a3fd4" />
+          <circle cx={CELULA / 2} cy={CELULA / 2} r={CELULA * 0.25} fill="#1e3a5f" />
           <circle cx={largura - CELULA / 2} cy={altura - CELULA / 2} r={CELULA * 0.25} fill="#FF8F00" />
         </svg>
       </div>

@@ -50,13 +50,13 @@ export function FormularioItemLojaCliente({ turmaId }: { turmaId: string }) {
           value={icone}
           onChange={(e) => setIcone(e.target.value)}
           maxLength={2}
-          className="w-14 rounded-lg border border-neutral-300 px-2 py-2 text-center text-lg focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="w-14 rounded-lg border border-neutral-300 px-2 py-2 text-center text-lg focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
         <input
           value={nome}
           onChange={(e) => setNome(e.target.value)}
           placeholder="Nome do prêmio"
-          className="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+          className="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
         />
       </div>
 
@@ -65,7 +65,7 @@ export function FormularioItemLojaCliente({ turmaId }: { turmaId: string }) {
         onChange={(e) => setDescricao(e.target.value)}
         rows={2}
         placeholder="Descrição (opcional)"
-        className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+        className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
       />
 
       <div className="grid grid-cols-2 gap-4">
@@ -76,7 +76,7 @@ export function FormularioItemLojaCliente({ turmaId }: { turmaId: string }) {
             min={1}
             value={custoXp}
             onChange={(e) => setCustoXp(Number(e.target.value))}
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
           />
         </div>
         <div>
@@ -87,7 +87,7 @@ export function FormularioItemLojaCliente({ turmaId }: { turmaId: string }) {
             value={estoque}
             onChange={(e) => setEstoque(e.target.value)}
             placeholder="Ilimitado"
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1a3fd4] focus:outline-none focus:ring-1 focus:ring-[#1a3fd4]"
+            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-[#1e3a5f] focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]"
           />
         </div>
       </div>
@@ -98,7 +98,7 @@ export function FormularioItemLojaCliente({ turmaId }: { turmaId: string }) {
         type="button"
         onClick={salvar}
         disabled={enviando || !nome.trim()}
-        className="w-full rounded-lg bg-[#1a3fd4] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+        className="w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
       >
         {enviando ? "Salvando..." : "+ Adicionar item"}
       </button>

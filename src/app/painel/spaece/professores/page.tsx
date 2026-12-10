@@ -22,7 +22,7 @@ export default async function PaginaProfessoresSpaece() {
   const aparelhos = conta ? await prisma.sessaoColaborador.count({ where: { usuarioId: conta.id } }) : 0;
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-6 py-10">
+    <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-xl">
         <Link href="/painel/spaece" className="text-sm font-semibold" style={{ color: VERDE_SPAECE }}>
           ← Voltar ao SPAECE 9º ano
