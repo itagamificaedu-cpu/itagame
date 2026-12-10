@@ -139,7 +139,7 @@ export function PaginaInicial() {
               Menos tempo preparando aula.{" "}
               <span className="text-[#f5a623]">Mais alunos participando.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-justify text-lg leading-relaxed text-white/75">
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
               Crie atividades com inteligência artificial, corrija redações, aplique desafios ao vivo e acompanhe
               cada turma em um só lugar. Feito por professores do Ceará para a sala de aula de verdade.
             </p>

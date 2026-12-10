@@ -61,6 +61,7 @@ export default async function PaginaPainel() {
     month: "long",
     timeZone: "America/Fortaleza",
   });
+  const hojeTexto = hoje.charAt(0).toUpperCase() + hoje.slice(1);
 
   const numeros = [
     { rotulo: "Atividades criadas", valor: totalAtividades, icone: "📚", cor: "#1e3a5f", href: "/painel/atividades" },
@@ -79,7 +80,7 @@ export default async function PaginaPainel() {
           <div>
             <h1 className="text-2xl font-extrabold text-[#1e3a5f]">Dashboard</h1>
             <p className="text-sm text-neutral-500">
-              Bem-vindo, {primeiroNome} · <span className="capitalize">{hoje}</span>
+              Bem-vindo, {primeiroNome} · {hojeTexto}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
