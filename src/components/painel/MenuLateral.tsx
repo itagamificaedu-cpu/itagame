@@ -8,6 +8,8 @@ import { sair } from "@/app/actions/autenticacao";
 // Menu lateral no padrão da plataforma ITA (10/12/2026): azul-marinho, item ativo em dourado.
 
 export const URL_SALA_ALUNOS = "https://salaalunosconectados.itatecnologiaeducacional.tech";
+// Abre a Sala já logado (login único, etapa 2 da unificação).
+export const ABRIR_SALA = "/api/sala/abrir";
 
 type Item = { href: string; rotulo: string; icone: string; externo?: boolean };
 type Secao = { titulo: string; itens: Item[] };
@@ -50,7 +52,7 @@ function montarSecoes(papel: string): Secao[] {
     },
     {
       titulo: "Alunos",
-      itens: [{ href: URL_SALA_ALUNOS, rotulo: "Sala Alunos Conectados", icone: "🚀", externo: true }],
+      itens: [{ href: ABRIR_SALA, rotulo: "Sala Alunos Conectados", icone: "🚀", externo: true }],
     },
   ];
 

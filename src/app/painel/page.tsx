@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { exigirAssinaturaAtiva, getUsuarioAtual } from "@/lib/acessoDados";
 import { prisma } from "@/lib/prisma";
-import { URL_SALA_ALUNOS } from "@/components/painel/MenuLateral";
+import { ABRIR_SALA } from "@/components/painel/MenuLateral";
 
 // Dashboard no padrão visual da plataforma ITA (10/12/2026):
 // menu lateral azul-marinho, cartões de número com borda colorida e atalhos coloridos.
@@ -188,7 +188,7 @@ export default async function PaginaPainel() {
                 Onde os alunos jogam, ganham XP e acompanham o ranking da turma.
               </p>
               <a
-                href={URL_SALA_ALUNOS}
+                href={ABRIR_SALA}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-block rounded-lg bg-[#f5a623] px-4 py-2 text-sm font-bold text-white hover:brightness-105"
