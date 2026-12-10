@@ -1135,3 +1135,65 @@ model Presenca {
   @@index([turmaId, data])
   @@map("presencas")
 }
+
+// ── Sala Maker (trazida do ITA para o ItaGame em 10/12/2026) ──────────────
+// Cada professor (ou escola) tem a sua sala maker: agenda de uso, projetos,
+// equipamentos e alunos inscritos (alunos das turmas do próprio ItaGame).
+model SalaMakerConfig {
+  id          String  @id @default(cuid())
+  professorId String  @unique
+  nome        String  @default("Sala Maker")
+  descricao   String  @default("Inovação e tecnologia")
+  @@map("sala_maker_config")
+}
+
+model SalaMakerAgendamento {
+  id          String   @id @default(cuid())
+  professorId String
+  data        DateTime @db.Date
+  inicio      String
+  fim         String
+  turma       String
+  responsavel String
+  finalidade  String
+  status      String   @default("pendente") // pendente | aprovado | recusado | cancelado | concluido
+  criadoEm    DateTime @default(now())
+  @@index([professorId, data])
+  @@map("sala_maker_agendamentos")
+}
+
+model SalaMakerAtividade {
+  id          String    @id @default(cuid())
+  professorId String
+  titulo      String
+  descricao   String    @default("")
+  turma       String    @default("")
+  status      String    @default("andamento") // planejada | andamento | concluida
+  inicio      DateTime? @db.Date
+  fim         DateTime? @db.Date
+  criadaEm    DateTime  @default(now())
+  @@index([professorId])
+  @@map("sala_maker_atividades")
+}
+
+model SalaMakerEquipamento {
+  id          String   @id @default(cuid())
+  professorId String
+  nome        String
+  categoria   String   @default("")
+  quantidade  Int      @default(1)
+  status      String   @default("disponivel") // disponivel | em_uso | manutencao | quebrado
+  observacao  String   @default("")
+  criadoEm    DateTime @default(now())
+  @@index([professorId])
+  @@map("sala_maker_equipamentos")
+}
+
+model SalaMakerInscricao {
+  id          String   @id @default(cuid())
+  professorId String
+  alunoId     String
+  criadaEm    DateTime @default(now())
+  @@unique([professorId, alunoId])
+  @@map("sala_maker_inscricoes")
+}

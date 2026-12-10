@@ -22,6 +22,7 @@ function montarSecoes(papel: string): Secao[] {
         { href: "/painel", rotulo: "Dashboard", icone: "🏠" },
         { href: "/painel/turmas", rotulo: "Turmas e alunos", icone: "👥" },
         { href: "/painel/presenca", rotulo: "Presença", icone: "✅" },
+        { href: "/painel/sala-maker", rotulo: "Sala Maker", icone: "🔧" },
         { href: "/painel/atividades", rotulo: "Minhas atividades", icone: "📚" },
       ],
     },
@@ -44,6 +45,10 @@ function montarSecoes(papel: string): Secao[] {
     {
       titulo: "Avaliação e formação",
       itens: [
+        // Trazidos do ITA em 10/12/2026 (o Corretor continua no PythonAnywhere).
+        { href: "/painel/corretor", rotulo: "Resultados do Corretor", icone: "📋" },
+        { href: "/painel/desempenho", rotulo: "Desempenho acadêmico", icone: "📊" },
+        { href: "https://correcaoonlineita.pythonanywhere.com", rotulo: "Corretor de Provas", icone: "📝", externo: true },
         { href: "/painel/spaece", rotulo: "SPAECE 9º ano", icone: "🟩" },
         { href: "/painel/bncc-computacao", rotulo: "BNCC Computação", icone: "🎯" },
         { href: "/formacao-ia", rotulo: "Formação em IA", icone: "🎓" },
