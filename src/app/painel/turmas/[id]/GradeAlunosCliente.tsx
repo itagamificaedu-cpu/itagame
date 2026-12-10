@@ -66,7 +66,11 @@ export default function GradeAlunosCliente({
         </button>
         <a href={`/painel/turmas/${turmaId}/pins`}
           className="rounded-xl bg-[#f5a623] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#e0951a]">
-          🖨️ Imprimir
+          🖨️ Lista de PINs
+        </a>
+        <a href={`/painel/turmas/${turmaId}/carteirinhas`}
+          className="rounded-xl bg-[#1e3a5f] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#162d4a]">
+          🪪 Carteirinhas
         </a>
       </div>
 
@@ -140,10 +144,10 @@ function CartaoAluno({ aluno, turmaId, turmaNome, cor }: { aluno: AlunoCartao; t
       )}
 
       <div className="mt-4 grid grid-cols-3 gap-2">
-        <button type="button" onClick={() => setModo(modo === "perfil" ? "normal" : "perfil")}
-          className="rounded-lg border border-[#bfdbfe] bg-[#eff6ff] py-2 text-xs font-bold text-[#1d4ed8] hover:bg-[#dbeafe]">
-          {modo === "perfil" ? "Fechar" : "Ver perfil"}
-        </button>
+        <a href={`/painel/turmas/${turmaId}/aluno/${aluno.id}`}
+          className="rounded-lg border border-[#bfdbfe] bg-[#eff6ff] py-2 text-center text-xs font-bold text-[#1d4ed8] hover:bg-[#dbeafe]">
+          Ver perfil
+        </a>
         <button type="button" onClick={() => setModo("editar")}
           className="rounded-lg border border-[#fde68a] bg-[#fffbeb] py-2 text-xs font-bold text-[#a16207] hover:bg-[#fef3c7]">
           Editar

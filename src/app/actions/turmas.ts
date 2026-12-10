@@ -289,3 +289,21 @@ export async function editarAluno(turmaId: string, alunoId: string, nome: string
   revalidatePath(`/painel/turmas/${turmaId}`);
   return { ok: true as const };
 }
+
+// Passar o aluno para outra turma do mesmo professor (perfil do aluno, 10/12/2026).
+// As presenças vão junto. Na Sala Alunos Conectados ele continua na turma de lá.
+export async function transferirAluno(turmaId: string, alunoId: string, turmaDestinoId: string) {
+  const sessao = await exigirAssinaturaAtiva();
+  await verificarDonoTurma(turmaId, sessao.userId, sessao);
+  await verificarDonoTurma(turmaDestinoId, sessao.userId, sessao);
+  if (turmaId === turmaDestinoId) return { ok: false as const, erro: "Escolha uma turma diferente." };
+  const aluno = await prisma.aluno.findFirst({ where: { id: alunoId, turmaId } });
+  if (!aluno) return { ok: false as const, erro: "Aluno não encontrado nesta turma." };
+  await prisma.$transaction([
+    prisma.aluno.update({ where: { id: alunoId }, data: { turmaId: turmaDestinoId } }),
+    prisma.presenca.updateMany({ where: { alunoId }, data: { turmaId: turmaDestinoId } }),
+  ]);
+  revalidatePath(`/painel/turmas/${turmaId}`);
+  revalidatePath(`/painel/turmas/${turmaDestinoId}`);
+  redirect(`/painel/turmas/${turmaDestinoId}/aluno/${alunoId}`);
+}
