@@ -36,6 +36,9 @@ export async function cadastrar(_estado: EstadoFormulario, formData: FormData): 
 
   const { nome, email, senha } = camposValidados.data;
   const proximo = destinoSeguro(formData.get("proximo"));
+  if (formData.get("termos") !== "on") {
+    return { mensagem: "Para criar a conta, leia e aceite os Termos de Uso e a Política de Privacidade." };
+  }
 
   const existente = await prisma.usuario.findUnique({ where: { email } });
   if (existente) {
@@ -45,7 +48,7 @@ export async function cadastrar(_estado: EstadoFormulario, formData: FormData): 
   const senhaHash = await bcrypt.hash(senha, 10);
 
   const usuario = await prisma.usuario.create({
-    data: { nome, email, senhaHash, papel: "professor" },
+    data: { nome, email, senhaHash, papel: "professor", termosAceitosEm: new Date() },
   });
 
   await criarSessao({ userId: usuario.id, papel: usuario.papel });

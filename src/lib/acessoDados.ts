@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { descriptografar } from "@/lib/sessao";
 import { obterSessaoAluno } from "@/lib/alunoSessao";
 import { prisma } from "@/lib/prisma";
+import { escolaAtivaDoUsuario } from "@/lib/planoEscola";
 
 export const verificarSessao = cache(async () => {
   const cookie = (await cookies()).get("itagame_sessao")?.value;
@@ -109,7 +110,9 @@ export const exigirAssinaturaAtiva = cache(async () => {
     assinatura.validade > new Date();
 
   if (!proAtivo) {
-    redirect("/painel/assinatura");
+    // Plano da escola (etapa 7): vale para o coordenador e todos os professores dela.
+    if (await escolaAtivaDoUsuario(sessao.userId)) return sessao;
+    redirect(sessao.papel === "escola_admin" ? "/painel/escola/aguardando" : "/painel/assinatura");
   }
 
   return sessao;

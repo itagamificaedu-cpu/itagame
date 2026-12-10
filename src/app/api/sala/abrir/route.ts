@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { SignJWT } from "jose";
 import { descriptografar } from "@/lib/sessao";
 import { getUsuarioAtual } from "@/lib/acessoDados";
+import { escolaAtivaDoUsuario } from "@/lib/planoEscola";
 
 // Login único com a Sala Alunos Conectados (etapa 2 da unificação, 10/12/2026).
 // O professor logado clica em "Abrir a Sala"; aqui sai um passe curto (2 minutos,
@@ -35,7 +36,9 @@ export async function GET(request: Request) {
     return NextResponse.redirect(`${URL_SALA}/login`);
   }
 
-  const passe = await new SignJWT({ email: usuario.email, nome: usuario.nome })
+  // Escola com plano ativo vai junto: na primeira entrada a Sala cria a conta dela (etapa 7).
+  const escola = await escolaAtivaDoUsuario(usuario.id);
+  const passe = await new SignJWT({ email: usuario.email, nome: usuario.nome, ...(escola ? { escola } : {}) })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuer("itagame")
     .setAudience("sala-alunos-conectados")

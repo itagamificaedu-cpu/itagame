@@ -108,6 +108,10 @@ model Escola {
   id          String   @id @default(cuid())
   nome        String
   criadaEm    DateTime @default(now())
+  // Cadastro feito pela própria escola (etapa 7, 10/12/2026).
+  cidade      String?
+  telefone    String?
+  termosAceitosEm DateTime?
 
   usuarios    Usuario[]
   assinatura  Assinatura?
@@ -117,6 +121,8 @@ model Escola {
 
 model Usuario {
   id           String       @id @default(cuid())
+  // Aceite dos Termos de Uso e da Política de Privacidade (LGPD), etapa 7.
+  termosAceitosEm DateTime?
   nome         String
   email        String       @unique
   senhaHash    String

@@ -77,6 +77,10 @@ export default function GradeAlunosCliente({
           className="rounded-xl bg-[#1e3a5f] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#162d4a]">
           🪪 Carteirinhas
         </a>
+        <a href={`/painel/turmas/${turmaId}/autorizacao`}
+          className="rounded-xl border border-[#1e3a5f] bg-white px-5 py-3 text-sm font-bold text-[#1e3a5f] shadow-sm hover:bg-[#eef2f8]">
+          📝 Autorização dos pais
+        </a>
       </div>
 
       {aberto === "novo" && <div className="mt-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">{painelNovoAluno}</div>}

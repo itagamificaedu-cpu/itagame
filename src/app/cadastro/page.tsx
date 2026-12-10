@@ -83,6 +83,14 @@ function FormularioCadastro() {
             )}
           </div>
 
+          <label className="flex items-start gap-2 text-xs text-neutral-600">
+            <input type="checkbox" name="termos" required className="mt-0.5" />
+            <span>
+              Li e aceito os{" "}
+              <Link href="/termos" target="_blank" className="font-semibold text-[#1e3a5f] underline">Termos de Uso e a Política de Privacidade</Link>.
+            </span>
+          </label>
+
           {estado?.mensagem && <p className="text-sm text-red-600">{estado.mensagem}</p>}
 
           <button
@@ -95,6 +103,9 @@ function FormularioCadastro() {
         </form>
 
         <p className="mt-6 text-center text-sm text-neutral-500">
+          É coordenação de escola?{" "}
+          <Link href="/cadastro-escola" className="font-semibold text-[#1e3a5f]">Cadastre a escola</Link>
+          <br />
           Já tem conta?{" "}
           <Link
             href={proximo ? `/login?next=${encodeURIComponent(proximo)}` : "/login"}

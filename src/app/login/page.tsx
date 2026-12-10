@@ -187,10 +187,10 @@ function FormularioLogin() {
               <b>Planos</b>
               <small>Pro mensal e anual</small>
             </Link>
-            <Link href="/#contato" className="lg-cartao">
+            <Link href="/cadastro-escola" className="lg-cartao">
               <span className="text-xl">🏫</span>
               <b>Escolas</b>
-              <small>fale com a gente</small>
+              <small>cadastre a sua escola</small>
             </Link>
           </div>
 

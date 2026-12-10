@@ -1,6 +1,7 @@
 import "server-only";
 import { SignJWT } from "jose";
 import { prisma } from "@/lib/prisma";
+import { escolaAtivaDoUsuario } from "@/lib/planoEscola";
 
 // Cadastro único com a Sala Alunos Conectados (etapa 3 da unificação, 10/12/2026).
 // O professor cadastra turma e aluno aqui no ItaGame; a Sala recebe sozinha.
@@ -17,7 +18,10 @@ export type SituacaoSala =
 async function tokenSync(email: string) {
   const segredo = process.env.SSO_SALA_SEGREDO;
   if (!segredo) return null;
-  return new SignJWT({ email })
+  // Escola com plano ativo vai junto: na primeira vez a Sala cria a conta dela (etapa 7).
+  const usuario = await prisma.usuario.findUnique({ where: { email }, select: { id: true, nome: true } });
+  const escola = usuario ? await escolaAtivaDoUsuario(usuario.id) : null;
+  return new SignJWT(escola ? { email, nome: usuario?.nome, escola } : { email })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuer("itagame")
     .setAudience("sala-sync")

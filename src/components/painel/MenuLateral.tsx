@@ -62,6 +62,7 @@ function montarSecoes(papel: string): Secao[] {
     secoes.push({
       titulo: "Administração",
       itens: [
+        { href: "/painel/admin/escolas", rotulo: "Escolas", icone: "🏫" },
         { href: "/painel/admin/usuarios", rotulo: "Usuários", icone: "🔑" },
         { href: "/painel/admin/leads", rotulo: "Leads", icone: "💼" },
         { href: "/painel/admin/formacao-ia", rotulo: "Inscritos Formação IA", icone: "📋" },
