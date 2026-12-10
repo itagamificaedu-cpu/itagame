@@ -92,3 +92,24 @@ export async function situacaoNaSala(turmaId: string): Promise<SituacaoSala> {
   if (!turma) return { ligada: false };
   return chamarSala(turma.professor.email, `/turma/${encodeURIComponent(turma.id)}`);
 }
+
+/** Presença: de qual aluno do ItaGame é este código de carteirinha da Sala. */
+export async function alunoPeloCodigoDaSala(
+  email: string,
+  codigo: string
+): Promise<{ ok: true; alunoId: string; nome: string } | { ok: false; erro: string }> {
+  const token = await tokenSync(email);
+  if (!token) return { ok: false, erro: "Integração com a Sala não configurada." };
+  try {
+    const resposta = await fetch(`${URL_SALA}/api/sync-itagame/codigo/${encodeURIComponent(codigo)}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000),
+    });
+    const dados = await resposta.json().catch(() => ({}));
+    if (!resposta.ok) return { ok: false, erro: dados?.erro ?? "Código não encontrado." };
+    return { ok: true, alunoId: dados.itagame_aluno_id, nome: dados.nome };
+  } catch {
+    return { ok: false, erro: "Não consegui falar com a Sala agora." };
+  }
+}

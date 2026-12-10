@@ -17,6 +17,7 @@ const RESUMO_TIPO: Record<string, { rotulo: string; icone: string }> = {
 
 const ATALHOS = [
   { href: "/painel/turmas", rotulo: "Turmas", icone: "👥", cor: "#1e3a5f" },
+  { href: "/painel/presenca", rotulo: "Presença", icone: "✅", cor: "#0e7490" },
   { href: "/painel/atividades/nova", rotulo: "Gerar com IA", icone: "✨", cor: "#27ae60" },
   { href: "/painel/redacoes/nova", rotulo: "Corrigir redação", icone: "✍️", cor: "#f39c12" },
   { href: "/painel/geradores", rotulo: "Geradores", icone: "🧮", cor: "#8e44ad" },

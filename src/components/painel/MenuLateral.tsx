@@ -21,6 +21,7 @@ function montarSecoes(papel: string): Secao[] {
       itens: [
         { href: "/painel", rotulo: "Dashboard", icone: "🏠" },
         { href: "/painel/turmas", rotulo: "Turmas e alunos", icone: "👥" },
+        { href: "/painel/presenca", rotulo: "Presença", icone: "✅" },
         { href: "/painel/atividades", rotulo: "Minhas atividades", icone: "📚" },
       ],
     },

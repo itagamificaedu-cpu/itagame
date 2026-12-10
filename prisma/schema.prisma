@@ -278,6 +278,7 @@ model Turma {
   salasAoVivo     SalaAoVivo[]
   gincanaTimes    GincanaTime[]
   provasCronometradas ProvaCronometrada[]
+  presencas       Presenca[]
 
   @@map("turmas")
 }
@@ -310,6 +311,7 @@ model Aluno {
   participacoesCaboGuerra ParticipanteCaboGuerra[]
   participacoesSala       ParticipanteSala[]
   participacoesProva      ParticipanteProva[]
+  presencas               Presenca[]
 
   @@map("alunos")
 }
@@ -1099,4 +1101,29 @@ model HabilidadeBimestralMatematica {
   professor   Usuario @relation(fields: [professorId], references: [id])
 
   @@map("habilidades_bimestrais_matematica")
+}
+
+// Presença (etapa 5 da unificação, 10/12/2026): chamada da turma, marcada à mão
+// ou lendo o QR da carteirinha da Sala Alunos Conectados. Uma por aluno por dia.
+enum StatusPresenca {
+  presente
+  falta
+  justificada
+}
+
+model Presenca {
+  id           String         @id @default(cuid())
+  data         DateTime       @db.Date
+  status       StatusPresenca
+  origem       String         @default("manual") // manual | qr
+  registradaEm DateTime       @default(now())
+
+  alunoId      String
+  aluno        Aluno          @relation(fields: [alunoId], references: [id], onDelete: Cascade)
+  turmaId      String
+  turma        Turma          @relation(fields: [turmaId], references: [id], onDelete: Cascade)
+
+  @@unique([alunoId, data])
+  @@index([turmaId, data])
+  @@map("presencas")
 }
