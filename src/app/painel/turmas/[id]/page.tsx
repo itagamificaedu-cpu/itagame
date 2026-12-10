@@ -10,6 +10,8 @@ import FormularioColarAlunos from "./FormularioColarAlunos";
 import GerarPinCliente from "./GerarPinCliente";
 import GerarPinsTurmaCliente from "./GerarPinsTurmaCliente";
 import CopiarLinkTrilhaCliente from "./CopiarLinkTrilhaCliente";
+import BotaoEnviarSala from "./BotaoEnviarSala";
+import { situacaoNaSala } from "@/lib/integracaoSala";
 
 export default async function PaginaDetalheTurma({
   params,
@@ -56,6 +58,12 @@ export default async function PaginaDetalheTurma({
     pontuacaoPorAluno.set(linha.alunoId, atual);
   }
 
+  // Cadastro único com a Sala Alunos Conectados (etapa 3): código de cada aluno lá.
+  const sala = sessao.colaborador ? null : await situacaoNaSala(turma.id);
+  const codigoNaSala = new Map<string, string>();
+  if (sala?.ligada) for (const a of sala.alunos) if (a.itagame_aluno_id) codigoNaSala.set(a.itagame_aluno_id, a.codigo);
+  const semVinculo = sala?.ligada ? turma.alunos.filter((a) => !codigoNaSala.has(a.id)).length : 0;
+
   return (
     <main className="min-h-screen bg-[#f0f4f8] px-6 py-10">
       <div className="mx-auto max-w-2xl">
@@ -94,6 +102,35 @@ export default async function PaginaDetalheTurma({
           </p>
           <CopiarLinkTrilhaCliente />
         </div>
+
+        {sala && (
+          <div className="mt-6 rounded-2xl border-l-4 border-[#f5a623] bg-white p-6 shadow-sm">
+            <p className="font-bold text-neutral-900">🚀 Sala Alunos Conectados</p>
+            {sala.ligada ? (
+              <>
+                <p className="mt-1 text-sm text-neutral-600">
+                  Esta turma está ligada à turma <b>{sala.turma.nome}</b>
+                  {sala.turma.escola ? ` (${sala.turma.escola})` : ""} na Sala. Aluno cadastrado aqui aparece lá sozinho,
+                  com o código de entrada.
+                </p>
+                <p className="mt-2 text-sm text-neutral-600">
+                  Código da turma na Sala: <b className="tracking-wider text-[#1e3a5f]">{sala.turma.codigo}</b> ·{" "}
+                  {turma.alunos.length - semVinculo} de {turma.alunos.length} alunos ligados
+                </p>
+                {semVinculo > 0 && (
+                  <p className="mt-1 text-xs text-amber-700">
+                    {semVinculo} aluno(s) daqui ainda não estão ligados a um aluno da Sala.
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="mt-1 text-sm text-neutral-600">
+                {sala.erro ?? "Esta turma ainda não está na Sala. Envie para os alunos poderem jogar lá com o próprio código."}
+              </p>
+            )}
+            <BotaoEnviarSala turmaId={turma.id} ligada={sala.ligada} />
+          </div>
+        )}
 
         <div className="mt-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
           <p className="font-bold text-neutral-900">Adicionar aluno</p>
@@ -145,6 +182,11 @@ export default async function PaginaDetalheTurma({
                 >
                   <div className="min-w-0">
                     <span className="text-sm font-medium text-neutral-800">{aluno.nome}</span>
+                    {codigoNaSala.has(aluno.id) && (
+                      <span className="ml-2 rounded bg-[#1e3a5f]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#1e3a5f]">
+                        Sala: {codigoNaSala.get(aluno.id)}
+                      </span>
+                    )}
                     {pontuacao && (
                       <p className="text-xs text-neutral-400">
                         🏆 {pontuacao.pontos} pts em {pontuacao.jogos}{" "}

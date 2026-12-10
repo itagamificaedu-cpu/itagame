@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { turmaOculta } from "@/lib/turmasColaborador";
 import { exigirAssinaturaAtiva } from "@/lib/acessoDados";
 import { chaveDeNome, extrairNomesDaLista } from "@/lib/listaAlunos";
+import { enviarTurmaParaSala, sincronizarSeLigada, type SituacaoSala } from "@/lib/integracaoSala";
 import {
   EsquemaCriarTurma,
   EstadoCriarTurma,
@@ -65,6 +66,9 @@ export async function criarTurma(
   if (!turma) {
     return { mensagem: "Não foi possível criar a turma. Tente novamente." };
   }
+
+  // Cadastro único: a turma nova já aparece na Sala Alunos Conectados.
+  await sincronizarSeLigada(turma.id, { turmaNova: true, restrito: !!sessao.colaborador });
 
   revalidatePath("/painel/turmas");
   redirect(`/painel/turmas/${turma.id}`);
@@ -136,6 +140,7 @@ export async function adicionarAluno(
   await prisma.aluno.create({
     data: { nome: camposValidados.data.nome, turmaId },
   });
+  await sincronizarSeLigada(turmaId, { restrito: !!sessao.colaborador });
 
   revalidatePath(`/painel/turmas/${turmaId}`);
   return undefined;
@@ -200,6 +205,7 @@ export async function importarAlunosXls(
   await prisma.aluno.createMany({
     data: nomes.map((nome) => ({ nome: nome.slice(0, 200), turmaId })),
   });
+  await sincronizarSeLigada(turmaId, { restrito: !!sessao.colaborador });
 
   revalidatePath(`/painel/turmas/${turmaId}`);
   return { ok: true, quantidade: nomes.length };
@@ -233,6 +239,7 @@ export async function colarListaDeAlunos(turmaId: string, texto: string): Promis
 
   if (novos.length > 0) {
     await prisma.aluno.createMany({ data: novos.map((nome) => ({ nome, turmaId })) });
+    await sincronizarSeLigada(turmaId, { restrito: !!sessao.colaborador });
   }
 
   revalidatePath(`/painel/turmas/${turmaId}`);
@@ -246,4 +253,15 @@ export async function removerAluno(turmaId: string, alunoId: string) {
   await prisma.aluno.deleteMany({ where: { id: alunoId, turmaId } });
 
   revalidatePath(`/painel/turmas/${turmaId}`);
+}
+
+// Botão "Enviar para a Sala" da tela da turma: liga a turma (se ainda não
+// estiver) e cria lá os alunos que faltam. Nunca apaga nada na Sala.
+export async function enviarTurmaParaSalaAcao(turmaId: string): Promise<SituacaoSala> {
+  const sessao = await exigirAssinaturaAtiva();
+  if (sessao.colaborador) return { ligada: false, erro: "Este acesso não envia turmas para a Sala." };
+  await verificarDonoTurma(turmaId, sessao.userId, sessao);
+  const resultado = await enviarTurmaParaSala(turmaId);
+  revalidatePath(`/painel/turmas/${turmaId}`);
+  return resultado;
 }
