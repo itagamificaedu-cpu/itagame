@@ -265,3 +265,27 @@ export async function enviarTurmaParaSalaAcao(turmaId: string): Promise<Situacao
   revalidatePath(`/painel/turmas/${turmaId}`);
   return resultado;
 }
+
+// Editar nome e série da turma (tela de turmas no estilo ITA, 10/12/2026).
+export async function editarTurma(turmaId: string, nome: string, serie: string) {
+  const sessao = await exigirAssinaturaAtiva();
+  await verificarDonoTurma(turmaId, sessao.userId, sessao);
+  const n = String(nome || "").trim().slice(0, 120);
+  const s = String(serie || "").trim().slice(0, 60);
+  if (!n) return { ok: false as const, erro: "Dê um nome para a turma." };
+  await prisma.turma.update({ where: { id: turmaId }, data: { nome: n, serie: s || "—" } });
+  revalidatePath("/painel/turmas");
+  revalidatePath(`/painel/turmas/${turmaId}`);
+  return { ok: true as const };
+}
+
+// Corrigir o nome do aluno.
+export async function editarAluno(turmaId: string, alunoId: string, nome: string) {
+  const sessao = await exigirAssinaturaAtiva();
+  await verificarDonoTurma(turmaId, sessao.userId, sessao);
+  const n = String(nome || "").trim().replace(/\s+/g, " ").slice(0, 200);
+  if (!n) return { ok: false as const, erro: "Escreva o nome do aluno." };
+  await prisma.aluno.updateMany({ where: { id: alunoId, turmaId }, data: { nome: n } });
+  revalidatePath(`/painel/turmas/${turmaId}`);
+  return { ok: true as const };
+}
