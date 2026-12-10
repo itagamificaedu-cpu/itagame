@@ -27,7 +27,11 @@ export default async function PaginaDesempenho({ searchParams }: { searchParams:
   const notas = lista.map((r) => r.nota);
   const porTurma = [...agrupar(lista, (r) => r.turma)].map(([t, rs]) => ({ t, m: media(rs.map((r) => r.nota)), n: rs.length })).sort((a, b) => b.m - a.m);
   const porDisciplina = [...agrupar(lista, (r) => r.disciplina.toUpperCase())].map(([d, rs]) => ({ d, m: media(rs.map((r) => r.nota)), n: rs.length })).sort((a, b) => b.m - a.m);
-  const risco = lista.filter((r) => r.nota < 5).sort((a, b) => a.nota - b.nota);
+  // Como no ITA: cada aluno conta uma vez, pela média das provas dele.
+  const porAluno = [...agrupar(lista, (r) => `${r.aluno.trim().toUpperCase()}|${r.turma.trim()}`)].map(([, rs]) => ({
+    aluno: rs[0].aluno, turma: rs[0].turma, nota: media(rs.map((r) => r.nota)), provas: rs.map((r) => r.avaliacao),
+  }));
+  const risco = porAluno.filter((r) => r.nota < 5).sort((a, b) => a.nota - b.nota);
   const cor = (m: number) => (m >= 7 ? "#1e3a5f" : m >= 5 ? "#f5a623" : "#e74c3c");
 
   return (
@@ -51,9 +55,9 @@ export default async function PaginaDesempenho({ searchParams }: { searchParams:
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl bg-white p-5 text-center shadow-sm ring-1 ring-black/5"><p className="text-3xl font-extrabold text-[#1e3a5f]">{notas.length ? media(notas).toFixed(1) : "—"}</p><p className="text-sm text-neutral-500">Média geral</p></div>
-          <div className="rounded-2xl bg-white p-5 text-center shadow-sm ring-1 ring-black/5"><p className="text-3xl font-extrabold text-[#16a34a]">{notas.filter((n) => n >= 7).length}</p><p className="text-sm text-neutral-500">Aprovados (≥7)</p></div>
+          <div className="rounded-2xl bg-white p-5 text-center shadow-sm ring-1 ring-black/5"><p className="text-3xl font-extrabold text-[#16a34a]">{porAluno.filter((a) => a.nota >= 7).length}</p><p className="text-sm text-neutral-500">Aprovados (≥7)</p></div>
           <div className="rounded-2xl bg-white p-5 text-center shadow-sm ring-1 ring-black/5"><p className="text-3xl font-extrabold text-[#dc2626]">{risco.length}</p><p className="text-sm text-neutral-500">Em risco (&lt;5)</p></div>
-          <div className="rounded-2xl bg-white p-5 text-center shadow-sm ring-1 ring-black/5"><p className="text-3xl font-extrabold text-[#f5a623]">{notas.length}</p><p className="text-sm text-neutral-500">Resultados de alunos</p></div>
+          <div className="rounded-2xl bg-white p-5 text-center shadow-sm ring-1 ring-black/5"><p className="text-3xl font-extrabold text-[#f5a623]">{porAluno.length}</p><p className="text-sm text-neutral-500">Alunos com resultado</p></div>
         </div>
 
         <div className="mt-5 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
@@ -84,12 +88,12 @@ export default async function PaginaDesempenho({ searchParams }: { searchParams:
             </div>
           </div>
           <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
-            <p className="font-bold text-[#1e3a5f]">Alunos em risco (nota abaixo de 5)</p>
+            <p className="font-bold text-[#1e3a5f]">Alunos em risco (média abaixo de 5)</p>
             {risco.length === 0 ? <p className="mt-3 text-sm text-neutral-400">Nenhum aluno em risco. 🎉</p> : (
               <ul className="mt-3 max-h-80 divide-y divide-neutral-100 overflow-y-auto text-sm">
                 {risco.map((r, i) => (
                   <li key={i} className="flex items-center justify-between gap-3 py-2">
-                    <span className="min-w-0"><b className="block truncate text-neutral-800">{r.aluno}</b><span className="text-xs text-neutral-500">{r.turma} · {r.avaliacao}</span></span>
+                    <span className="min-w-0"><b className="block truncate text-neutral-800">{r.aluno}</b><span className="text-xs text-neutral-500">{r.turma} · média de {r.provas.length} prova(s)</span></span>
                     <b className="text-[#dc2626]">{r.nota.toFixed(1)}</b>
                   </li>
                 ))}
