@@ -50,7 +50,7 @@ async function dadosDaTurma(turmaId: string) {
     where: { id: turmaId },
     include: {
       professor: { select: { email: true, papel: true } },
-      alunos: { select: { id: true, nome: true }, orderBy: { nome: "asc" } },
+      alunos: { select: { id: true, nome: true, criadoEm: true }, orderBy: { nome: "asc" } },
     },
   });
 }

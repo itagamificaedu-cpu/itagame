@@ -119,7 +119,7 @@ export default async function PaginaDetalheTurma({
                 </p>
                 {semVinculo > 0 && (
                   <p className="mt-1 text-xs text-amber-700">
-                    {semVinculo} aluno(s) daqui ainda não estão ligados a um aluno da Sala.
+                    {semVinculo} aluno(s) daqui não foram ligados porque o nome está diferente na Sala. Eles não são enviados sozinhos, para não duplicar quem já existe lá.
                   </p>
                 )}
               </>
