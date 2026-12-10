@@ -5,16 +5,13 @@ import { filtroTurmas } from "@/lib/turmasColaborador";
 import { turmaComCodigos } from "@/lib/dadosAluno";
 import GerarPinCliente from "../../GerarPinCliente";
 import AcoesPerfilCliente from "./AcoesPerfilCliente";
+import FotoPerfilCliente from "./FotoPerfilCliente";
 
 // Perfil do aluno no estilo da plataforma ITA (10/12/2026).
 
 const XP_POR_NIVEL = 200;
 const TITULOS = ["Aprendiz", "Explorador", "Construtor", "Inventor", "Mestre", "Lenda"];
 
-function iniciais(nome: string) {
-  const p = nome.trim().split(/\s+/);
-  return ((p[0]?.[0] ?? "") + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
-}
 
 export default async function PaginaPerfilAluno({ params }: { params: Promise<{ id: string; alunoId: string }> }) {
   const { id, alunoId } = await params;
@@ -62,9 +59,7 @@ export default async function PaginaPerfilAluno({ params }: { params: Promise<{ 
         {/* Cabeçalho */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-white p-6 shadow-md ring-1 ring-black/5">
           <div className="flex min-w-0 items-center gap-5">
-            <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-4 border-[#f5d9a8] bg-[#eef2f8] text-3xl font-extrabold text-[#1e3a5f]">
-              {iniciais(aluno.nome)}
-            </div>
+            <FotoPerfilCliente turmaId={turma.id} alunoId={aluno.id} nome={aluno.nome} foto={aluno.foto} />
             <div className="min-w-0">
               <h1 className="text-2xl font-extrabold uppercase leading-tight text-[#1e3a5f] sm:text-3xl">{aluno.nome}</h1>
               <p className="mt-1 font-mono text-lg font-bold text-[#f5a623]">{codigo ?? "sem código na Sala"}</p>

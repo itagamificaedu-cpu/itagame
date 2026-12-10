@@ -307,3 +307,16 @@ export async function transferirAluno(turmaId: string, alunoId: string, turmaDes
   revalidatePath(`/painel/turmas/${turmaDestinoId}`);
   redirect(`/painel/turmas/${turmaDestinoId}/aluno/${alunoId}`);
 }
+
+// Foto do aluno (perfil e "Tirar fotos" da turma). Chega já reduzida pelo navegador.
+export async function salvarFotoAluno(turmaId: string, alunoId: string, foto: string | null) {
+  const sessao = await exigirAssinaturaAtiva();
+  await verificarDonoTurma(turmaId, sessao.userId, sessao);
+  if (foto !== null && (!/^data:image\/(jpeg|png|webp);base64,/.test(foto) || foto.length > 400_000)) {
+    return { ok: false as const, erro: "Foto inválida ou grande demais." };
+  }
+  await prisma.aluno.updateMany({ where: { id: alunoId, turmaId }, data: { foto } });
+  revalidatePath(`/painel/turmas/${turmaId}`);
+  revalidatePath(`/painel/turmas/${turmaId}/aluno/${alunoId}`);
+  return { ok: true as const };
+}

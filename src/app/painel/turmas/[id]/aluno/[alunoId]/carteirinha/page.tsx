@@ -22,7 +22,7 @@ export default async function PaginaCarteirinha({ params }: { params: Promise<{ 
         </div>
 
         <div className="mt-6 flex justify-center print:mt-0 print:justify-start">
-          <Carteirinha dados={{ nome: aluno.nome, codigo, turma: turma.nome, serie: turma.serie, escola, ano: new Date().getFullYear() }} />
+          <Carteirinha dados={{ nome: aluno.nome, foto: aluno.foto, codigo, turma: turma.nome, serie: turma.serie, escola, ano: new Date().getFullYear() }} />
         </div>
 
         <div className="mt-6 flex flex-wrap justify-center gap-3 print:hidden">

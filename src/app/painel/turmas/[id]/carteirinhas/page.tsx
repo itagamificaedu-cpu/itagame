@@ -29,7 +29,7 @@ export default async function PaginaCarteirinhasTurma({ params }: { params: Prom
         {folhas.map((folha, i) => (
           <div key={i} className="folha-carteirinhas mt-6 grid grid-cols-3 justify-items-center gap-[4mm] print:mt-0">
             {folha.map((a) => (
-              <Carteirinha key={a.id} dados={{ nome: a.nome, codigo: codigoNaSala.get(a.id) ?? null, turma: turma.nome, serie: turma.serie, escola, ano }} />
+              <Carteirinha key={a.id} dados={{ nome: a.nome, foto: a.foto, codigo: codigoNaSala.get(a.id) ?? null, turma: turma.nome, serie: turma.serie, escola, ano }} />
             ))}
           </div>
         ))}

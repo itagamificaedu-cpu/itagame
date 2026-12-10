@@ -6,6 +6,7 @@ import QRCode from "qrcode";
 
 export type DadosCarteirinha = {
   nome: string;
+  foto?: string | null;
   codigo: string | null;
   turma: string;
   serie: string;
@@ -42,8 +43,11 @@ export default async function Carteirinha({ dados }: { dados: DadosCarteirinha }
       </div>
 
       <div className="flex flex-1 flex-col items-center px-[3mm] pt-[2.5mm] text-center">
-        <div className="flex h-[15mm] w-[15mm] items-center justify-center rounded-full border-2 border-[#1e3a5f] bg-[#eef2f8] text-[12pt] font-extrabold text-[#1e3a5f]">
-          {iniciais(dados.nome)}
+        <div className="flex h-[15mm] w-[15mm] items-center justify-center overflow-hidden rounded-full border-2 border-[#1e3a5f] bg-[#eef2f8] text-[12pt] font-extrabold text-[#1e3a5f]">
+          {dados.foto ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={dados.foto} alt="" className="h-full w-full object-cover" />
+          ) : iniciais(dados.nome)}
         </div>
         <p className="mt-[1.5mm] line-clamp-2 text-[7.5pt] font-extrabold uppercase leading-tight text-black">{dados.nome}</p>
         <p className="mt-[1mm] font-mono text-[8pt] font-bold tracking-[0.15em] text-[#1e3a5f]">{dados.codigo ?? "SEM CÓDIGO"}</p>

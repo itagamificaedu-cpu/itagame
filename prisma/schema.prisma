@@ -293,6 +293,8 @@ model Aluno {
   // PIN em texto pra o professor rever a qualquer hora (só 4 dígitos, vale pra todas
   // as atividades do aluno). Nulo em quem recebeu PIN antes dessa coluna existir.
   pinTexto  String?
+  // Foto do aluno (JPEG pequeno, 360 px, em data URL) para perfil e carteirinha. 10/12/2026.
+  foto      String?
   criadoEm  DateTime @default(now())
 
   // Bloqueio de força bruta no PIN: mesmo esquema do login do professor —

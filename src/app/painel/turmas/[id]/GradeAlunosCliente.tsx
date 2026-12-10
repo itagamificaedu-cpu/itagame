@@ -7,6 +7,7 @@ import GerarPinCliente from "./GerarPinCliente";
 export type AlunoCartao = {
   id: string;
   nome: string;
+  foto: string | null;
   codigoSala: string | null;
   temPin: boolean;
   pinAtual: string | null;
@@ -68,6 +69,10 @@ export default function GradeAlunosCliente({
           className="rounded-xl bg-[#f5a623] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#e0951a]">
           🖨️ Lista de PINs
         </a>
+        <a href={`/painel/turmas/${turmaId}/fotos`}
+          className="rounded-xl bg-[#f5a623] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#e0951a]">
+          📷 Tirar Fotos
+        </a>
         <a href={`/painel/turmas/${turmaId}/carteirinhas`}
           className="rounded-xl bg-[#1e3a5f] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#162d4a]">
           🪪 Carteirinhas
@@ -103,8 +108,11 @@ function CartaoAluno({ aluno, turmaId, turmaNome, cor }: { aluno: AlunoCartao; t
   return (
     <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
       <div className="flex items-center gap-3">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sm font-extrabold text-white" style={{ background: cor }}>
-          {iniciais(aluno.nome)}
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm font-extrabold text-white" style={{ background: cor }}>
+          {aluno.foto ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={aluno.foto} alt="" className="h-full w-full object-cover" />
+          ) : iniciais(aluno.nome)}
         </div>
         <div className="min-w-0">
           <p className="truncate font-bold uppercase text-[#1e3a5f]" title={aluno.nome}>{aluno.nome}</p>

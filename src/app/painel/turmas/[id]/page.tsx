@@ -84,6 +84,7 @@ export default async function PaginaDetalheTurma({
   const cartoes: AlunoCartao[] = turma.alunos.map((a) => ({
     id: a.id,
     nome: a.nome,
+    foto: a.foto,
     codigoSala: codigoNaSala.get(a.id) ?? null,
     temPin: a.pinHash !== null,
     pinAtual: a.pinTexto,
