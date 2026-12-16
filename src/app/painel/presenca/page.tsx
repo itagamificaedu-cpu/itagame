@@ -71,14 +71,22 @@ export default async function PaginaPresenca({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-extrabold text-[#1e3a5f]">Presença</h1>
-            <p className="text-sm text-neutral-500">Chamada da turma, à mão ou pela carteirinha da Sala.</p>
+            <p className="text-sm text-neutral-500">Chamada da turma, à mão, pela carteirinha da Sala ou pelo rosto.</p>
           </div>
+          <div className="flex flex-wrap gap-2">
+          <Link
+            href={`/painel/presenca/rosto${turma ? `?turma=${turma.id}` : ""}`}
+            className="rounded-lg bg-[#1e3a5f] px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#162d4a]"
+          >
+            🙂 Chamada por rosto
+          </Link>
           <Link
             href="/painel/presenca/scanner"
             className="rounded-lg bg-[#f5a623] px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:brightness-105"
           >
             📷 Scanner da carteirinha
           </Link>
+          </div>
         </div>
 
         <form className="mt-6 flex flex-wrap items-end gap-3 rounded-xl bg-white p-4 shadow-sm">

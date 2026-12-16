@@ -320,6 +320,7 @@ model Aluno {
   participacoesSala       ParticipanteSala[]
   participacoesProva      ParticipanteProva[]
   presencas               Presenca[]
+  rosto                   RostoAluno?
 
   @@map("alunos")
 }
@@ -1123,7 +1124,7 @@ model Presenca {
   id           String         @id @default(cuid())
   data         DateTime       @db.Date
   status       StatusPresenca
-  origem       String         @default("manual") // manual | qr
+  origem       String         @default("manual") // manual | qr | rosto
   registradaEm DateTime       @default(now())
 
   alunoId      String
@@ -1134,6 +1135,20 @@ model Presenca {
   @@unique([alunoId, data])
   @@index([turmaId, data])
   @@map("presencas")
+}
+
+// Chamada por rosto (16/12/2026). Guarda só a "assinatura" do rosto (3 listas de 128 números,
+// calculadas no navegador com face-api), nunca a foto. Só com autorização dos responsáveis
+// (LGPD art. 11 e 14). Apagar = apagar esta linha.
+model RostoAluno {
+  alunoId       String   @id
+  aluno         Aluno    @relation(fields: [alunoId], references: [id], onDelete: Cascade)
+  descritores   Json
+  autorizacaoEm DateTime
+  cadastradoPor String?
+  criadoEm      DateTime @default(now())
+
+  @@map("rostos_alunos")
 }
 
 // ── Sala Maker (trazida do ITA para o ItaGame em 10/12/2026) ──────────────
