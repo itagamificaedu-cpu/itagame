@@ -1212,3 +1212,20 @@ model SalaMakerInscricao {
   @@unique([professorId, alunoId])
   @@map("sala_maker_inscricoes")
 }
+
+// Inscritos da aula aberta e gratuita "Faça seu primeiro app com IA hoje"
+// (página pública /aula-aberta). Um registro por WhatsApp; se a pessoa se
+// inscrever de novo, os dados são atualizados.
+model InscricaoAulaAberta {
+  id             String   @id @default(cuid())
+  nome           String
+  whatsapp       String   @unique // só dígitos, com DDD
+  perfil         String   // dono_negocio | trabalha | professor | estudante | outro
+  negocio        String?
+  aceitaContato  Boolean
+  contatado      Boolean  @default(false)
+  criadoEm       DateTime @default(now())
+  atualizadoEm   DateTime @updatedAt
+
+  @@map("inscricoes_aula_aberta")
+}

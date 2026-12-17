@@ -71,6 +71,7 @@ function montarSecoes(papel: string): Secao[] {
         { href: "/painel/admin/usuarios", rotulo: "Usuários", icone: "🔑" },
         { href: "/painel/admin/leads", rotulo: "Leads", icone: "💼" },
         { href: "/painel/admin/formacao-ia", rotulo: "Inscritos Formação IA", icone: "📋" },
+        { href: "/painel/admin/aula-aberta", rotulo: "Inscritos Aula Aberta", icone: "🚀" },
       ],
     });
   }
