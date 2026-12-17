@@ -4,7 +4,7 @@ import { useState } from "react";
 import { inscreverAulaAberta } from "@/app/actions/aulaAberta";
 
 const campo =
-  "mt-1 w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-base focus:border-[#1E3A5F] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/50";
+  "mt-1 w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-base text-neutral-900 placeholder:text-neutral-400 focus:border-[#1E3A5F] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/50";
 
 const PERFIS = [
   { valor: "dono_negocio", rotulo: "Tenho um negócio" },
