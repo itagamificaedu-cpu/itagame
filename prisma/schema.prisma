@@ -1229,3 +1229,55 @@ model InscricaoAulaAberta {
 
   @@map("inscricoes_aula_aberta")
 }
+
+// Registro da aula (17/12/2026): o ItaGame prepara o texto e o professor cola
+// no Diário Online da SEDUC, que continua sendo o registro oficial. Aqui fica
+// só o plano de aulas e a marca de qual item já foi usado, para sugerir o
+// próximo. Não é um segundo diário: sem chamada nem notas.
+model PlanoAula {
+  id          String   @id @default(cuid())
+  professorId String
+  nome        String
+  disciplina  String
+  turmaIds    String[]
+  criadoEm    DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  itens     PlanoAulaItem[]
+  registros RegistroAula[]
+
+  @@index([professorId])
+  @@map("planos_aula")
+}
+
+model PlanoAulaItem {
+  id          String  @id @default(cuid())
+  planoId     String
+  plano       PlanoAula @relation(fields: [planoId], references: [id], onDelete: Cascade)
+  ordem       Int
+  periodo     String?
+  conteudo    String
+  subconteudo String
+  descricao   String
+
+  registros RegistroAula[]
+
+  @@index([planoId, ordem])
+  @@map("planos_aula_itens")
+}
+
+model RegistroAula {
+  id          String   @id @default(cuid())
+  planoId     String
+  plano       PlanoAula @relation(fields: [planoId], references: [id], onDelete: Cascade)
+  itemId      String?
+  item        PlanoAulaItem? @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  data        DateTime @db.Date
+  conteudo    String
+  subconteudo String
+  observacao  String
+  criadoEm    DateTime @default(now())
+
+  @@unique([planoId, data])
+  @@map("registros_aula")
+}

@@ -346,3 +346,50 @@ Chame a ferramenta "salvar_correcao" com o resultado.`;
 
   return blocoFerramenta.input as CorrecaoRedacaoGerada;
 }
+
+/**
+ * Registro da aula: reescreve a observação que o professor cola no Diário
+ * Online. Recebe só o conteúdo e o que aconteceu, nunca nome de aluno.
+ */
+export async function escreverObservacaoAulaComIa(params: {
+  disciplina: string;
+  conteudo: string;
+  subconteudo: string;
+  descricaoPlano: string;
+  oQueAconteceu?: string;
+  atividadesDoDia?: string[];
+  limite: number;
+}): Promise<string> {
+  const extras = [
+    params.oQueAconteceu?.trim() ? `O professor contou como foi a aula: "${params.oQueAconteceu.trim()}"` : "",
+    params.atividadesDoDia?.length ? `Atividades aplicadas na plataforma nesse dia: ${params.atividadesDoDia.join("; ")}.` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const instrucao = `Você escreve o campo "observação" do Registro de Aula do Diário Online de um professor de escola pública do Ceará.
+Disciplina: ${params.disciplina}
+Conteúdo: ${params.conteudo}
+Subconteúdo: ${params.subconteudo}
+Descrição prevista no plano: ${params.descricaoPlano}
+${extras}
+
+Escreva um único parágrafo, em português do Brasil, no passado, dizendo o que foi trabalhado e como, em tom de registro escolar simples e humano.
+Regras: no máximo ${params.limite} caracteres contando espaços; sem travessão; sem aspas; sem nome de aluno; sem emojis; não invente atividades que não estejam nas informações acima.
+Responda só com o texto da observação.`;
+
+  const resposta = await cliente.messages.create({
+    model: MODELO,
+    max_tokens: 400,
+    messages: [{ role: "user", content: instrucao }],
+  });
+  const texto = resposta.content
+    .filter((b) => b.type === "text")
+    .map((b) => (b.type === "text" ? b.text : ""))
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .replace(/[—–]/g, ",")
+    .trim();
+  if (!texto) throw new Error("A IA não devolveu a observação.");
+  return texto;
+}
