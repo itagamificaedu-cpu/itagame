@@ -64,3 +64,8 @@ export function cortarObservacao(texto: string, limite = LIMITE_OBSERVACAO) {
   const ultimoEspaco = corte.lastIndexOf(" ");
   return `${(ultimoEspaco > limite * 0.6 ? corte.slice(0, ultimoEspaco) : corte).replace(/[,;:]$/, "")}.`;
 }
+
+/** Nome da turma para mostrar: junta a série quando ela é só a letra (ex.: "8ANO" + "B"). */
+export function nomeDaTurma(t: { nome: string; serie: string }) {
+  return t.serie && t.serie.trim().length <= 2 ? `${t.nome} ${t.serie.trim()}` : t.nome;
+}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { exigirAssinaturaAtiva } from "@/lib/acessoDados";
 import { prisma } from "@/lib/prisma";
 import { hojeFortaleza, paraData, diaDe, dataPorExtenso } from "@/lib/datasPresenca";
-import { cortarObservacao } from "@/lib/registroAula";
+import { cortarObservacao, nomeDaTurma } from "@/lib/registroAula";
 import RegistroCliente from "./RegistroCliente";
 import { BotaoDesfazerRegistro } from "./BotoesRegistro";
 
@@ -89,7 +89,7 @@ export default async function PaginaRegistroAula({
       select: { id: true, data: true, subconteudo: true, item: { select: { ordem: true } } },
     }),
     prisma.registroAula.findUnique({ where: { planoId_data: { planoId: plano.id, data: paraData(dia) } } }),
-    prisma.turma.findMany({ where: { id: { in: plano.turmaIds }, professorId: sessao.userId }, orderBy: { nome: "asc" }, select: { id: true, nome: true } }),
+    prisma.turma.findMany({ where: { id: { in: plano.turmaIds }, professorId: sessao.userId }, orderBy: { nome: "asc" }, select: { id: true, nome: true, serie: true } }),
     prisma.presenca.findMany({
       where: { turmaId: { in: plano.turmaIds }, data: paraData(dia), status: "falta" },
       orderBy: { aluno: { nome: "asc" } },
@@ -107,7 +107,7 @@ export default async function PaginaRegistroAula({
   const sugerido = itens.find((i) => i.ordem === ordemSugerida) ?? itens[itens.length - 1] ?? null;
 
   const faltasPorTurma = turmas.map((t) => ({
-    nome: t.nome,
+    nome: nomeDaTurma(t),
     alunos: faltas.filter((f) => f.turmaId === t.id).map((f) => f.aluno.nome),
   }));
 
@@ -140,7 +140,7 @@ export default async function PaginaRegistroAula({
         <p className="mt-6 font-bold text-[#1e3a5f]">
           {plano.disciplina} · {dataPorExtenso(dia)}
         </p>
-        <p className="text-sm text-neutral-500">Turmas: {turmas.map((t) => t.nome).join(", ") || "nenhuma"}</p>
+        <p className="text-sm text-neutral-500">Turmas: {turmas.map(nomeDaTurma).join(", ") || "nenhuma"}</p>
 
         {sugerido ? (
           <RegistroCliente

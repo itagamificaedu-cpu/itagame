@@ -2,6 +2,7 @@ import Link from "next/link";
 import { exigirAssinaturaAtiva } from "@/lib/acessoDados";
 import { prisma } from "@/lib/prisma";
 import FormularioPlano from "./FormularioPlano";
+import { nomeDaTurma } from "@/lib/registroAula";
 
 export default async function PaginaPlanoAula({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
   const sessao = await exigirAssinaturaAtiva();
@@ -16,7 +17,7 @@ export default async function PaginaPlanoAula({ searchParams }: { searchParams: 
   }
 
   const [turmas, plano] = await Promise.all([
-    prisma.turma.findMany({ where: { professorId: sessao.userId }, orderBy: { nome: "asc" }, select: { id: true, nome: true } }),
+    prisma.turma.findMany({ where: { professorId: sessao.userId }, orderBy: { nome: "asc" }, select: { id: true, nome: true, serie: true } }),
     id
       ? prisma.planoAula.findFirst({
           where: { id, professorId: sessao.userId },
@@ -44,7 +45,7 @@ export default async function PaginaPlanoAula({ searchParams }: { searchParams: 
         </p>
 
         <FormularioPlano
-          turmas={turmas}
+          turmas={turmas.map((t) => ({ id: t.id, nome: nomeDaTurma(t) }))}
           plano={plano ? { id: plano.id, nome: plano.nome, disciplina: plano.disciplina, turmaIds: plano.turmaIds } : null}
         />
 
