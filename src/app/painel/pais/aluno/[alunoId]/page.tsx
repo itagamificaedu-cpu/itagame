@@ -4,8 +4,9 @@ import { exigirAssinaturaAtiva } from "@/lib/acessoDados";
 import { prisma } from "@/lib/prisma";
 import { diaDe, hojeFortaleza } from "@/lib/datasPresenca";
 import { nomeDaTurma } from "@/lib/registroAula";
-import { alunoAcessivel, montarBoletim, nomeEscolaDaTurma, periodoDe, type TipoPeriodo } from "@/lib/pais";
+import { alunoAcessivel, montarBoletim, montarBoletimAnual, nomeEscolaDaTurma, periodoDe, type TipoPeriodo } from "@/lib/pais";
 import BoletimAluno, { SeletorPeriodo } from "@/components/pais/BoletimAluno";
+import BoletimAnual from "@/components/pais/BoletimAnual";
 import BotaoImprimir from "@/app/painel/turmas/[id]/pins/BotaoImprimir";
 import { FormOcorrencia, GestaoResponsaveis, BotaoApagarOcorrencia } from "./AcoesAluno";
 
@@ -15,8 +16,9 @@ export default async function PaginaAlunoPais({ params, searchParams }: { params
   const { periodo: p, ref } = await searchParams;
   const aluno = await alunoAcessivel(sessao, alunoId);
   if (!aluno) notFound();
-  const tipo: TipoPeriodo = p === "semana" || p === "semestre" ? p : "mes";
+  const tipo: TipoPeriodo = p === "semana" || p === "semestre" || p === "ano" ? p : "mes";
   const periodo = periodoDe(tipo, ref);
+  const anual = tipo === "ano" ? await montarBoletimAnual(alunoId, Number(periodo.de.slice(0, 4))) : null;
   const [boletim, vinculos, ultimas, escola] = await Promise.all([
     montarBoletim(alunoId, periodo.de, periodo.ate),
     prisma.responsavelAluno.findMany({
@@ -44,7 +46,7 @@ export default async function PaginaAlunoPais({ params, searchParams }: { params
         <div className="mt-4 grid gap-5 lg:grid-cols-[1fr_360px] print:block">
           <div className="space-y-3">
             <SeletorPeriodo base={`/painel/pais/aluno/${alunoId}`} tipo={tipo} rotulo={periodo.rotulo} anterior={periodo.anterior} proximo={periodo.proximo} />
-            <BoletimAluno boletim={boletim} aluno={aluno.nome} turma={turmaNome} escola={escola} rotulo={periodo.rotulo} />
+            {anual ? <BoletimAnual dados={anual} aluno={aluno.nome} turma={turmaNome} escola={escola} /> : <BoletimAluno boletim={boletim} aluno={aluno.nome} turma={turmaNome} escola={escola} rotulo={periodo.rotulo} />}
           </div>
           <div className="space-y-4 print:hidden">
             <FormOcorrencia alunoId={alunoId} hoje={hojeFortaleza()} temResponsavel={vinculos.length > 0} />

@@ -13,7 +13,7 @@ export function SeletorPeriodo({ base, tipo, rotulo, anterior, proximo, extra = 
   );
   return (
     <div className="flex flex-wrap items-center gap-2 print:hidden">
-      {aba("semana", "Semana")}{aba("mes", "Mês")}{aba("semestre", "Semestre")}
+      {aba("semana", "Semana")}{aba("mes", "Mês")}{aba("semestre", "Semestre")}{aba("ano", "Ano todo")}
       <div className="ml-auto flex items-center gap-2">
         <Link href={`${base}?periodo=${tipo}&ref=${anterior}${extra}`} className="rounded-lg bg-white px-3 py-2 text-sm font-bold text-[#1e3a5f] ring-1 ring-neutral-200">◀</Link>
         <span className="min-w-[180px] text-center text-sm font-bold text-[#1e3a5f]">{rotulo}</span>

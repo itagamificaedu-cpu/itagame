@@ -86,7 +86,7 @@ export async function alunoAcessivel(sessao: SessaoProf, alunoId: string) {
 }
 
 // ── Períodos do boletim ──
-export type TipoPeriodo = "semana" | "mes" | "semestre";
+export type TipoPeriodo = "semana" | "mes" | "semestre" | "ano";
 
 function somaDias(dia: string, n: number) {
   const d = paraData(dia);
@@ -94,10 +94,13 @@ function somaDias(dia: string, n: number) {
   return diaDe(d);
 }
 
-/** Semana de segunda a domingo; mês civil; semestre jan–jun ou jul–dez. */
+/** Semana de segunda a domingo; mês civil; semestre jan–jun ou jul–dez; ano letivo = ano civil. */
 export function periodoDe(tipo: TipoPeriodo, referencia?: string) {
   const ref = referencia && /^\d{4}-\d{2}-\d{2}$/.test(referencia) ? referencia : hojeFortaleza();
   const [ano, mes] = ref.split("-").map(Number);
+  if (tipo === "ano") {
+    return { tipo, de: `${ano}-01-01`, ate: `${ano}-12-31`, rotulo: `Ano letivo de ${ano}`, anterior: `${ano - 1}-01-01`, proximo: `${ano + 1}-01-01` };
+  }
   if (tipo === "semana") {
     const dow = (paraData(ref).getUTCDay() + 6) % 7; // 0 = segunda
     const de = somaDias(ref, -dow), ate = somaDias(de, 6);
@@ -221,4 +224,62 @@ export function inicioFilaWhatsapp() {
 export async function nomeEscolaDaTurma(turmaId: string) {
   const t = await prisma.turma.findUnique({ where: { id: turmaId }, select: { professor: { select: { escola: { select: { nome: true } } } } } });
   return t?.professor.escola?.nome ?? process.env.ESCOLA_PADRAO_NOME ?? "CEITEC Itapipoca";
+}
+
+
+// ── Boletim anual com resultado final (18/12/2026) ──
+// Bimestre pela data da avaliação: jan–mar = 1º, abr–jun = 2º, jul–set = 3º, out–dez = 4º.
+// Aprovação: média final de cada disciplina >= MEDIA_APROVACAO (padrão 6,0) e frequência
+// >= 75% (LDB, art. 24, VI). É um documento informativo: o oficial é o da secretaria.
+export const MEDIA_APROVACAO = Number(process.env.MEDIA_APROVACAO ?? 6);
+export const FREQUENCIA_MINIMA = 75;
+
+export type BoletimAnual = Awaited<ReturnType<typeof montarBoletimAnual>>;
+
+export async function montarBoletimAnual(alunoId: string, ano: number) {
+  const de = `${ano}-01-01`, ate = `${ano}-12-31`;
+  const faixa = { gte: paraData(de), lte: paraData(ate) };
+  const [notas, presencas, ocorrencias] = await Promise.all([
+    prisma.notaOficial.findMany({ where: { alunoId, data: faixa }, orderBy: { data: "asc" } }),
+    prisma.presenca.findMany({ where: { alunoId, data: faixa }, select: { status: true } }),
+    prisma.ocorrencia.findMany({ where: { alunoId, data: faixa }, select: { tipo: true } }),
+  ]);
+  const bimestre = (d: Date) => Math.floor(d.getUTCMonth() / 3) + 1;
+  const mapa = new Map<string, number[][]>();
+  for (const n of notas) {
+    const lista = mapa.get(n.disciplina) ?? [[], [], [], []];
+    lista[bimestre(n.data) - 1].push(n.valor);
+    mapa.set(n.disciplina, lista);
+  }
+  const media = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+  const disciplinas = [...mapa].sort(([a], [b]) => a.localeCompare(b, "pt-BR")).map(([disciplina, bims]) => {
+    const b = bims.map(media);
+    const feitas = b.filter((x): x is number => x !== null);
+    const final = feitas.length ? feitas.reduce((s, x) => s + x, 0) / feitas.length : null;
+    return { disciplina, bimestres: b, final, bimestresFechados: feitas.length, aprovado: final !== null && final >= MEDIA_APROVACAO };
+  });
+  const dias = presencas.length;
+  const faltas = presencas.filter((p) => p.status === "falta").length;
+  const justificadas = presencas.filter((p) => p.status === "justificada").length;
+  const percentual = dias ? Math.round(((dias - faltas) / dias) * 1000) / 10 : null;
+  const completo = disciplinas.length > 0 && disciplinas.every((d) => d.bimestresFechados === 4);
+  const abaixo = disciplinas.filter((d) => !d.aprovado);
+  let resultado: { texto: string; cor: string; explicacao: string };
+  if (!disciplinas.length) resultado = { texto: "SEM NOTAS", cor: "#64748b", explicacao: "Nenhuma nota lançada neste ano." };
+  else if (percentual !== null && percentual < FREQUENCIA_MINIMA) resultado = { texto: "REPROVADO(A) POR FALTA", cor: "#dc2626", explicacao: `Frequência de ${percentual}%, abaixo dos ${FREQUENCIA_MINIMA}% exigidos por lei.` };
+  else if (!completo) resultado = { texto: "EM ANDAMENTO", cor: "#d97706", explicacao: "O ano ainda não fechou os quatro bimestres em todas as disciplinas." };
+  else if (abaixo.length) resultado = { texto: "EM RECUPERAÇÃO", cor: "#d97706", explicacao: `Média abaixo de ${MEDIA_APROVACAO.toFixed(1).replace(".", ",")} em ${abaixo.map((d) => d.disciplina).join(", ")}.` };
+  else resultado = { texto: "APROVADO(A)", cor: "#16a34a", explicacao: `Média final igual ou acima de ${MEDIA_APROVACAO.toFixed(1).replace(".", ",")} em todas as disciplinas e frequência de ${percentual ?? 100}%.` };
+  const finais = disciplinas.map((d) => d.final).filter((x): x is number => x !== null);
+  return {
+    ano, disciplinas, resultado,
+    mediaGeral: finais.length ? finais.reduce((a, b) => a + b, 0) / finais.length : null,
+    frequencia: { dias, faltas, justificadas, percentual },
+    ocorrencias: { elogios: ocorrencias.filter((o) => o.tipo === "elogio").length, outras: ocorrencias.filter((o) => o.tipo !== "elogio").length },
+  };
+}
+
+/** Logo da escola no boletim (arquivo em public/escolas). */
+export function logoDaEscola(nome: string) {
+  return /ceitec/i.test(nome) ? "/escolas/ceitec.png" : null;
 }

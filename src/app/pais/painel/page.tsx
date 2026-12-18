@@ -3,8 +3,9 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { responsavelLogado } from "@/lib/paisSessao";
 import { nomeDaTurma } from "@/lib/registroAula";
-import { montarBoletim, nomeEscolaDaTurma, periodoDe, primeiroNome, type TipoPeriodo } from "@/lib/pais";
+import { montarBoletim, montarBoletimAnual, nomeEscolaDaTurma, periodoDe, primeiroNome, type TipoPeriodo } from "@/lib/pais";
 import BoletimAluno, { SeletorPeriodo } from "@/components/pais/BoletimAluno";
+import BoletimAnual from "@/components/pais/BoletimAnual";
 import { aceitarTermosPortal, sairPortal } from "@/app/actions/pais";
 import { MarcarLidos } from "./MarcarLidos";
 
@@ -41,13 +42,14 @@ export default async function PainelPais({ searchParams }: { searchParams: Promi
 
   const { filho: filhoParam, periodo: p, ref } = await searchParams;
   const filho = resp.filhos.find((f) => f.id === filhoParam) ?? resp.filhos[0] ?? null;
-  const tipo: TipoPeriodo = p === "mes" || p === "semestre" ? p : "semana";
+  const tipo: TipoPeriodo = p === "mes" || p === "semestre" || p === "ano" ? p : "semana";
   const periodo = periodoDe(tipo, ref);
   const [boletim, avisos, escola] = await Promise.all([
     filho ? montarBoletim(filho.id, periodo.de, periodo.ate) : null,
     prisma.notificacao.findMany({ where: { responsavelId: resp.id }, orderBy: { criadaEm: "desc" }, take: 30, select: { id: true, titulo: true, texto: true, criadaEm: true, lidaEm: true, alunoId: true } }),
     filho ? nomeEscolaDaTurma(filho.turmaId) : "",
   ]);
+  const anual = filho && tipo === "ano" ? await montarBoletimAnual(filho.id, Number(periodo.de.slice(0, 4))) : null;
   const naoLidos = avisos.filter((a) => !a.lidaEm).length;
   const nomeFilho = new Map(resp.filhos.map((f) => [f.id, primeiroNome(f.nome)]));
 
@@ -84,7 +86,7 @@ export default async function PainelPais({ searchParams }: { searchParams: Promi
                   </div>
                 </div>
                 <SeletorPeriodo base="/pais/painel" tipo={tipo} rotulo={periodo.rotulo} anterior={periodo.anterior} proximo={periodo.proximo} extra={`&filho=${filho.id}`} />
-                <BoletimAluno boletim={boletim} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} rotulo={periodo.rotulo} />
+                {anual ? <BoletimAnual dados={anual} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} /> : <BoletimAluno boletim={boletim} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} rotulo={periodo.rotulo} />}
               </>
             ) : (
               <p className="rounded-2xl bg-white p-8 text-center text-neutral-500">Nenhum aluno ligado a este acesso. Fale com a escola.</p>
