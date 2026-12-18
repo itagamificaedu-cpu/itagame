@@ -3,9 +3,10 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { responsavelLogado } from "@/lib/paisSessao";
 import { nomeDaTurma } from "@/lib/registroAula";
-import { montarBoletim, montarBoletimAnual, nomeEscolaDaTurma, periodoDe, primeiroNome, type TipoPeriodo } from "@/lib/pais";
+import { montarBoletim, montarBoletimAnual, montarDetalheDisciplina, nomeEscolaDaTurma, periodoDe, primeiroNome, type TipoPeriodo } from "@/lib/pais";
 import BoletimAluno, { SeletorPeriodo } from "@/components/pais/BoletimAluno";
 import BoletimAnual from "@/components/pais/BoletimAnual";
+import DetalheDisciplina from "@/components/pais/DetalheDisciplina";
 import { aceitarTermosPortal, sairPortal } from "@/app/actions/pais";
 import { MarcarLidos } from "./MarcarLidos";
 
@@ -13,7 +14,7 @@ export const metadata = { title: "Portal dos Pais · ItaGame" };
 
 // Painel do responsável (18/12/2026). Tudo passa pela lista de filhos DELE
 // (ResponsavelAluno): o id do aluno na URL só vale se estiver nessa lista.
-export default async function PainelPais({ searchParams }: { searchParams: Promise<{ filho?: string; periodo?: string; ref?: string }> }) {
+export default async function PainelPais({ searchParams }: { searchParams: Promise<{ filho?: string; periodo?: string; ref?: string; disc?: string }> }) {
   const resp = await responsavelLogado();
   if (!resp) redirect("/pais");
 
@@ -40,7 +41,7 @@ export default async function PainelPais({ searchParams }: { searchParams: Promi
     );
   }
 
-  const { filho: filhoParam, periodo: p, ref } = await searchParams;
+  const { filho: filhoParam, periodo: p, ref, disc } = await searchParams;
   const filho = resp.filhos.find((f) => f.id === filhoParam) ?? resp.filhos[0] ?? null;
   const tipo: TipoPeriodo = p === "mes" || p === "semestre" || p === "ano" ? p : "semana";
   const periodo = periodoDe(tipo, ref);
@@ -49,6 +50,9 @@ export default async function PainelPais({ searchParams }: { searchParams: Promi
     prisma.notificacao.findMany({ where: { responsavelId: resp.id }, orderBy: { criadaEm: "desc" }, take: 30, select: { id: true, titulo: true, texto: true, criadaEm: true, lidaEm: true, alunoId: true } }),
     filho ? nomeEscolaDaTurma(filho.turmaId) : "",
   ]);
+  const voltar = filho ? `/pais/painel?filho=${filho.id}&periodo=${tipo}${ref ? `&ref=${ref}` : ""}` : "/pais/painel";
+  const linkDisc = `${voltar}&disc=`;
+  const detalhe = filho && disc ? await montarDetalheDisciplina(filho.id, filho.turmaId, disc, Number(periodo.de.slice(0, 4))) : null;
   const anual = filho && tipo === "ano" ? await montarBoletimAnual(filho.id, Number(periodo.de.slice(0, 4))) : null;
   const naoLidos = avisos.filter((a) => !a.lidaEm).length;
   const nomeFilho = new Map(resp.filhos.map((f) => [f.id, primeiroNome(f.nome)]));
@@ -86,7 +90,7 @@ export default async function PainelPais({ searchParams }: { searchParams: Promi
                   </div>
                 </div>
                 <SeletorPeriodo base="/pais/painel" tipo={tipo} rotulo={periodo.rotulo} anterior={periodo.anterior} proximo={periodo.proximo} extra={`&filho=${filho.id}`} />
-                {anual ? <BoletimAnual dados={anual} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} /> : <BoletimAluno boletim={boletim} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} rotulo={periodo.rotulo} />}
+                {detalhe ? <DetalheDisciplina detalhe={detalhe} aluno={filho.nome} voltar={voltar} /> : anual ? <BoletimAnual dados={anual} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} linkDisciplina={linkDisc} /> : <BoletimAluno boletim={boletim} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} rotulo={periodo.rotulo} linkDisciplina={linkDisc} />}
               </>
             ) : (
               <p className="rounded-2xl bg-white p-8 text-center text-neutral-500">Nenhum aluno ligado a este acesso. Fale com a escola.</p>

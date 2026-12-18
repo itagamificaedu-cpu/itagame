@@ -283,3 +283,23 @@ export async function montarBoletimAnual(alunoId: string, ano: number) {
 export function logoDaEscola(nome: string) {
   return /ceitec/i.test(nome) ? "/escolas/ceitec.png" : null;
 }
+
+// ── Notas de uma disciplina no ano (18/12/2026): o pai clica na matéria e vê cada avaliação. ──
+export async function montarDetalheDisciplina(alunoId: string, turmaId: string, disciplina: string, ano: number) {
+  const faixa = { gte: paraData(`${ano}-01-01`), lte: paraData(`${ano}-12-31`) };
+  const d = normalizarDisciplina(disciplina);
+  const [minhas, turma] = await Promise.all([
+    prisma.notaOficial.findMany({ where: { alunoId, disciplina: d, data: faixa }, orderBy: { data: "asc" } }),
+    prisma.notaOficial.groupBy({ by: ["avaliacao", "data"], where: { turmaId, disciplina: d, data: faixa }, _avg: { valor: true } }),
+  ]);
+  const mediaTurma = new Map(turma.map((t) => [`${t.avaliacao}|${diaDe(t.data)}`, t._avg.valor]));
+  const bimestres = [1, 2, 3, 4].map((b) => {
+    const notas = minhas.filter((n) => Math.floor(n.data.getUTCMonth() / 3) + 1 === b).map((n) => ({
+      avaliacao: n.avaliacao, data: diaDe(n.data), valor: n.valor, turma: mediaTurma.get(`${n.avaliacao}|${diaDe(n.data)}`) ?? null,
+    }));
+    return { bimestre: b, notas, media: notas.length ? notas.reduce((s, x) => s + x.valor, 0) / notas.length : null };
+  });
+  const fechados = bimestres.map((b) => b.media).filter((x): x is number => x !== null);
+  const final = fechados.length ? fechados.reduce((a, b) => a + b, 0) / fechados.length : null;
+  return { disciplina: d, ano, bimestres, final, aprovado: final !== null && final >= MEDIA_APROVACAO };
+}

@@ -23,7 +23,7 @@ export function SeletorPeriodo({ base, tipo, rotulo, anterior, proximo, extra = 
   );
 }
 
-export default function BoletimAluno({ boletim, aluno, turma, escola, rotulo }: { boletim: Boletim; aluno: string; turma: string; escola: string; rotulo: string }) {
+export default function BoletimAluno({ boletim, aluno, turma, escola, rotulo, linkDisciplina }: { boletim: Boletim; aluno: string; turma: string; escola: string; rotulo: string; linkDisciplina?: string }) {
   const f = boletim.frequencia;
   return (
     <div className="boletim rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 print:rounded-none print:shadow-none print:ring-0">
@@ -46,7 +46,7 @@ export default function BoletimAluno({ boletim, aluno, turma, escola, rotulo }: 
           <tbody>
             {boletim.disciplinas.map((d) => (
               <tr key={d.disciplina} className="border-t border-neutral-100 align-top">
-                <td className="py-2 font-bold text-[#1e3a5f]">{d.disciplina}</td>
+                <td className="py-2 font-bold text-[#1e3a5f]">{linkDisciplina ? <Link href={linkDisciplina + encodeURIComponent(d.disciplina)} className="underline decoration-[#f5a623] decoration-2 underline-offset-4 hover:text-[#f5a623] print:no-underline">{d.disciplina} ›</Link> : d.disciplina}</td>
                 <td className="py-2">
                   <div className="flex flex-wrap gap-1.5">
                     {d.notas.map((n, i) => (

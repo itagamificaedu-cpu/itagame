@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FREQUENCIA_MINIMA, MEDIA_APROVACAO, logoDaEscola, type BoletimAnual as Dados } from "@/lib/pais";
 
 // Boletim escolar anual (18/12/2026): as quatro notas bimestrais de cada disciplina, a média
@@ -6,7 +7,7 @@ import { FREQUENCIA_MINIMA, MEDIA_APROVACAO, logoDaEscola, type BoletimAnual as 
 const fmt = (n: number | null) => (n === null ? "—" : n.toFixed(1).replace(".", ","));
 const corNota = (n: number | null) => (n === null ? "#94a3b8" : n >= MEDIA_APROVACAO ? "#1e3a5f" : "#dc2626");
 
-export default function BoletimAnual({ dados, aluno, turma, escola, cidade = "Itapipoca, Ceará" }: { dados: Dados; aluno: string; turma: string; escola: string; cidade?: string }) {
+export default function BoletimAnual({ dados, aluno, turma, escola, cidade = "Itapipoca, Ceará", linkDisciplina }: { dados: Dados; aluno: string; turma: string; escola: string; cidade?: string; linkDisciplina?: string }) {
   const logo = logoDaEscola(escola);
   const f = dados.frequencia;
   return (
@@ -43,7 +44,7 @@ export default function BoletimAnual({ dados, aluno, turma, escola, cidade = "It
         <tbody>
           {dados.disciplinas.map((d, i) => (
             <tr key={d.disciplina} className={i % 2 ? "bg-[#f0f4f8]" : "bg-white"}>
-              <td className="px-3 py-2 font-bold text-[#1e3a5f]">{d.disciplina}</td>
+              <td className="px-3 py-2 font-bold text-[#1e3a5f]">{linkDisciplina ? <Link href={linkDisciplina + encodeURIComponent(d.disciplina)} className="underline decoration-[#f5a623] decoration-2 underline-offset-4 hover:text-[#f5a623] print:no-underline">{d.disciplina} ›</Link> : d.disciplina}</td>
               {d.bimestres.map((b, j) => <td key={j} className="px-2 py-2 text-center font-semibold" style={{ color: corNota(b) }}>{fmt(b)}</td>)}
               <td className="px-2 py-2 text-center text-base font-extrabold" style={{ color: corNota(d.final) }}>{fmt(d.final)}</td>
               <td className="px-3 py-2 text-center text-xs font-bold" style={{ color: d.aprovado ? "#16a34a" : "#dc2626" }}>{d.aprovado ? "Aprovado(a)" : d.bimestresFechados < 4 ? "Em andamento" : "Recuperação"}</td>

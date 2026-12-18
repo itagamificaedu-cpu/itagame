@@ -4,20 +4,24 @@ import { exigirAssinaturaAtiva } from "@/lib/acessoDados";
 import { prisma } from "@/lib/prisma";
 import { diaDe, hojeFortaleza } from "@/lib/datasPresenca";
 import { nomeDaTurma } from "@/lib/registroAula";
-import { alunoAcessivel, montarBoletim, montarBoletimAnual, nomeEscolaDaTurma, periodoDe, type TipoPeriodo } from "@/lib/pais";
+import { alunoAcessivel, montarBoletim, montarBoletimAnual, montarDetalheDisciplina, nomeEscolaDaTurma, periodoDe, type TipoPeriodo } from "@/lib/pais";
 import BoletimAluno, { SeletorPeriodo } from "@/components/pais/BoletimAluno";
 import BoletimAnual from "@/components/pais/BoletimAnual";
+import DetalheDisciplina from "@/components/pais/DetalheDisciplina";
 import BotaoImprimir from "@/app/painel/turmas/[id]/pins/BotaoImprimir";
 import { FormOcorrencia, GestaoResponsaveis, BotaoApagarOcorrencia } from "./AcoesAluno";
 
-export default async function PaginaAlunoPais({ params, searchParams }: { params: Promise<{ alunoId: string }>; searchParams: Promise<{ periodo?: string; ref?: string }> }) {
+export default async function PaginaAlunoPais({ params, searchParams }: { params: Promise<{ alunoId: string }>; searchParams: Promise<{ periodo?: string; ref?: string; disc?: string }> }) {
   const sessao = await exigirAssinaturaAtiva();
   const { alunoId } = await params;
-  const { periodo: p, ref } = await searchParams;
+  const { periodo: p, ref, disc } = await searchParams;
   const aluno = await alunoAcessivel(sessao, alunoId);
   if (!aluno) notFound();
   const tipo: TipoPeriodo = p === "semana" || p === "semestre" || p === "ano" ? p : "mes";
   const periodo = periodoDe(tipo, ref);
+  const voltar = `/painel/pais/aluno/${alunoId}?periodo=${tipo}${ref ? `&ref=${ref}` : ""}`;
+  const linkDisc = `${voltar}&disc=`;
+  const detalhe = disc ? await montarDetalheDisciplina(alunoId, aluno.turmaId, disc, Number(periodo.de.slice(0, 4))) : null;
   const anual = tipo === "ano" ? await montarBoletimAnual(alunoId, Number(periodo.de.slice(0, 4))) : null;
   const [boletim, vinculos, ultimas, escola] = await Promise.all([
     montarBoletim(alunoId, periodo.de, periodo.ate),
@@ -46,7 +50,7 @@ export default async function PaginaAlunoPais({ params, searchParams }: { params
         <div className="mt-4 grid gap-5 lg:grid-cols-[1fr_360px] print:block">
           <div className="space-y-3">
             <SeletorPeriodo base={`/painel/pais/aluno/${alunoId}`} tipo={tipo} rotulo={periodo.rotulo} anterior={periodo.anterior} proximo={periodo.proximo} />
-            {anual ? <BoletimAnual dados={anual} aluno={aluno.nome} turma={turmaNome} escola={escola} /> : <BoletimAluno boletim={boletim} aluno={aluno.nome} turma={turmaNome} escola={escola} rotulo={periodo.rotulo} />}
+            {detalhe ? <DetalheDisciplina detalhe={detalhe} aluno={aluno.nome} voltar={voltar} /> : anual ? <BoletimAnual dados={anual} aluno={aluno.nome} turma={turmaNome} escola={escola} linkDisciplina={linkDisc} /> : <BoletimAluno boletim={boletim} aluno={aluno.nome} turma={turmaNome} escola={escola} rotulo={periodo.rotulo} linkDisciplina={linkDisc} />}
           </div>
           <div className="space-y-4 print:hidden">
             <FormOcorrencia alunoId={alunoId} hoje={hojeFortaleza()} temResponsavel={vinculos.length > 0} />
