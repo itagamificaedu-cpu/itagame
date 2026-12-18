@@ -38,7 +38,7 @@ export default function GradeNotas({ turmaId, alunos, avaliacoes, disciplinas, h
         <div className="grid gap-2 sm:grid-cols-3">
           <input list="disciplinas" value={disciplina} onChange={(e) => setDisciplina(e.target.value)} placeholder="Disciplina (ex.: MATEMÁTICA)" className={`${campo} uppercase`} />
           <datalist id="disciplinas">{disciplinas.map((d) => <option key={d} value={d} />)}</datalist>
-          <input value={avaliacao} onChange={(e) => setAvaliacao(e.target.value)} placeholder="Avaliação (ex.: Prova 1)" className={campo} />
+          <input value={avaliacao} onChange={(e) => setAvaliacao(e.target.value)} placeholder="Avaliação (ex.: Avaliação 1º bim)" className={campo} />
           <input type="date" value={data} onChange={(e) => setData(e.target.value)} className={campo} />
         </div>
         <table className="mt-3 w-full text-sm">
