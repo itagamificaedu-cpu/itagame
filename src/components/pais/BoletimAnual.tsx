@@ -42,7 +42,7 @@ export default function BoletimAnual({ dados, aluno, turma, escola, cidade = "It
           </tr>
         </thead>
         <tbody>
-          <LinhasDisciplinas disciplinas={dados.disciplinas} media={MEDIA_APROVACAO} interativo={!!linkDisciplina} />
+          <LinhasDisciplinas disciplinas={dados.disciplinas} media={MEDIA_APROVACAO} interativo={false} />
           {!dados.disciplinas.length && <tr><td colSpan={7} className="px-3 py-6 text-center text-neutral-500">Nenhuma nota lançada neste ano.</td></tr>}
         </tbody>
       </table>
