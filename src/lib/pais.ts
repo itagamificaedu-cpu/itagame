@@ -236,8 +236,10 @@ export const FREQUENCIA_MINIMA = 75;
 
 export type BoletimAnual = Awaited<ReturnType<typeof montarBoletimAnual>>;
 
-export async function montarBoletimAnual(alunoId: string, ano: number) {
-  const de = `${ano}-01-01`, ate = `${ano}-12-31`;
+// `ateDia` (opcional): só conta o que foi lançado até esse dia. Usado nas abas Semana, Mês e
+// Semestre, que mostram as notas acumuladas até o fim do período (pedido do Genezio, 18/12).
+export async function montarBoletimAnual(alunoId: string, ano: number, ateDia?: string) {
+  const de = `${ano}-01-01`, ate = ateDia && ateDia < `${ano}-12-31` ? ateDia : `${ano}-12-31`;
   const faixa = { gte: paraData(de), lte: paraData(ate) };
   const [notas, presencas, ocorrencias] = await Promise.all([
     prisma.notaOficial.findMany({ where: { alunoId, data: faixa }, orderBy: { data: "asc" } }),

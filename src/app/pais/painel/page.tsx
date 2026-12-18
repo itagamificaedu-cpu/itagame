@@ -53,7 +53,7 @@ export default async function PainelPais({ searchParams }: { searchParams: Promi
   const voltar = filho ? `/pais/painel?filho=${filho.id}&periodo=${tipo}${ref ? `&ref=${ref}` : ""}` : "/pais/painel";
   const linkDisc = `${voltar}&disc=`;
   const detalhe = filho && disc ? await montarDetalheDisciplina(filho.id, filho.turmaId, disc, Number(periodo.de.slice(0, 4))) : null;
-  const doAno = filho ? await montarBoletimAnual(filho.id, Number(periodo.de.slice(0, 4))) : null;
+  const doAno = filho ? await montarBoletimAnual(filho.id, Number(periodo.de.slice(0, 4)), periodo.ate) : null;
   const anual = tipo === "ano" ? doAno : null;
   const naoLidos = avisos.filter((a) => !a.lidaEm).length;
   const nomeFilho = new Map(resp.filhos.map((f) => [f.id, primeiroNome(f.nome)]));
