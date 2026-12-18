@@ -5,6 +5,7 @@ import { hojeFortaleza, paraData } from "@/lib/datasPresenca";
 import { nomeDaTurma } from "@/lib/registroAula";
 import { inicioFilaWhatsapp, podeVerTurma, turmasDoBoletim, whatsappAutomaticoLigado } from "@/lib/pais";
 import { NovidadeTurma, AvisarBoletimTurma } from "./AcoesTurma";
+import VisaoGeral from "./VisaoGeral";
 
 // Boletim e Pais (18/12/2026): escolhe a turma, vê cada aluno com os responsáveis e as ocorrências.
 
@@ -52,7 +53,9 @@ export default async function PaginaPais({ searchParams }: { searchParams: Promi
           <p className="mt-6 rounded-xl bg-white p-8 text-center text-neutral-500">Cadastre uma turma primeiro em Turmas e alunos.</p>
         ) : (
           <>
-            <form className="mt-5 flex flex-wrap items-center gap-3 rounded-xl bg-white p-4 shadow-sm">
+            <VisaoGeral turmas={turmas} />
+            <h2 id="turma" className="mt-8 scroll-mt-4 text-lg font-extrabold text-[#1e3a5f]">🔎 Alunos de uma turma</h2>
+            <form className="mt-2 flex flex-wrap items-center gap-3 rounded-xl bg-white p-4 shadow-sm">
               <label className="text-sm font-bold text-[#1e3a5f]">Turma</label>
               <select name="turma" defaultValue={turma?.id} className="min-w-[220px] flex-1 rounded-lg border border-neutral-200 px-3 py-2 text-sm">
                 {turmas.map((t) => <option key={t.id} value={t.id}>{nomeDaTurma(t)}{t.professorId !== sessao.userId ? " (outro professor)" : ""}</option>)}
