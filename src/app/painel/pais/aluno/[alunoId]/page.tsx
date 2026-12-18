@@ -17,7 +17,7 @@ export default async function PaginaAlunoPais({ params, searchParams }: { params
   const { periodo: p, ref, disc } = await searchParams;
   const aluno = await alunoAcessivel(sessao, alunoId);
   if (!aluno) notFound();
-  const tipo: TipoPeriodo = p === "semana" || p === "semestre" || p === "ano" ? p : "mes";
+  const tipo: TipoPeriodo = p === "semana" || p === "semestre" || p === "mes" ? p : "ano";
   const periodo = periodoDe(tipo, ref);
   const voltar = `/painel/pais/aluno/${alunoId}?periodo=${tipo}${ref ? `&ref=${ref}` : ""}`;
   const linkDisc = `${voltar}&disc=`;

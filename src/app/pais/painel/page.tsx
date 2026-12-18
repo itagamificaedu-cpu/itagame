@@ -43,7 +43,7 @@ export default async function PainelPais({ searchParams }: { searchParams: Promi
 
   const { filho: filhoParam, periodo: p, ref, disc } = await searchParams;
   const filho = resp.filhos.find((f) => f.id === filhoParam) ?? resp.filhos[0] ?? null;
-  const tipo: TipoPeriodo = p === "mes" || p === "semestre" || p === "ano" ? p : "semana";
+  const tipo: TipoPeriodo = p === "mes" || p === "semestre" || p === "semana" ? p : "ano";
   const periodo = periodoDe(tipo, ref);
   const [boletim, avisos, escola] = await Promise.all([
     filho ? montarBoletim(filho.id, periodo.de, periodo.ate) : null,
