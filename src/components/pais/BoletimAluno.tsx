@@ -1,6 +1,6 @@
 import Link from "next/link";
 import LinhasPeriodo from "./LinhasPeriodo";
-import { TIPOS_OCORRENCIA, type Boletim } from "@/lib/pais";
+import { MEDIA_APROVACAO, TIPOS_OCORRENCIA, type Boletim } from "@/lib/pais";
 
 // Boletim do aluno (18/12/2026): o mesmo desenho no painel do professor e no Portal dos Pais.
 // Só notas OFICIAIS por disciplina, frequência e ocorrências. Imprime em uma folha A4.
@@ -42,10 +42,17 @@ export default function BoletimAluno({ boletim, aluno, turma, escola, rotulo, li
 
       <h3 className="mt-4 text-sm font-extrabold uppercase text-[#1e3a5f]">📘 Notas por disciplina</h3>
       {boletim.disciplinas.length ? (
-        <table className="mt-2 w-full text-sm">
-          <thead><tr className="text-left text-xs uppercase text-neutral-500"><th className="py-1">Disciplina</th><th>Avaliações</th><th className="text-right">Média</th></tr></thead>
+        <table className="mt-2 w-full border-collapse text-sm">
+          <thead>
+            <tr className="bg-[#1e3a5f] text-white">
+              <th className="px-3 py-2 text-left">Disciplina</th>
+              {["1º Bim", "2º Bim", "3º Bim", "4º Bim"].map((b) => <th key={b} className="px-2 py-2 text-center">{b}</th>)}
+              <th className="px-2 py-2 text-center">Média</th>
+              <th className="px-3 py-2 text-center">Situação</th>
+            </tr>
+          </thead>
           <tbody>
-            <LinhasPeriodo disciplinas={boletim.disciplinas} interativo={!!linkDisciplina} />
+            <LinhasPeriodo disciplinas={boletim.disciplinas} media={MEDIA_APROVACAO} interativo={!!linkDisciplina} />
           </tbody>
         </table>
       ) : (
