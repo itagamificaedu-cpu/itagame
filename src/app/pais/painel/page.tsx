@@ -82,13 +82,15 @@ export default async function PainelPais({ searchParams }: { searchParams: Promi
           <div className="space-y-3">
             {filho && boletim ? (
               <>
-                <div className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm print:hidden">
+                {/* Clicar no nome do filho abre as notas por disciplina do ano (pedido do Genezio, 18/12). */}
+                <Link href={`/pais/painel?filho=${filho.id}&periodo=ano`} className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-transparent hover:ring-[#f5a623] print:hidden">
                   {filho.foto ? <img src={filho.foto} alt="" className="h-14 w-14 rounded-full object-cover" /> : <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#1e3a5f] text-2xl font-bold text-white">{filho.nome.charAt(0)}</span>}
-                  <div>
+                  <div className="flex-1">
                     <p className="font-extrabold text-[#1e3a5f]">{filho.nome}</p>
                     <p className="text-sm text-neutral-500">{nomeDaTurma(filho.turma)} · {filho.parentesco}</p>
                   </div>
-                </div>
+                  <span className="rounded-full bg-[#f5a623] px-3 py-1.5 text-xs font-bold text-white">📘 Notas por disciplina ›</span>
+                </Link>
                 <SeletorPeriodo base="/pais/painel" tipo={tipo} rotulo={periodo.rotulo} anterior={periodo.anterior} proximo={periodo.proximo} extra={`&filho=${filho.id}`} />
                 {detalhe ? <DetalheDisciplina detalhe={detalhe} aluno={filho.nome} voltar={voltar} /> : anual ? <BoletimAnual dados={anual} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} linkDisciplina={linkDisc} /> : <BoletimAluno boletim={boletim} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} rotulo={periodo.rotulo} linkDisciplina={linkDisc} />}
               </>
