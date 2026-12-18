@@ -321,6 +321,9 @@ model Aluno {
   participacoesProva      ParticipanteProva[]
   presencas               Presenca[]
   rosto                   RostoAluno?
+  responsaveis            ResponsavelAluno[]
+  notasOficiais           NotaOficial[]
+  ocorrencias             Ocorrencia[]
 
   @@map("alunos")
 }
@@ -1280,4 +1283,104 @@ model RegistroAula {
 
   @@unique([planoId, data])
   @@map("registros_aula")
+}
+
+
+// ── Boletim e Portal dos Pais (18/12/2026) ─────────────────────────────────
+// Desafio 2027 da direção: boletim por semana/mês/semestre com as notas OFICIAIS
+// por disciplina (sem XP), frequência e ocorrências; cada responsável entra com
+// código + senha de 6 dígitos e só vê os próprios filhos (ResponsavelAluno).
+model Responsavel {
+  id                String    @id @default(cuid())
+  nome              String
+  whatsapp          String?   // só dígitos, com DDD
+  codigo            String    @unique // ex.: PAI-7K3M9
+  pinHash           String
+  pinTexto          String    // para o professor reimprimir a carta de acesso
+  tentativasFalhas  Int       @default(0)
+  bloqueadoAte      DateTime?
+  termosAceitosEm   DateTime?
+  ultimoAcessoEm    DateTime?
+  criadoPorId       String
+  criadoEm          DateTime  @default(now())
+
+  alunos        ResponsavelAluno[]
+  notificacoes  Notificacao[]
+
+  @@map("responsaveis")
+}
+
+model ResponsavelAluno {
+  responsavelId String
+  responsavel   Responsavel @relation(fields: [responsavelId], references: [id], onDelete: Cascade)
+  alunoId       String
+  aluno         Aluno       @relation(fields: [alunoId], references: [id], onDelete: Cascade)
+  parentesco    String      @default("Responsável")
+  criadoEm      DateTime    @default(now())
+
+  @@id([responsavelId, alunoId])
+  @@index([alunoId])
+  @@map("responsaveis_alunos")
+}
+
+model NotaOficial {
+  id           String   @id @default(cuid())
+  alunoId      String
+  aluno        Aluno    @relation(fields: [alunoId], references: [id], onDelete: Cascade)
+  turmaId      String
+  disciplina   String   // sempre em MAIÚSCULAS, sem espaço sobrando
+  avaliacao    String   // ex.: "Prova 1", "Trabalho"
+  valor        Float    // 0 a 10
+  data         DateTime @db.Date
+  lancadaPorId String
+  criadaEm     DateTime @default(now())
+
+  @@unique([alunoId, disciplina, avaliacao, data])
+  @@index([turmaId, data])
+  @@map("notas_oficiais")
+}
+
+enum TipoOcorrencia {
+  disciplinar
+  elogio
+  atraso
+  saude
+  tarefa
+  aviso
+}
+
+model Ocorrencia {
+  id             String         @id @default(cuid())
+  alunoId        String
+  aluno          Aluno          @relation(fields: [alunoId], references: [id], onDelete: Cascade)
+  turmaId        String
+  tipo           TipoOcorrencia
+  descricao      String
+  data           DateTime       @db.Date
+  registradaPorId String
+  registradaPorNome String
+  criadaEm       DateTime       @default(now())
+
+  @@index([alunoId, data])
+  @@map("ocorrencias")
+}
+
+// Aviso para um responsável: ocorrência, novidade da turma ou boletim novo.
+// lidaEm = confirmação de leitura. whatsapp: pendente | enviado | falhou | sem_numero
+model Notificacao {
+  id            String      @id @default(cuid())
+  responsavelId String
+  responsavel   Responsavel @relation(fields: [responsavelId], references: [id], onDelete: Cascade)
+  alunoId       String?
+  tipo          String      // ocorrencia | novidade | boletim
+  referenciaId  String?
+  titulo        String
+  texto         String
+  criadaEm      DateTime    @default(now())
+  lidaEm        DateTime?
+  whatsapp      String      @default("pendente")
+  whatsappEm    DateTime?
+
+  @@index([responsavelId, criadaEm])
+  @@map("notificacoes_pais")
 }

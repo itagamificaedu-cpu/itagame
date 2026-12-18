@@ -23,6 +23,7 @@ function montarSecoes(papel: string): Secao[] {
         { href: "/painel/turmas", rotulo: "Turmas e alunos", icone: "👥" },
         { href: "/painel/presenca", rotulo: "Presença", icone: "✅" },
         { href: "/painel/registro-aula", rotulo: "Registro da aula", icone: "📒" },
+        { href: "/painel/pais", rotulo: "Boletim e Pais", icone: "👨‍👩‍👧" },
         { href: "/painel/sala-maker", rotulo: "Sala Maker", icone: "🔧" },
         { href: "/painel/atividades", rotulo: "Minhas atividades", icone: "📚" },
       ],
