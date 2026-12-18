@@ -21,12 +21,13 @@ export default function LinhasPeriodo({ disciplinas, media, interativo }: { disc
       {disciplinas.map((d, i) => {
         const aberta = !interativo || abertas[d.disciplina];
         const vis = aberta ? "" : "invisible print:visible";
+        const caixa = "inline-flex h-9 w-14 items-center justify-center rounded-lg bg-white font-semibold ring-1 ring-neutral-200";
         const bims = [0, 1, 2, 3].map((b) => {
           const v = d.notas.filter((n) => bimestreDe(n.data) === b).map((n) => n.valor);
           return v.length ? v.reduce((a, x) => a + x, 0) / v.length : null;
         });
         return (
-          <tr key={d.disciplina} className={i % 2 ? "bg-[#f0f4f8]" : "bg-white"}>
+          <tr key={d.disciplina} className={`border-b border-neutral-200 ${i % 2 ? "bg-[#f0f4f8]" : "bg-white"}`}>
             <td className="px-3 py-2 font-bold text-[#1e3a5f]">
               {interativo ? (
                 <button
@@ -41,11 +42,17 @@ export default function LinhasPeriodo({ disciplinas, media, interativo }: { disc
               )}
             </td>
             {bims.map((b, j) => (
-              <td key={j} className={`px-2 py-2 text-center font-semibold ${vis}`} style={{ color: cor(b) }}>{fmt(b)}</td>
+              <td key={j} className="px-1.5 py-2 text-center">
+                <span className={caixa}><span className={vis} style={{ color: cor(b) }}>{fmt(b)}</span></span>
+              </td>
             ))}
-            <td className={`px-2 py-2 text-center text-base font-extrabold ${vis}`} style={{ color: cor(d.media) }}>{fmt(d.media)}</td>
-            <td className={`px-3 py-2 text-center text-xs font-bold ${vis}`} style={{ color: d.media >= media ? "#16a34a" : "#dc2626" }}>
-              {d.media >= media ? "Acima da média" : "Abaixo da média"}
+            <td className="px-1.5 py-2 text-center">
+              <span className={`${caixa} !bg-[#e8eef6] text-base font-extrabold`}><span className={vis} style={{ color: cor(d.media) }}>{fmt(d.media)}</span></span>
+            </td>
+            <td className="px-2 py-2 text-center">
+              <span className={`${vis} inline-block rounded-full px-2.5 py-1 text-[11px] font-bold`} style={{ background: d.media >= media ? "#dcfce7" : "#fee2e2", color: d.media >= media ? "#15803d" : "#b91c1c" }}>
+                {d.media >= media ? "Acima da média" : "Abaixo da média"}
+              </span>
             </td>
           </tr>
         );
