@@ -22,7 +22,7 @@ export default async function PaginaAlunoPais({ params, searchParams }: { params
   const voltar = `/painel/pais/aluno/${alunoId}?periodo=${tipo}${ref ? `&ref=${ref}` : ""}`;
   const linkDisc = `${voltar}&disc=`;
   const detalhe = disc ? await montarDetalheDisciplina(alunoId, aluno.turmaId, disc, Number(periodo.de.slice(0, 4))) : null;
-  const doAno = await montarBoletimAnual(alunoId, Number(periodo.de.slice(0, 4)), periodo.ate);
+  const doAno = await montarBoletimAnual(alunoId, Number(periodo.de.slice(0, 4)), periodo.ate, tipo === "semana" || tipo === "mes" ? periodo.de : undefined);
   const anual = tipo === "ano" ? doAno : null;
   const [boletim, vinculos, ultimas, escola] = await Promise.all([
     montarBoletim(alunoId, periodo.de, periodo.ate),

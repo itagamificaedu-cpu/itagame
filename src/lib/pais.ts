@@ -238,8 +238,10 @@ export type BoletimAnual = Awaited<ReturnType<typeof montarBoletimAnual>>;
 
 // `ateDia` (opcional): só conta o que foi lançado até esse dia. Usado nas abas Semana, Mês e
 // Semestre, que mostram as notas acumuladas até o fim do período (pedido do Genezio, 18/12).
-export async function montarBoletimAnual(alunoId: string, ano: number, ateDia?: string) {
-  const de = `${ano}-01-01`, ate = ateDia && ateDia < `${ano}-12-31` ? ateDia : `${ano}-12-31`;
+// `deDia` (opcional): só a partir desse dia. Semana e Mês mostram só o que foi lançado naquela
+// semana/mês; Semestre mostra acumulado desde janeiro.
+export async function montarBoletimAnual(alunoId: string, ano: number, ateDia?: string, deDia?: string) {
+  const de = deDia && deDia > `${ano}-01-01` ? deDia : `${ano}-01-01`, ate = ateDia && ateDia < `${ano}-12-31` ? ateDia : `${ano}-12-31`;
   const faixa = { gte: paraData(de), lte: paraData(ate) };
   const [notas, presencas, ocorrencias] = await Promise.all([
     prisma.notaOficial.findMany({ where: { alunoId, data: faixa }, orderBy: { data: "asc" } }),
