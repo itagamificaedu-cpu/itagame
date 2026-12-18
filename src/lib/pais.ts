@@ -229,8 +229,8 @@ export async function nomeEscolaDaTurma(turmaId: string) {
 
 // ── Boletim anual com resultado final (18/12/2026) ──
 // Bimestre pela data da avaliação: jan–mar = 1º, abr–jun = 2º, jul–set = 3º, out–dez = 4º.
-// Aprovação: média final de cada disciplina >= MEDIA_APROVACAO (padrão 6,0) e frequência
-// >= 75% (LDB, art. 24, VI). É um documento informativo: o oficial é o da secretaria.
+// Aprovação: média final de cada disciplina >= MEDIA_APROVACAO (6,0, confirmado) e frequência
+// >= 75% (LDB, art. 24, VI). O CEITEC não reprova: quem não alcança fica EM RECUPERAÇÃO. É um documento informativo: o oficial é o da secretaria.
 export const MEDIA_APROVACAO = Number(process.env.MEDIA_APROVACAO ?? 6);
 export const FREQUENCIA_MINIMA = 75;
 
@@ -266,7 +266,7 @@ export async function montarBoletimAnual(alunoId: string, ano: number) {
   const abaixo = disciplinas.filter((d) => !d.aprovado);
   let resultado: { texto: string; cor: string; explicacao: string };
   if (!disciplinas.length) resultado = { texto: "SEM NOTAS", cor: "#64748b", explicacao: "Nenhuma nota lançada neste ano." };
-  else if (percentual !== null && percentual < FREQUENCIA_MINIMA) resultado = { texto: "REPROVADO(A) POR FALTA", cor: "#dc2626", explicacao: `Frequência de ${percentual}%, abaixo dos ${FREQUENCIA_MINIMA}% exigidos por lei.` };
+  else if (percentual !== null && percentual < FREQUENCIA_MINIMA) resultado = { texto: "EM RECUPERAÇÃO", cor: "#d97706", explicacao: `Frequência de ${percentual}%, abaixo dos ${FREQUENCIA_MINIMA}%: o aluno faz a recuperação das faltas.` };
   else if (!completo) resultado = { texto: "EM ANDAMENTO", cor: "#d97706", explicacao: "O ano ainda não fechou os quatro bimestres em todas as disciplinas." };
   else if (abaixo.length) resultado = { texto: "EM RECUPERAÇÃO", cor: "#d97706", explicacao: `Média abaixo de ${MEDIA_APROVACAO.toFixed(1).replace(".", ",")} em ${abaixo.map((d) => d.disciplina).join(", ")}.` };
   else resultado = { texto: "APROVADO(A)", cor: "#16a34a", explicacao: `Média final igual ou acima de ${MEDIA_APROVACAO.toFixed(1).replace(".", ",")} em todas as disciplinas e frequência de ${percentual ?? 100}%.` };
