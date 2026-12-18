@@ -52,8 +52,9 @@ export default async function PaginaNotas({ searchParams }: { searchParams: Prom
         </form>
         {turma && ok ? (
           <>
-            <GradeNotas turmaId={turma.id} alunos={alunos} avaliacoes={avaliacoes} disciplinas={disciplinas} hoje={hojeFortaleza()} />
             <PlanilhaNotas turmaId={turma.id} alunos={alunos} notas={notas.map((n) => ({ ...n, data: diaDe(n.data) }))} disciplinas={disciplinas} disc={disc} ano={hojeFortaleza().slice(0, 4)} />
+            <h2 className="mt-6 text-lg font-extrabold text-[#1e3a5f]">📝 Lançar várias notas de uma vez (ou colar do Excel)</h2>
+            <GradeNotas turmaId={turma.id} alunos={alunos} avaliacoes={avaliacoes} disciplinas={disciplinas} hoje={hojeFortaleza()} />
           </>
         ) : (
           <p className="mt-6 rounded-xl bg-white p-8 text-center text-neutral-500">Escolha uma turma.</p>

@@ -258,3 +258,45 @@ export async function marcarAvisosLidos() {
   await prisma.notificacao.updateMany({ where: { responsavelId: r.id, lidaEm: null }, data: { lidaEm: new Date() } });
   revalidatePath("/pais/painel");
 }
+
+// ── Planilha da turma: digitar a nota direto na célula (18/12/2026) ──
+// Cada célula Sem/Men de um bimestre é UMA nota ("Semanal 1º bim", "Mensal 1º bim").
+// Data: hoje, se hoje cair nesse bimestre; senão o último dia do bimestre.
+// Célula vazia apaga. Se já houver várias notas daquele tipo no bimestre, não mexe (edita no lançamento).
+export async function salvarCelulaNota(turmaId: string, d: { alunoId: string; disciplina: string; ano: number; bimestre: number; tipo: string; valor: string }): Promise<Resultado> {
+  try {
+    const { sessao } = await professor();
+    if (!(await podeVerTurma(sessao, turmaId))) return { ok: false, erro: "Turma não encontrada." };
+    const aluno = await prisma.aluno.findFirst({ where: { id: d.alunoId, turmaId }, select: { id: true } });
+    if (!aluno) return { ok: false, erro: "Aluno não encontrado." };
+    const disciplina = normalizarDisciplina(d.disciplina);
+    const tipo = d.tipo === "semanal" ? "semanal" : "mensal";
+    const b = Math.min(4, Math.max(1, Math.floor(d.bimestre)));
+    const ini = `${d.ano}-${String((b - 1) * 3 + 1).padStart(2, "0")}-01`;
+    const fimData = new Date(Date.UTC(d.ano, b * 3, 0));
+    const fim = fimData.toISOString().slice(0, 10);
+    const existentes = await prisma.notaOficial.findMany({ where: { alunoId: d.alunoId, disciplina, tipo, data: { gte: paraData(ini), lte: paraData(fim) } } });
+    if (existentes.length > 1) return { ok: false, erro: "Já tem várias notas aqui: corrija em Lançar nota." };
+    const bruto = d.valor.trim().replace(",", ".");
+    if (!bruto) {
+      if (existentes[0]) await prisma.notaOficial.delete({ where: { id: existentes[0].id } });
+      revalidatePath("/painel/pais/notas");
+      return { ok: true, mensagem: "Apagada." };
+    }
+    const valor = Number(bruto);
+    if (!Number.isFinite(valor) || valor < 0 || valor > 10) return { ok: false, erro: "Use uma nota de 0 a 10." };
+    const v = Math.round(valor * 10) / 10;
+    if (existentes[0]) {
+      await prisma.notaOficial.update({ where: { id: existentes[0].id }, data: { valor: v, lancadaPorId: sessao.userId } });
+    } else {
+      const hoje = hojeFortaleza();
+      const data = hoje >= ini && hoje <= fim ? hoje : fim;
+      const avaliacao = `${tipo === "semanal" ? "Semanal" : "Mensal"} ${b}º bim`;
+      await prisma.notaOficial.create({ data: { alunoId: d.alunoId, turmaId, disciplina, avaliacao, tipo, valor: v, data: paraData(data), lancadaPorId: sessao.userId } });
+    }
+    revalidatePath("/painel/pais/notas");
+    return { ok: true, mensagem: "Salva." };
+  } catch (e) {
+    return { ok: false, erro: e instanceof Error ? e.message : "Erro." };
+  }
+}
