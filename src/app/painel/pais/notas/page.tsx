@@ -5,28 +5,29 @@ import { diaDe, hojeFortaleza } from "@/lib/datasPresenca";
 import { nomeDaTurma } from "@/lib/registroAula";
 import { podeVerTurma, turmasDoBoletim } from "@/lib/pais";
 import GradeNotas from "./GradeNotas";
+import PlanilhaNotas from "./PlanilhaNotas";
 
 // Lançar notas oficiais por disciplina (18/12/2026). Não é um diário: só as notas
 // que vão para o boletim dos pais. Pode digitar ou colar a coluna do Excel.
-export default async function PaginaNotas({ searchParams }: { searchParams: Promise<{ turma?: string }> }) {
+export default async function PaginaNotas({ searchParams }: { searchParams: Promise<{ turma?: string; disc?: string }> }) {
   const sessao = await exigirAssinaturaAtiva();
   if (sessao.colaborador) return <main className="px-6 py-10 text-neutral-600">Este acesso não lança notas.</main>;
-  const { turma: turmaParam } = await searchParams;
+  const { turma: turmaParam, disc } = await searchParams;
   const turmas = await turmasDoBoletim(sessao);
   const turma = turmas.find((t) => t.id === turmaParam) ?? turmas[0] ?? null;
   const ok = turma ? await podeVerTurma(sessao, turma.id) : false;
   const [alunos, notas] = ok && turma
     ? await Promise.all([
         prisma.aluno.findMany({ where: { turmaId: turma.id }, orderBy: { nome: "asc" }, select: { id: true, nome: true } }),
-        prisma.notaOficial.findMany({ where: { turmaId: turma.id }, orderBy: { data: "desc" }, select: { alunoId: true, disciplina: true, avaliacao: true, data: true, valor: true } }),
+        prisma.notaOficial.findMany({ where: { turmaId: turma.id }, orderBy: { data: "desc" }, select: { alunoId: true, disciplina: true, avaliacao: true, tipo: true, data: true, valor: true } }),
       ])
     : [[], []];
 
   // Avaliações já lançadas, para abrir e corrigir.
-  const mapa = new Map<string, { disciplina: string; avaliacao: string; data: string; valores: Record<string, number> }>();
+  const mapa = new Map<string, { disciplina: string; avaliacao: string; data: string; tipo: string; valores: Record<string, number> }>();
   for (const n of notas) {
     const k = `${n.disciplina}|${n.avaliacao}|${diaDe(n.data)}`;
-    const item = mapa.get(k) ?? { disciplina: n.disciplina, avaliacao: n.avaliacao, data: diaDe(n.data), valores: {} };
+    const item = mapa.get(k) ?? { disciplina: n.disciplina, avaliacao: n.avaliacao, data: diaDe(n.data), tipo: n.tipo, valores: {} };
     item.valores[n.alunoId] = n.valor;
     mapa.set(k, item);
   }
@@ -50,7 +51,10 @@ export default async function PaginaNotas({ searchParams }: { searchParams: Prom
           <button className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-bold text-white">Abrir</button>
         </form>
         {turma && ok ? (
-          <GradeNotas turmaId={turma.id} alunos={alunos} avaliacoes={avaliacoes} disciplinas={disciplinas} hoje={hojeFortaleza()} />
+          <>
+            <GradeNotas turmaId={turma.id} alunos={alunos} avaliacoes={avaliacoes} disciplinas={disciplinas} hoje={hojeFortaleza()} />
+            <PlanilhaNotas turmaId={turma.id} alunos={alunos} notas={notas.map((n) => ({ ...n, data: diaDe(n.data) }))} disciplinas={disciplinas} disc={disc} ano={hojeFortaleza().slice(0, 4)} />
+          </>
         ) : (
           <p className="mt-6 rounded-xl bg-white p-8 text-center text-neutral-500">Escolha uma turma.</p>
         )}

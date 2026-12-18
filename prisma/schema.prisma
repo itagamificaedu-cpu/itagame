@@ -1329,7 +1329,8 @@ model NotaOficial {
   aluno        Aluno    @relation(fields: [alunoId], references: [id], onDelete: Cascade)
   turmaId      String
   disciplina   String   // sempre em MAIÚSCULAS, sem espaço sobrando
-  avaliacao    String   // ex.: "Prova 1", "Trabalho"
+  avaliacao    String   // ex.: "Avaliação 1º bim"
+  tipo         String   @default("mensal") // "semanal" ou "mensal" (18/12: regra oficial que junta as duas ainda vai sair)
   valor        Float    // 0 a 10
   data         DateTime @db.Date
   lancadaPorId String

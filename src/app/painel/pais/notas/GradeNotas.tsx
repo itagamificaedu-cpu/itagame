@@ -3,20 +3,21 @@
 import { useState, useTransition } from "react";
 import { lancarNotas } from "@/app/actions/pais";
 
-type Avaliacao = { disciplina: string; avaliacao: string; data: string; valores: Record<string, number> };
+type Avaliacao = { disciplina: string; avaliacao: string; data: string; tipo: string; valores: Record<string, number> };
 const campo = "rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400";
 
 export default function GradeNotas({ turmaId, alunos, avaliacoes, disciplinas, hoje }: { turmaId: string; alunos: { id: string; nome: string }[]; avaliacoes: Avaliacao[]; disciplinas: string[]; hoje: string }) {
   const [disciplina, setDisciplina] = useState(disciplinas[0] ?? "");
   const [avaliacao, setAvaliacao] = useState("");
   const [data, setData] = useState(hoje);
+  const [tipo, setTipo] = useState("semanal");
   const [valores, setValores] = useState<Record<string, string>>({});
   const [avisar, setAvisar] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null);
   const [pendente, iniciar] = useTransition();
 
   function abrir(a: Avaliacao) {
-    setDisciplina(a.disciplina); setAvaliacao(a.avaliacao); setData(a.data);
+    setDisciplina(a.disciplina); setAvaliacao(a.avaliacao); setData(a.data); setTipo(a.tipo);
     setValores(Object.fromEntries(Object.entries(a.valores).map(([k, v]) => [k, String(v).replace(".", ",")])));
     setMsg(null);
   }
@@ -35,10 +36,15 @@ export default function GradeNotas({ turmaId, alunos, avaliacoes, disciplinas, h
   return (
     <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_280px]">
       <div className="rounded-xl bg-white p-4 shadow-sm">
+        <div className="mb-2 flex gap-2">
+          {[["semanal", "📅 Nota semanal"], ["mensal", "🗓️ Nota mensal"]].map(([v, r]) => (
+            <button key={v} type="button" onClick={() => setTipo(v)} className={`flex-1 rounded-lg px-3 py-2 text-sm font-bold ${tipo === v ? "bg-[#f5a623] text-white" : "bg-[#f0f4f8] text-[#1e3a5f]"}`}>{r}</button>
+          ))}
+        </div>
         <div className="grid gap-2 sm:grid-cols-3">
           <input list="disciplinas" value={disciplina} onChange={(e) => setDisciplina(e.target.value)} placeholder="Disciplina (ex.: MATEMÁTICA)" className={`${campo} uppercase`} />
           <datalist id="disciplinas">{disciplinas.map((d) => <option key={d} value={d} />)}</datalist>
-          <input value={avaliacao} onChange={(e) => setAvaliacao(e.target.value)} placeholder="Avaliação (ex.: Avaliação 1º bim)" className={campo} />
+          <input value={avaliacao} onChange={(e) => setAvaliacao(e.target.value)} placeholder={tipo === "semanal" ? "Nome (ex.: Semana 1)" : "Nome (ex.: Mensal de março)"} className={campo} />
           <input type="date" value={data} onChange={(e) => setData(e.target.value)} className={campo} />
         </div>
         <table className="mt-3 w-full text-sm">
@@ -67,7 +73,7 @@ export default function GradeNotas({ turmaId, alunos, avaliacoes, disciplinas, h
         <button
           disabled={pendente}
           onClick={() => iniciar(async () => {
-            const r = await lancarNotas(turmaId, { disciplina, avaliacao, data, avisar, notas: alunos.map((a) => ({ alunoId: a.id, valor: valores[a.id] ?? "" })) });
+            const r = await lancarNotas(turmaId, { disciplina, avaliacao, data, tipo, avisar, notas: alunos.map((a) => ({ alunoId: a.id, valor: valores[a.id] ?? "" })) });
             setMsg(r.ok ? { ok: true, t: r.mensagem ?? "Salvo." } : { ok: false, t: r.erro });
           })}
           className="mt-3 w-full rounded-lg bg-[#1e3a5f] py-2.5 text-sm font-bold text-white disabled:opacity-60"
@@ -83,7 +89,7 @@ export default function GradeNotas({ turmaId, alunos, avaliacoes, disciplinas, h
           {avaliacoes.map((a) => (
             <li key={`${a.disciplina}${a.avaliacao}${a.data}`}>
               <button onClick={() => abrir(a)} className="w-full rounded-lg bg-[#f0f4f8] px-3 py-2 text-left text-xs hover:bg-[#fef3c7]">
-                <b className="text-[#1e3a5f]">{a.disciplina}</b> · {a.avaliacao}
+                <b className="text-[#1e3a5f]">{a.disciplina}</b> · {a.avaliacao} <span className="rounded bg-white px-1 text-[10px] font-bold text-[#f5a623]">{a.tipo === "semanal" ? "SEMANAL" : "MENSAL"}</span>
                 <span className="block text-neutral-500">{a.data.split("-").reverse().join("/")} · {Object.keys(a.valores).length} nota(s)</span>
               </button>
             </li>

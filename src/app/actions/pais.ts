@@ -194,7 +194,7 @@ export async function marcarWhatsappEnviado(notificacaoId: string): Promise<Resu
 // ── Notas oficiais ──
 export type LinhaNota = { alunoId: string; valor: string };
 
-export async function lancarNotas(turmaId: string, dados: { disciplina: string; avaliacao: string; data: string; notas: LinhaNota[]; avisar: boolean }): Promise<Resultado> {
+export async function lancarNotas(turmaId: string, dados: { disciplina: string; avaliacao: string; data: string; tipo?: string; notas: LinhaNota[]; avisar: boolean }): Promise<Resultado> {
   try {
     const { sessao } = await professor();
     if (!(await podeVerTurma(sessao, turmaId))) return { ok: false, erro: "Turma não encontrada." };
@@ -202,6 +202,7 @@ export async function lancarNotas(turmaId: string, dados: { disciplina: string; 
     const avaliacao = dados.avaliacao.replace(/\s+/g, " ").trim().slice(0, 60);
     if (!disciplina || !avaliacao) return { ok: false, erro: "Escreva a disciplina e o nome da avaliação." };
     const data = paraData(dia(dados.data));
+    const tipo = dados.tipo === "semanal" ? "semanal" : "mensal";
     const alunosTurma = new Set((await prisma.aluno.findMany({ where: { turmaId }, select: { id: true } })).map((a) => a.id));
     let salvas = 0, apagadas = 0;
     const erros: string[] = [];
@@ -215,7 +216,7 @@ export async function lancarNotas(turmaId: string, dados: { disciplina: string; 
       }
       const valor = Number(bruto);
       if (!Number.isFinite(valor) || valor < 0 || valor > 10) { erros.push(l.valor); continue; }
-      await prisma.notaOficial.upsert({ where: chave, create: { alunoId: l.alunoId, turmaId, disciplina, avaliacao, valor: Math.round(valor * 10) / 10, data, lancadaPorId: sessao.userId }, update: { valor: Math.round(valor * 10) / 10, lancadaPorId: sessao.userId } });
+      await prisma.notaOficial.upsert({ where: chave, create: { alunoId: l.alunoId, turmaId, disciplina, avaliacao, tipo, valor: Math.round(valor * 10) / 10, data, lancadaPorId: sessao.userId }, update: { tipo, valor: Math.round(valor * 10) / 10, lancadaPorId: sessao.userId } });
       salvas++;
     }
     if (erros.length) return { ok: false, erro: `Notas inválidas (use 0 a 10): ${erros.slice(0, 5).join(", ")}. As outras foram salvas.` };
