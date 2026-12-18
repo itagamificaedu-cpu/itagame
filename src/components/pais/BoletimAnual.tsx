@@ -1,4 +1,4 @@
-import Link from "next/link";
+import LinhasDisciplinas from "./LinhasDisciplinas";
 import { FREQUENCIA_MINIMA, MEDIA_APROVACAO, logoDaEscola, type BoletimAnual as Dados } from "@/lib/pais";
 
 // Boletim escolar anual (18/12/2026): as quatro notas bimestrais de cada disciplina, a média
@@ -42,14 +42,7 @@ export default function BoletimAnual({ dados, aluno, turma, escola, cidade = "It
           </tr>
         </thead>
         <tbody>
-          {dados.disciplinas.map((d, i) => (
-            <tr key={d.disciplina} className={i % 2 ? "bg-[#f0f4f8]" : "bg-white"}>
-              <td className="px-3 py-2 font-bold text-[#1e3a5f]">{linkDisciplina ? <Link href={linkDisciplina + encodeURIComponent(d.disciplina)} className="underline decoration-[#f5a623] decoration-2 underline-offset-4 hover:text-[#f5a623] print:no-underline">{d.disciplina} ›</Link> : d.disciplina}</td>
-              {d.bimestres.map((b, j) => <td key={j} className="px-2 py-2 text-center font-semibold" style={{ color: corNota(b) }}>{fmt(b)}</td>)}
-              <td className="px-2 py-2 text-center text-base font-extrabold" style={{ color: corNota(d.final) }}>{fmt(d.final)}</td>
-              <td className="px-3 py-2 text-center text-xs font-bold" style={{ color: d.aprovado ? "#16a34a" : "#dc2626" }}>{d.aprovado ? "Aprovado(a)" : d.bimestresFechados < 4 ? "Em andamento" : "Recuperação"}</td>
-            </tr>
-          ))}
+          <LinhasDisciplinas disciplinas={dados.disciplinas} media={MEDIA_APROVACAO} interativo={!!linkDisciplina} />
           {!dados.disciplinas.length && <tr><td colSpan={7} className="px-3 py-6 text-center text-neutral-500">Nenhuma nota lançada neste ano.</td></tr>}
         </tbody>
       </table>
