@@ -10,6 +10,16 @@ type TurmaBase = { id: string; nome: string; serie: string };
 
 const fData = (d: Date) => diaDe(d).split("-").reverse().slice(0, 2).join("/");
 
+function Cartao({ valor, rotulo, cor, sub }: { valor: string | number; rotulo: string; cor: string; sub?: string }) {
+  return (
+    <div className="rounded-2xl bg-white p-4 text-center shadow-sm ring-1 ring-black/5">
+      <p className="text-3xl font-extrabold" style={{ color: cor }}>{valor}</p>
+      <p className="text-sm font-semibold text-neutral-600">{rotulo}</p>
+      {sub && <p className="text-xs text-neutral-400">{sub}</p>}
+    </div>
+  );
+}
+
 export default async function VisaoGeral({ turmas }: { turmas: TurmaBase[] }) {
   const ids = turmas.map((t) => t.id);
   const inicioMes = paraData(hojeFortaleza().slice(0, 7) + "-01");
@@ -43,13 +53,6 @@ export default async function VisaoGeral({ turmas }: { turmas: TurmaBase[] }) {
     };
   });
 
-  const Cartao = ({ valor, rotulo, cor, sub }: { valor: string | number; rotulo: string; cor: string; sub?: string }) => (
-    <div className="rounded-2xl bg-white p-4 text-center shadow-sm ring-1 ring-black/5">
-      <p className="text-3xl font-extrabold" style={{ color: cor }}>{valor}</p>
-      <p className="text-sm font-semibold text-neutral-600">{rotulo}</p>
-      {sub && <p className="text-xs text-neutral-400">{sub}</p>}
-    </div>
-  );
 
   return (
     <section className="mt-5 space-y-4">
