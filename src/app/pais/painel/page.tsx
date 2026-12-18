@@ -53,7 +53,8 @@ export default async function PainelPais({ searchParams }: { searchParams: Promi
   const voltar = filho ? `/pais/painel?filho=${filho.id}&periodo=${tipo}${ref ? `&ref=${ref}` : ""}` : "/pais/painel";
   const linkDisc = `${voltar}&disc=`;
   const detalhe = filho && disc ? await montarDetalheDisciplina(filho.id, filho.turmaId, disc, Number(periodo.de.slice(0, 4))) : null;
-  const anual = filho && tipo === "ano" ? await montarBoletimAnual(filho.id, Number(periodo.de.slice(0, 4))) : null;
+  const doAno = filho ? await montarBoletimAnual(filho.id, Number(periodo.de.slice(0, 4))) : null;
+  const anual = tipo === "ano" ? doAno : null;
   const naoLidos = avisos.filter((a) => !a.lidaEm).length;
   const nomeFilho = new Map(resp.filhos.map((f) => [f.id, primeiroNome(f.nome)]));
 
@@ -92,7 +93,7 @@ export default async function PainelPais({ searchParams }: { searchParams: Promi
                   <span className="rounded-full bg-[#f5a623] px-3 py-1.5 text-xs font-bold text-white">📘 Notas por disciplina ›</span>
                 </Link>
                 <SeletorPeriodo base="/pais/painel" tipo={tipo} rotulo={periodo.rotulo} anterior={periodo.anterior} proximo={periodo.proximo} extra={`&filho=${filho.id}`} />
-                {detalhe ? <DetalheDisciplina detalhe={detalhe} aluno={filho.nome} voltar={voltar} /> : anual ? <BoletimAnual dados={anual} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} linkDisciplina={linkDisc} /> : <BoletimAluno boletim={boletim} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} rotulo={periodo.rotulo} linkDisciplina={linkDisc} />}
+                {detalhe ? <DetalheDisciplina detalhe={detalhe} aluno={filho.nome} voltar={voltar} /> : anual ? <BoletimAnual dados={anual} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} linkDisciplina={linkDisc} /> : <BoletimAluno boletim={boletim} aluno={filho.nome} turma={nomeDaTurma(filho.turma)} escola={escola} rotulo={periodo.rotulo} linkDisciplina={linkDisc} notasDoAno={doAno?.disciplinas ?? []} />}
               </>
             ) : (
               <p className="rounded-2xl bg-white p-8 text-center text-neutral-500">Nenhum aluno ligado a este acesso. Fale com a escola.</p>

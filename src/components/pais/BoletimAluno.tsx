@@ -24,7 +24,7 @@ export function SeletorPeriodo({ base, tipo, rotulo, anterior, proximo, extra = 
   );
 }
 
-export default function BoletimAluno({ boletim, aluno, turma, escola, rotulo, linkDisciplina }: { boletim: Boletim; aluno: string; turma: string; escola: string; rotulo: string; linkDisciplina?: string }) {
+export default function BoletimAluno({ boletim, aluno, turma, escola, rotulo, linkDisciplina, notasDoAno }: { notasDoAno: { disciplina: string; bimestres: (number | null)[]; final: number | null }[]; boletim: Boletim; aluno: string; turma: string; escola: string; rotulo: string; linkDisciplina?: string }) {
   const f = boletim.frequencia;
   return (
     <div className="boletim rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 print:rounded-none print:shadow-none print:ring-0">
@@ -41,7 +41,7 @@ export default function BoletimAluno({ boletim, aluno, turma, escola, rotulo, li
       </div>
 
       <h3 className="mt-4 text-sm font-extrabold uppercase text-[#1e3a5f]">📘 Notas por disciplina</h3>
-      {boletim.disciplinas.length ? (
+      {notasDoAno.length ? (
         <table className="mt-2 w-full border-collapse text-sm">
           <thead>
             <tr className="bg-[#1e3a5f] text-white">
@@ -52,7 +52,7 @@ export default function BoletimAluno({ boletim, aluno, turma, escola, rotulo, li
             </tr>
           </thead>
           <tbody>
-            <LinhasPeriodo disciplinas={boletim.disciplinas} media={MEDIA_APROVACAO} interativo={!!linkDisciplina} />
+            <LinhasPeriodo disciplinas={notasDoAno} media={MEDIA_APROVACAO} interativo={!!linkDisciplina} />
           </tbody>
         </table>
       ) : (

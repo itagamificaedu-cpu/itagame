@@ -22,7 +22,8 @@ export default async function PaginaAlunoPais({ params, searchParams }: { params
   const voltar = `/painel/pais/aluno/${alunoId}?periodo=${tipo}${ref ? `&ref=${ref}` : ""}`;
   const linkDisc = `${voltar}&disc=`;
   const detalhe = disc ? await montarDetalheDisciplina(alunoId, aluno.turmaId, disc, Number(periodo.de.slice(0, 4))) : null;
-  const anual = tipo === "ano" ? await montarBoletimAnual(alunoId, Number(periodo.de.slice(0, 4))) : null;
+  const doAno = await montarBoletimAnual(alunoId, Number(periodo.de.slice(0, 4)));
+  const anual = tipo === "ano" ? doAno : null;
   const [boletim, vinculos, ultimas, escola] = await Promise.all([
     montarBoletim(alunoId, periodo.de, periodo.ate),
     prisma.responsavelAluno.findMany({
@@ -50,7 +51,7 @@ export default async function PaginaAlunoPais({ params, searchParams }: { params
         <div className="mt-4 grid gap-5 lg:grid-cols-[1fr_360px] print:block">
           <div className="space-y-3">
             <SeletorPeriodo base={`/painel/pais/aluno/${alunoId}`} tipo={tipo} rotulo={periodo.rotulo} anterior={periodo.anterior} proximo={periodo.proximo} />
-            {detalhe ? <DetalheDisciplina detalhe={detalhe} aluno={aluno.nome} voltar={voltar} /> : anual ? <BoletimAnual dados={anual} aluno={aluno.nome} turma={turmaNome} escola={escola} linkDisciplina={linkDisc} /> : <BoletimAluno boletim={boletim} aluno={aluno.nome} turma={turmaNome} escola={escola} rotulo={periodo.rotulo} linkDisciplina={linkDisc} />}
+            {detalhe ? <DetalheDisciplina detalhe={detalhe} aluno={aluno.nome} voltar={voltar} /> : anual ? <BoletimAnual dados={anual} aluno={aluno.nome} turma={turmaNome} escola={escola} linkDisciplina={linkDisc} /> : <BoletimAluno boletim={boletim} aluno={aluno.nome} turma={turmaNome} escola={escola} rotulo={periodo.rotulo} linkDisciplina={linkDisc} notasDoAno={doAno?.disciplinas ?? []} />}
           </div>
           <div className="space-y-4 print:hidden">
             <FormOcorrencia alunoId={alunoId} hoje={hojeFortaleza()} temResponsavel={vinculos.length > 0} />

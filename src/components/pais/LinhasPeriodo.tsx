@@ -3,13 +3,11 @@
 import { useState } from "react";
 
 // Linhas do boletim da semana/mês/semestre (18/12/2026). Mesmo modelo do boletim do ano:
-// 1º a 4º bimestre, média e situação. Só aparecem as notas lançadas no período escolhido
-// (o bimestre vem da data do lançamento); o resto fica em branco. As notas ficam escondidas
+// 1º a 4º bimestre, média e situação. Pedido do Genezio: em qualquer aba aparecem TODAS as
+// notas que o aluno já tem no ano; bimestre sem nota fica em branco. As notas ficam escondidas
 // e aparecem quando clica no nome da disciplina. Na impressão sai tudo.
 
-type Linha = { disciplina: string; media: number; notas: { avaliacao: string; data: string; valor: number }[] };
-
-const bimestreDe = (data: string) => Math.floor((Number(data.slice(5, 7)) - 1) / 3);
+type Linha = { disciplina: string; bimestres: (number | null)[]; final: number | null };
 
 export default function LinhasPeriodo({ disciplinas, media, interativo }: { disciplinas: Linha[]; media: number; interativo: boolean }) {
   const [abertas, setAbertas] = useState<Record<string, boolean>>({});
@@ -22,10 +20,8 @@ export default function LinhasPeriodo({ disciplinas, media, interativo }: { disc
         const aberta = !interativo || abertas[d.disciplina];
         const vis = aberta ? "" : "invisible print:visible";
         const caixa = "inline-flex h-9 w-14 items-center justify-center rounded-lg bg-white font-semibold ring-1 ring-neutral-200";
-        const bims = [0, 1, 2, 3].map((b) => {
-          const v = d.notas.filter((n) => bimestreDe(n.data) === b).map((n) => n.valor);
-          return v.length ? v.reduce((a, x) => a + x, 0) / v.length : null;
-        });
+        const bims = d.bimestres;
+        const m = d.final;
         return (
           <tr key={d.disciplina} className={`border-b border-neutral-200 ${i % 2 ? "bg-[#f0f4f8]" : "bg-white"}`}>
             <td className="px-3 py-2 font-bold text-[#1e3a5f]">
@@ -47,12 +43,12 @@ export default function LinhasPeriodo({ disciplinas, media, interativo }: { disc
               </td>
             ))}
             <td className="px-1.5 py-2 text-center">
-              <span className={`${caixa} !bg-[#e8eef6] text-base font-extrabold`}><span className={vis} style={{ color: cor(d.media) }}>{fmt(d.media)}</span></span>
+              <span className={`${caixa} !bg-[#e8eef6] text-base font-extrabold`}><span className={vis} style={{ color: cor(m) }}>{fmt(m)}</span></span>
             </td>
             <td className="px-2 py-2 text-center">
-              <span className={`${vis} inline-block rounded-full px-2.5 py-1 text-[11px] font-bold`} style={{ background: d.media >= media ? "#dcfce7" : "#fee2e2", color: d.media >= media ? "#15803d" : "#b91c1c" }}>
-                {d.media >= media ? "Acima da média" : "Abaixo da média"}
-              </span>
+              {m !== null && <span className={`${vis} inline-block rounded-full px-2.5 py-1 text-[11px] font-bold`} style={{ background: m >= media ? "#dcfce7" : "#fee2e2", color: m >= media ? "#15803d" : "#b91c1c" }}>
+                {m >= media ? "Acima da média" : "Abaixo da média"}
+              </span>}
             </td>
           </tr>
         );
