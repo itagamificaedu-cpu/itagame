@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LinhasPeriodo from "./LinhasPeriodo";
 import { TIPOS_OCORRENCIA, type Boletim } from "@/lib/pais";
 
 // Boletim do aluno (18/12/2026): o mesmo desenho no painel do professor e no Portal dos Pais.
@@ -44,19 +45,7 @@ export default function BoletimAluno({ boletim, aluno, turma, escola, rotulo, li
         <table className="mt-2 w-full text-sm">
           <thead><tr className="text-left text-xs uppercase text-neutral-500"><th className="py-1">Disciplina</th><th>Avaliações</th><th className="text-right">Média</th></tr></thead>
           <tbody>
-            {boletim.disciplinas.map((d) => (
-              <tr key={d.disciplina} className="border-t border-neutral-100 align-top">
-                <td className="py-2 font-bold text-[#1e3a5f]">{linkDisciplina ? <Link href={linkDisciplina + encodeURIComponent(d.disciplina)} className="underline decoration-[#f5a623] decoration-2 underline-offset-4 hover:text-[#f5a623] print:no-underline">{d.disciplina} ›</Link> : d.disciplina}</td>
-                <td className="py-2">
-                  <div className="flex flex-wrap gap-1.5">
-                    {d.notas.map((n, i) => (
-                      <span key={i} className="rounded-md bg-neutral-100 px-2 py-0.5 text-xs">{n.avaliacao} ({fData(n.data)}): <b style={{ color: corNota(n.valor) }}>{n.valor.toFixed(1)}</b></span>
-                    ))}
-                  </div>
-                </td>
-                <td className="py-2 text-right text-base font-extrabold" style={{ color: corNota(d.media) }}>{d.media.toFixed(1)}</td>
-              </tr>
-            ))}
+            <LinhasPeriodo disciplinas={boletim.disciplinas} interativo={!!linkDisciplina} />
           </tbody>
         </table>
       ) : (
