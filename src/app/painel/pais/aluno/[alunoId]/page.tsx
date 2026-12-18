@@ -4,7 +4,7 @@ import { exigirAssinaturaAtiva } from "@/lib/acessoDados";
 import { prisma } from "@/lib/prisma";
 import { diaDe, hojeFortaleza } from "@/lib/datasPresenca";
 import { nomeDaTurma } from "@/lib/registroAula";
-import { alunoAcessivel, escolaDoUsuario, montarBoletim, periodoDe, type TipoPeriodo } from "@/lib/pais";
+import { alunoAcessivel, montarBoletim, nomeEscolaDaTurma, periodoDe, type TipoPeriodo } from "@/lib/pais";
 import BoletimAluno, { SeletorPeriodo } from "@/components/pais/BoletimAluno";
 import BotaoImprimir from "@/app/painel/turmas/[id]/pins/BotaoImprimir";
 import { FormOcorrencia, GestaoResponsaveis, BotaoApagarOcorrencia } from "./AcoesAluno";
@@ -17,7 +17,6 @@ export default async function PaginaAlunoPais({ params, searchParams }: { params
   if (!aluno) notFound();
   const tipo: TipoPeriodo = p === "semana" || p === "semestre" ? p : "mes";
   const periodo = periodoDe(tipo, ref);
-  const escolaId = await escolaDoUsuario(sessao.userId);
   const [boletim, vinculos, ultimas, escola] = await Promise.all([
     montarBoletim(alunoId, periodo.de, periodo.ate),
     prisma.responsavelAluno.findMany({
@@ -26,7 +25,7 @@ export default async function PaginaAlunoPais({ params, searchParams }: { params
       select: { parentesco: true, responsavel: { select: { id: true, nome: true, codigo: true, pinTexto: true, whatsapp: true, ultimoAcessoEm: true, _count: { select: { alunos: true } } } } },
     }),
     prisma.ocorrencia.findMany({ where: { alunoId }, orderBy: { data: "desc" }, take: 8, select: { id: true, tipo: true, data: true, descricao: true } }),
-    escolaId ? prisma.escola.findUnique({ where: { id: escolaId }, select: { nome: true } }) : null,
+    nomeEscolaDaTurma(aluno.turmaId),
   ]);
   const turmaNome = nomeDaTurma(aluno.turma);
 
@@ -45,7 +44,7 @@ export default async function PaginaAlunoPais({ params, searchParams }: { params
         <div className="mt-4 grid gap-5 lg:grid-cols-[1fr_360px] print:block">
           <div className="space-y-3">
             <SeletorPeriodo base={`/painel/pais/aluno/${alunoId}`} tipo={tipo} rotulo={periodo.rotulo} anterior={periodo.anterior} proximo={periodo.proximo} />
-            <BoletimAluno boletim={boletim} aluno={aluno.nome} turma={turmaNome} escola={escola?.nome ?? "Escola"} rotulo={periodo.rotulo} />
+            <BoletimAluno boletim={boletim} aluno={aluno.nome} turma={turmaNome} escola={escola} rotulo={periodo.rotulo} />
           </div>
           <div className="space-y-4 print:hidden">
             <FormOcorrencia alunoId={alunoId} hoje={hojeFortaleza()} temResponsavel={vinculos.length > 0} />

@@ -59,7 +59,7 @@ export async function responsavelLogado() {
       where: { id: dados.responsavelId },
       select: {
         id: true, nome: true, codigo: true, pinHash: true, termosAceitosEm: true,
-        alunos: { select: { parentesco: true, aluno: { select: { id: true, nome: true, foto: true, turma: { select: { nome: true, serie: true } } } } }, orderBy: { aluno: { nome: "asc" } } },
+        alunos: { select: { parentesco: true, aluno: { select: { id: true, nome: true, foto: true, turmaId: true, turma: { select: { nome: true, serie: true } } } } }, orderBy: { aluno: { nome: "asc" } } },
       },
     });
     if (!r || r.pinHash.slice(-12) !== dados.carimbo) return null;

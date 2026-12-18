@@ -216,3 +216,9 @@ export async function avisarResponsaveis(opcoes: { alunoId: string; tipo: "ocorr
 export function inicioFilaWhatsapp() {
   return new Date(Date.now() - 15 * 86400000);
 }
+
+/** Nome da escola no boletim: a escola do dono da turma; turma da conta ITA sem escola = CEITEC. */
+export async function nomeEscolaDaTurma(turmaId: string) {
+  const t = await prisma.turma.findUnique({ where: { id: turmaId }, select: { professor: { select: { escola: { select: { nome: true } } } } } });
+  return t?.professor.escola?.nome ?? process.env.ESCOLA_PADRAO_NOME ?? "CEITEC Itapipoca";
+}

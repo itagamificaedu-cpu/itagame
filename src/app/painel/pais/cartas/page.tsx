@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { exigirAssinaturaAtiva } from "@/lib/acessoDados";
 import { prisma } from "@/lib/prisma";
 import { nomeDaTurma } from "@/lib/registroAula";
-import { URL_PORTAL, escolaDoUsuario, podeVerTurma } from "@/lib/pais";
+import { URL_PORTAL, nomeEscolaDaTurma, podeVerTurma } from "@/lib/pais";
 import BotaoImprimir from "@/app/painel/turmas/[id]/pins/BotaoImprimir";
 
 // Carta de acesso dos pais (18/12/2026): código + senha, 4 por folha A4.
@@ -13,8 +13,7 @@ export default async function PaginaCartas({ searchParams }: { searchParams: Pro
   if (!turmaId || !(await podeVerTurma(sessao, turmaId))) notFound();
   const turma = await prisma.turma.findUnique({ where: { id: turmaId }, select: { id: true, nome: true, serie: true } });
   if (!turma) notFound();
-  const escolaId = await escolaDoUsuario(sessao.userId);
-  const escola = escolaId ? (await prisma.escola.findUnique({ where: { id: escolaId }, select: { nome: true } }))?.nome : null;
+  const escola = await nomeEscolaDaTurma(turmaId);
   const vinculos = await prisma.responsavelAluno.findMany({
     where: { aluno: { turmaId } },
     orderBy: [{ aluno: { nome: "asc" } }],
@@ -37,7 +36,7 @@ export default async function PaginaCartas({ searchParams }: { searchParams: Pro
         <div className="mt-6 grid grid-cols-2 gap-4 print:mt-0 print:gap-[6mm]">
           {vinculos.map((v, i) => (
             <div key={i} className="carta rounded-xl border-2 border-dashed border-[#1e3a5f] bg-white p-4 text-[10pt] leading-snug">
-              <p className="text-center text-[11pt] font-extrabold uppercase text-[#1e3a5f]">{escola ?? "Escola"}</p>
+              <p className="text-center text-[11pt] font-extrabold uppercase text-[#1e3a5f]">{escola}</p>
               <p className="text-center font-bold text-[#f5a623]">Portal dos Pais · acompanhe a vida escolar</p>
               <p className="mt-2">Responsável: <b>{v.responsavel.nome}</b> ({v.parentesco})</p>
               <p>Aluno(a): <b className="uppercase">{v.aluno.nome}</b></p>
